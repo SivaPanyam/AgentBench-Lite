@@ -15,6 +15,7 @@ dependencies = []
 dev = ["pytest>=8.0"]
 
 [project.scripts]
+agentbench = "agentbench.cli:main"
 agentbench-det = "agentbench.benchmark_runner:main"
 agentbench-llm = "agentbench.real_model_runner:main"
 agentbench-analyze = "agentbench.analyze_experiments:main"

@@ -136,6 +136,7 @@ AgentBench Lite/
 │   ├── analyze_experiments.py  # Multi-trial & cross-model summary aggregator
 │   ├── benchmark.py            # BenchmarkTask, VALID_CATEGORIES, validate_benchmark
 │   ├── benchmark_runner.py     # Track A deterministic runner & JSON persistence
+│   ├── cli.py                  # Unified shortcut-first `agentbench` CLI
 │   ├── execution.py            # ToolResult, create_default_registry, execute_tool, transient-failure wrapper
 │   ├── ollama_model.py         # OllamaModel two-stage structured-output adapter
 │   ├── real_model_runner.py    # Track B live-model runner & CLI
@@ -186,13 +187,21 @@ python -m pip install -e ".[dev]"
 Run the custom-tool + custom-model demo immediately after cloning:
 
 ```powershell
-python examples/custom_model_demo.py
+agentbench demo
+# or without installing:
+python -m agentbench.cli demo
 ```
 
-Installed CLI entry points:
-- `agentbench-det` — Track A deterministic benchmark
-- `agentbench-llm` — Track B live-model benchmark
-- `agentbench-analyze` — Multi-trial & cross-model report generator
+### Unified CLI Shortcuts (`agentbench`)
+
+| Shortcut | What It Does | Example |
+| --- | --- | --- |
+| `agentbench demo` | 1-second transient-failure demo (no Ollama needed) | `agentbench demo` |
+| `agentbench doctor` | Check Python, datasets, and local Ollama models | `agentbench doctor` |
+| `agentbench det` | Run Track A deterministic suite (31 tasks) | `agentbench det` |
+| `agentbench llm` | Run Track B live-model suite (`-m`, `-t`, `-n`, `-l`) | `agentbench llm -m qwen2.5:3b -t -l 6` |
+| `agentbench compare` | Print cross-model table & optionally save report | `agentbench compare --save experiments/FINDINGS.md` |
+| `agentbench inspect` | Inspect step-by-step traces & errors for a run | `agentbench inspect --failures-only` |
 
 ## Local Ollama Setup
 
@@ -206,7 +215,7 @@ ollama list
 
 ## Running the Tests
 
-Run the full automated test suite (165 tests, no live Ollama server required):
+Run the full automated test suite (169 tests, no live Ollama server required):
 
 ```powershell
 python -m pytest -q
