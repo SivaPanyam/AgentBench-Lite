@@ -472,11 +472,20 @@ def main() -> None:
         help="Simulate a transient execution_error on the first call to each tool.",
     )
     parser.add_argument(
+        "--trials",
+        type=int,
+        default=1,
+        help="Number of repeated trials to run (default: 1).",
+    )
+    parser.add_argument(
         "--run-id",
         default=None,
         help="Optional identifier for output filenames.",
     )
     args = parser.parse_args()
+
+    if args.trials < 1:
+        parser.error("--trials must be a positive integer.")
 
     if args.dataset == "track_b":
         from benchmarks.real_model_tasks import REAL_MODEL_TASKS as selected_tasks
@@ -489,37 +498,43 @@ def main() -> None:
         else (args.strategy,)
     )
 
-    report = run_real_model_benchmark(
-        tasks=selected_tasks,
-        model_name=args.model,
-        strategies=strategies,
-        timeout=args.timeout,
-        limit=args.limit,
-        run_id=args.run_id,
-        transient_failures=args.transient_failures,
-    )
+    base_run_id = args.run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
-    print("\n===== REAL-MODEL EVALUATION SUMMARY =====")
-    print(f"Model: {args.model}")
-    print(f"Tasks: {report['task_count']}")
-    print(f"Runs: {report['run_count']}")
-    print(f"Run ID: {report['run_id']}")
-    print(f"Results: {report['results_file']}")
-    print(f"Summary: {report['summary_file']}")
-
-    for strategy, metrics in (
-        report["summary"]["strategy_summaries"].items()
-    ):
-        print(
-            f"{strategy}: "
-            f"{metrics['completed_tasks']}/{metrics['task_count']} "
-            f"completed ({metrics['completion_rate']:.1%}); "
-            f"expected-status matches "
-            f"{metrics['expected_status_matches']}/"
-            f"{metrics['task_count']}; "
-            f"steps={metrics['total_steps']}; "
-            f"retries={metrics['total_retries']}"
+    for trial_idx in range(1, args.trials + 1):
+        trial_run_id = (
+            base_run_id if args.trials == 1 else f"{base_run_id}-t{trial_idx}"
         )
+        report = run_real_model_benchmark(
+            tasks=selected_tasks,
+            model_name=args.model,
+            strategies=strategies,
+            timeout=args.timeout,
+            limit=args.limit,
+            run_id=trial_run_id,
+            transient_failures=args.transient_failures,
+        )
+
+        print(f"\n===== REAL-MODEL EVALUATION SUMMARY (Trial {trial_idx}/{args.trials}) =====")
+        print(f"Model: {args.model}")
+        print(f"Tasks: {report['task_count']}")
+        print(f"Runs: {report['run_count']}")
+        print(f"Run ID: {report['run_id']}")
+        print(f"Results: {report['results_file']}")
+        print(f"Summary: {report['summary_file']}")
+
+        for strategy, metrics in (
+            report["summary"]["strategy_summaries"].items()
+        ):
+            print(
+                f"{strategy}: "
+                f"{metrics['completed_tasks']}/{metrics['task_count']} "
+                f"completed ({metrics['completion_rate']:.1%}); "
+                f"expected-status matches "
+                f"{metrics['expected_status_matches']}/"
+                f"{metrics['task_count']}; "
+                f"steps={metrics['total_steps']}; "
+                f"retries={metrics['total_retries']}"
+            )
 
 
 if __name__ == "__main__":

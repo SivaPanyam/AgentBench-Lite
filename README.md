@@ -159,22 +159,38 @@ AgentBench Lite/
 │   ├── test_tools.py
 │   └── test_validation.py
 ├── .gitignore
+├── LICENSE
+├── pyproject.toml
 ├── requirements.txt
+├── examples/
+│   └── custom_model_demo.py    # 30-second quickstart (custom tool + model, no Ollama)
 └── README.md
 ```
 
 ## Requirements & Installation
 
-- Python 3.12+ (verified on Python 3.12.10)
+- Python 3.11+ (verified on Python 3.12.10)
 - `pip`
 - Ollama (required only for live Track B runs)
 
 ```powershell
-cd "C:\Users\sivap\OneDrive\Desktop\AgentBench Lite"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -e ".[dev]"
 ```
+
+### 30-Second Quickstart (No Ollama Required)
+
+Run the custom-tool + custom-model demo immediately after cloning:
+
+```powershell
+python examples/custom_model_demo.py
+```
+
+Installed CLI entry points:
+- `agentbench-det` — Track A deterministic benchmark
+- `agentbench-llm` — Track B live-model benchmark
+- `agentbench-analyze` — Multi-trial & cross-model report generator
 
 ## Local Ollama Setup
 
@@ -188,7 +204,7 @@ ollama list
 
 ## Running the Tests
 
-Run the full automated test suite (164 tests, no live Ollama server required):
+Run the full automated test suite (165 tests, no live Ollama server required):
 
 ```powershell
 python -m pytest -q
@@ -215,6 +231,7 @@ Optional flags:
 - `--strategy baseline|recovery|both`: Select which strategies to run.
 - `--limit N`: Run only the first `N` tasks for smoke testing.
 - `--transient-failures`: Inject a simulated transient `execution_error` on the first call to each tool to isolate transient-error recovery.
+- `--trials N`: Run `N` repeated trials (`<run-id>-t1` .. `<run-id>-tN`) for variance analysis.
 - `--timeout SECONDS`: Per-request Ollama HTTP timeout (default `120`).
 
 Generate a cross-model and multi-trial Markdown report from `results/real_model/`:
@@ -222,6 +239,17 @@ Generate a cross-model and multi-trial Markdown report from `results/real_model/
 ```powershell
 python -m agentbench.analyze_experiments --output experiments/FINDINGS.md
 ```
+
+## Extending & Upgrading AgentBench Lite
+
+AgentBench Lite is designed as a modular harness—you can swap models, tools, or task suites without touching the core agent loop:
+
+1. **Plug in any LLM (OpenAI, Anthropic, Gemini, vLLM)**: Implement `ModelInterface.next_action(task, available_tools, observations, error_feedback, retries_remaining) -> AgentAction` and pass it to `run_agent()`.
+2. **Add your own tools**: Register any Python function on `ToolRegistry` via `Tool(name=..., description=..., argument_schema=..., function=...)`.
+3. **Simulate flaky infrastructure**: Wrap any `ToolRegistry` with `wrap_registry_with_transient_failures(registry, fail_count=1)` to benchmark retry resilience.
+4. **Add new benchmark tasks**: Append `BenchmarkTask(...)` entries to `benchmarks/real_model_tasks.py` (or pass a custom tuple to `run_real_model_benchmark()`).
+
+See [examples/custom_model_demo.py](examples/custom_model_demo.py) for a complete runnable 50-line example.
 
 ## Interpreting Results & Failure Classifications
 

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentbench-lite"
+version = "0.2.0"
+description = "Reproducible benchmark framework for evaluating reliability and bounded recovery in tool-using AI agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agentbench-det = "agentbench.benchmark_runner:main"
+agentbench-llm = "agentbench.real_model_runner:main"
+agentbench-analyze = "agentbench.analyze_experiments:main"
+
+[tool.setuptools.packages.find]
+include = ["agentbench*", "benchmarks*"]

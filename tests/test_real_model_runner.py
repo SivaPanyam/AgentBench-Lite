@@ -75,3 +75,32 @@ def test_real_model_runner_transient_failures_mode(tmp_path):
     assert summary["recovery"]["completed_tasks"] == 1
     assert summary["recovery"]["expected_status_matches"] == 1
     assert summary["recovery"]["recovery_success_rate"] == 1.0
+
+
+def test_real_model_runner_cli_supports_multiple_trials(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(**kwargs):
+        calls.append(kwargs["run_id"])
+        return {
+            "task_count": 1,
+            "run_count": 2,
+            "run_id": kwargs["run_id"],
+            "results_file": str(tmp_path / f"{kwargs['run_id']}_r.json"),
+            "summary_file": str(tmp_path / f"{kwargs['run_id']}_s.json"),
+            "summary": {"strategy_summaries": {}},
+        }
+
+    monkeypatch.setattr(
+        "agentbench.real_model_runner.run_real_model_benchmark",
+        fake_run,
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        ["agentbench-llm", "--trials", "2", "--run-id", "multi"],
+    )
+
+    from agentbench.real_model_runner import main
+
+    main()
+    assert calls == ["multi-t1", "multi-t2"]

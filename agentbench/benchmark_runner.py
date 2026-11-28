@@ -355,7 +355,8 @@ def run_benchmark(
     }
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Command-line entry point for deterministic Track A benchmark."""
     from benchmarks.tasks import BENCHMARK_TASKS
 
     report = run_benchmark(BENCHMARK_TASKS)
@@ -381,3 +382,7 @@ if __name__ == "__main__":
         f"{comparison['completion_rate_difference_percentage_points']:+.2f} "
         "percentage points"
     )
+
+
+if __name__ == "__main__":
+    main()
