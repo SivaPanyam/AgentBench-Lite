@@ -5,6 +5,7 @@ from agentbench.execution import (
     ToolResult,
     create_default_registry,
     execute_tool,
+    wrap_registry_with_transient_failures,
 )
 from agentbench.tools import Tool, ToolRegistry
 
@@ -227,3 +228,24 @@ def test_failure_result_has_consistent_structure(registry):
     assert result.result is None
     assert isinstance(result.error, dict)
     assert set(result.error) == {"code", "message"}
+
+
+def test_transient_failure_wrapper_fails_then_succeeds(registry):
+    flaky_registry = wrap_registry_with_transient_failures(registry, fail_count=1)
+
+    first = execute_tool(
+        flaky_registry,
+        "calculator",
+        {"a": 4, "b": 6, "operation": "add"},
+    )
+    second = execute_tool(
+        flaky_registry,
+        "calculator",
+        {"a": 4, "b": 6, "operation": "add"},
+    )
+
+    assert first.success is False
+    assert first.error["code"] == "execution_error"
+    assert "Transient service timeout" in first.error["message"]
+    assert second.success is True
+    assert second.result == 10

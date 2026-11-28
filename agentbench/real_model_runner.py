@@ -16,7 +16,10 @@ from typing import Any
 
 from agentbench.agent import AgentConfig, AgentResult, run_agent
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
-from agentbench.execution import create_default_registry
+from agentbench.execution import (
+    create_default_registry,
+    wrap_registry_with_transient_failures,
+)
 from agentbench.ollama_model import OllamaModel
 
 
@@ -46,8 +49,12 @@ def _to_jsonable(value: Any) -> Any:
 def _expected_status_for_strategy(
     task: BenchmarkTask,
     strategy: str,
+    transient_failures: bool = False,
 ) -> str:
-    """Apply the expected-status policy used by the existing benchmark."""
+    """Apply the expected-status policy used by the benchmark."""
+    if transient_failures and task.expected_status == "success":
+        return "success" if strategy == "recovery" else "failed"
+
     if task.category == "recovery_success":
         return "success" if strategy == "recovery" else "failed"
 
@@ -59,6 +66,7 @@ def _run_one_task(
     model_name: str,
     strategy: str,
     timeout: float,
+    transient_failures: bool = False,
 ) -> dict[str, Any]:
     """Execute one benchmark task using the selected real model."""
     model = OllamaModel(
@@ -66,6 +74,8 @@ def _run_one_task(
         timeout=timeout,
     )
     registry = create_default_registry()
+    if transient_failures:
+        registry = wrap_registry_with_transient_failures(registry, fail_count=1)
 
     config = AgentConfig(
         strategy=strategy,
@@ -85,7 +95,9 @@ def _run_one_task(
     )
 
     elapsed_seconds = time.perf_counter() - start
-    expected_status = _expected_status_for_strategy(task, strategy)
+    expected_status = _expected_status_for_strategy(
+        task, strategy, transient_failures=transient_failures
+    )
 
     error_counts = Counter(
         (attempt.error or {}).get("code", "unknown_error")
@@ -274,6 +286,7 @@ def run_real_model_benchmark(
     strategies: tuple[str, ...] = ("baseline", "recovery"),
     timeout: float = 120.0,
     limit: int | None = None,
+    transient_failures: bool = False,
 ) -> dict[str, Any]:
     """Run real-model evaluations and save separate JSON result files."""
     validate_benchmark(tasks)
@@ -352,6 +365,7 @@ def run_real_model_benchmark(
                 model_name=model_name,
                 strategy=strategy,
                 timeout=float(timeout),
+                transient_failures=transient_failures,
             )
             records.append(record)
 
@@ -453,6 +467,11 @@ def main() -> None:
         help="Benchmark dataset to run (track_b=real-model tasks, track_a=deterministic tasks).",
     )
     parser.add_argument(
+        "--transient-failures",
+        action="store_true",
+        help="Simulate a transient execution_error on the first call to each tool.",
+    )
+    parser.add_argument(
         "--run-id",
         default=None,
         help="Optional identifier for output filenames.",
@@ -477,6 +496,7 @@ def main() -> None:
         timeout=args.timeout,
         limit=args.limit,
         run_id=args.run_id,
+        transient_failures=args.transient_failures,
     )
 
     print("\n===== REAL-MODEL EVALUATION SUMMARY =====")

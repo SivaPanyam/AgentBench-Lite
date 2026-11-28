@@ -65,6 +65,48 @@ def create_default_registry() -> ToolRegistry:
     return registry
 
 
+def wrap_registry_with_transient_failures(
+    registry: ToolRegistry,
+    fail_count: int = 1,
+    error_message: str = "Transient service timeout (simulated); retry the tool call.",
+) -> ToolRegistry:
+    """Return a new registry whose tools fail transiently for the first N calls."""
+    if isinstance(fail_count, bool) or not isinstance(fail_count, int) or fail_count < 1:
+        raise ValueError("fail_count must be a positive integer.")
+
+    wrapped = ToolRegistry()
+
+    for name in registry.list_tools():
+        tool = registry.get(name)
+        if tool is None:
+            continue
+
+        state = {"calls": 0}
+        original_fn = tool.function
+
+        def flaky_fn(
+            *args: Any,
+            _fn=original_fn,
+            _state=state,
+            **kwargs: Any,
+        ) -> Any:
+            _state["calls"] += 1
+            if _state["calls"] <= fail_count:
+                raise ValueError(error_message)
+            return _fn(*args, **kwargs)
+
+        wrapped.register(
+            Tool(
+                name=tool.name,
+                description=tool.description,
+                argument_schema=dict(tool.argument_schema),
+                function=flaky_fn,
+            )
+        )
+
+    return wrapped
+
+
 def execute_tool(
     registry: ToolRegistry,
     tool_name: str,

@@ -1,0 +1,764 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-11-28T14:40:04.686751+00:00",
+  "model": "llama3.2:latest",
+  "results": [
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 47.8043,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 43,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 43,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 36.9283,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 43,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 43,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 32.727,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 27,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 27,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 53.1074,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 27,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 27,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 45.4511,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 108,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": false
+    },
+    {
+      "actual_result": 108,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 42.0305,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 108,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 108,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 45.4469,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 12,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": false
+    },
+    {
+      "actual_result": 12.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 39.0642,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 12.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 44.6034,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 5,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 40.6811,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 31.8589,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 4.0,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": false
+    },
+    {
+      "actual_result": 4.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 35.4113,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Transient service timeout (simulated); retry the tool call."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Transient service timeout (simulated); retry the tool call."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 4.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": true
+    }
+  ],
+  "run_id": "transient-llama32-20261128",
+  "started_at_utc": "2026-11-28T14:31:49.559297+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

@@ -1,0 +1,92 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-11-28T14:40:04.686751+00:00",
+  "run_id": "transient-llama32-20261128",
+  "started_at_utc": "2026-11-28T14:31:49.559297+00:00",
+  "summary": {
+    "methodology": {
+      "completion_definition": "Agent status is success and the tool result matches the task's expected result.",
+      "execution_mode": "live Ollama model",
+      "expected_status_match_definition": "The agent's terminal status matches the benchmark's strategy-specific expected status.",
+      "registry": "create_default_registry",
+      "repeatability_note": "The same tasks and configuration can be rerun, but live model responses and timing may vary between runs.",
+      "task_order": "benchmark dataset order"
+    },
+    "model": "llama3.2:latest",
+    "strategies": [
+      "baseline",
+      "recovery"
+    ],
+    "strategy_summaries": {
+      "baseline": {
+        "average_elapsed_seconds": 41.3153,
+        "by_category": {
+          "calculator": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 6,
+            "status_counts": {
+              "failed": 6
+            },
+            "task_count": 6
+          }
+        },
+        "completed_tasks": 0,
+        "completion_rate": 0.0,
+        "error_counts": {
+          "execution_error": 6
+        },
+        "expected_status_match_rate": 1.0,
+        "expected_status_matches": 6,
+        "failed_tasks": 6,
+        "recovered_after_failure_count": 0,
+        "recovery_success_rate": 0.0,
+        "recovery_triggered_count": 0,
+        "status_counts": {
+          "failed": 6
+        },
+        "status_mismatches": 0,
+        "task_count": 6,
+        "total_elapsed_seconds": 247.8916,
+        "total_repeated_actions": 0,
+        "total_retries": 0,
+        "total_steps": 6
+      },
+      "recovery": {
+        "average_elapsed_seconds": 41.2038,
+        "by_category": {
+          "calculator": {
+            "completed_tasks": 6,
+            "completion_rate": 1.0,
+            "expected_status_matches": 6,
+            "status_counts": {
+              "success": 6
+            },
+            "task_count": 6
+          }
+        },
+        "completed_tasks": 6,
+        "completion_rate": 1.0,
+        "error_counts": {
+          "execution_error": 6
+        },
+        "expected_status_match_rate": 1.0,
+        "expected_status_matches": 6,
+        "failed_tasks": 0,
+        "recovered_after_failure_count": 6,
+        "recovery_success_rate": 1.0,
+        "recovery_triggered_count": 6,
+        "status_counts": {
+          "success": 6
+        },
+        "status_mismatches": 0,
+        "task_count": 6,
+        "total_elapsed_seconds": 247.2228,
+        "total_repeated_actions": 6,
+        "total_retries": 6,
+        "total_steps": 12
+      }
+    },
+    "task_count": 6
+  }
+}

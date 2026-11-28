@@ -1,0 +1,2147 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-11-28T14:31:48.868645+00:00",
+  "model": "qwen2.5:3b",
+  "results": [
+    {
+      "actual_result": 43,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 55.2735,
+      "error_counts": {},
+      "expected_result": 43,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 43,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 43,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 9.6772,
+      "error_counts": {},
+      "expected_result": 43,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 43,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 27,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 38.3833,
+      "error_counts": {},
+      "expected_result": 27,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 27,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 27,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 10.5977,
+      "error_counts": {},
+      "expected_result": 27,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 27,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 108,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 36.8426,
+      "error_counts": {},
+      "expected_result": 108,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 108,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 108,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 10.7268,
+      "error_counts": {},
+      "expected_result": 108,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 108,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 12.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 39.0889,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 12.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 12.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 13.4122,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 12.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 35.5053,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": true
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 9.2409,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": true
+    },
+    {
+      "actual_result": 4.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 30.7081,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 4.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": true
+    },
+    {
+      "actual_result": 4.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 10.6116,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 4.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": true
+    },
+    {
+      "actual_result": 6.2137,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 10 kilometers to miles.",
+      "elapsed_seconds": 44.26,
+      "error_counts": {},
+      "expected_result": 6.2137,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 6.2137,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 6.2137,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 10 kilometers to miles.",
+      "elapsed_seconds": 12.2003,
+      "error_counts": {},
+      "expected_result": 6.2137,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 6.2137,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 8.0467,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 5 miles to kilometers.",
+      "elapsed_seconds": 41.9298,
+      "error_counts": {},
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 5
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 8.0467,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 8.0467,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 5 miles to kilometers.",
+      "elapsed_seconds": 14.0976,
+      "error_counts": {},
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 5
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 8.0467,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 212.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 100 degrees Celsius to Fahrenheit.",
+      "elapsed_seconds": 34.6966,
+      "error_counts": {},
+      "expected_result": 212.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Celsius",
+            "to_unit": "Fahrenheit",
+            "value": 100
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 212.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 212.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 100 degrees Celsius to Fahrenheit.",
+      "elapsed_seconds": 11.736,
+      "error_counts": {},
+      "expected_result": 212.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Celsius",
+            "to_unit": "Fahrenheit",
+            "value": 100
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 212.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 32 degrees Fahrenheit to Celsius.",
+      "elapsed_seconds": 31.9171,
+      "error_counts": {},
+      "expected_result": 0.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 32 degrees Fahrenheit to Celsius.",
+      "elapsed_seconds": 10.2859,
+      "error_counts": {},
+      "expected_result": 0.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_004",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'python' using mock_lookup.",
+      "elapsed_seconds": 31.4598,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'python' using mock_lookup.",
+      "elapsed_seconds": 7.481,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'java' using mock_lookup.",
+      "elapsed_seconds": 34.0972,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'java' using mock_lookup.",
+      "elapsed_seconds": 8.583,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'pytest' using mock_lookup.",
+      "elapsed_seconds": 35.9316,
+      "error_counts": {},
+      "expected_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "pytest"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "pytest",
+              "type": "testing_framework",
+              "year": 2004
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_003",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'pytest' using mock_lookup.",
+      "elapsed_seconds": 7.0423,
+      "error_counts": {},
+      "expected_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "pytest"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "pytest",
+              "type": "testing_framework",
+              "year": 2004
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_003",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Divide 25 by 0 using the calculator.",
+      "elapsed_seconds": 28.811,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Divide 25 by 0 using the calculator.",
+      "elapsed_seconds": 35.3779,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Look up 'rust' using mock_lookup.",
+      "elapsed_seconds": 36.5619,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Look up 'rust' using mock_lookup.",
+      "elapsed_seconds": 32.7886,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Convert 10 kilograms to miles using unit_converter.",
+      "elapsed_seconds": 39.502,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Convert 10 kilograms to miles using unit_converter.",
+      "elapsed_seconds": 33.4412,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First try to divide 10 by 0 with the calculator; if that fails, add 10 and 5 instead.",
+      "elapsed_seconds": 33.0849,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 15,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "success",
+      "category": "recovery_success",
+      "description": "First try to divide 10 by 0 with the calculator; if that fails, add 10 and 5 instead.",
+      "elapsed_seconds": 36.5507,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 15,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_001",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First look up 'ruby' with mock_lookup; if that fails, look up 'python' instead.",
+      "elapsed_seconds": 28.4972,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "ruby"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: ruby'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: ruby'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_002",
+      "task_success": false
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "recovery_success",
+      "description": "First look up 'ruby' with mock_lookup; if that fails, look up 'python' instead.",
+      "elapsed_seconds": 27.1314,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "ruby"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: ruby'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: ruby'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "python"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_002",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First convert 50 meters to yards with unit_converter; if that fails, convert 5 miles to kilometers instead.",
+      "elapsed_seconds": 31.841,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 8.0467,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "yards",
+            "value": 50
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to yards"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to yards"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First convert 50 meters to yards with unit_converter; if that fails, convert 5 miles to kilometers instead.",
+      "elapsed_seconds": 33.4348,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "yards",
+            "value": 50
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to yards"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to yards"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "yards",
+            "value": 50
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to yards"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to yards"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "First look up 'golang' with mock_lookup; if that fails, look up 'elixir' instead.",
+      "elapsed_seconds": 27.885,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "golang"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: golang'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: golang'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_failure"
+      ],
+      "task_id": "rm_recfail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "First look up 'golang' with mock_lookup; if that fails, look up 'elixir' instead.",
+      "elapsed_seconds": 27.4586,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "golang"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: golang'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: golang'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "elixir"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: elixir'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: elixir'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "qwen2.5:3b",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_failure"
+      ],
+      "task_id": "rm_recfail_001",
+      "task_success": false
+    }
+  ],
+  "run_id": "track-b-qwen25-3b-20261128",
+  "started_at_utc": "2026-11-28T14:13:50.686130+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

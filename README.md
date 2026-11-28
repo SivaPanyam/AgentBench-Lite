@@ -9,6 +9,7 @@ AgentBench Lite investigates how bounded corrective recovery affects the reliabi
 
 ## Table of Contents
 
+- [Why Use AgentBench Lite?](#why-use-agentbench-lite)
 - [Research Question](#research-question)
 - [Architecture](#architecture)
 - [How the Agent Works](#how-the-agent-works)
@@ -24,6 +25,16 @@ AgentBench Lite investigates how bounded corrective recovery affects the reliabi
 - [Experimental Findings](#experimental-findings)
 - [Current Limitations](#current-limitations)
 - [Future Improvements](#future-improvements)
+
+## Why Use AgentBench Lite?
+
+Most LLM agent demos only test the "happy path." In production, tool calls fail—APIs time out, models pass wrong argument types, or fallback instructions are ignored—and naive retry loops burn latency and tokens without improving outcomes.
+
+**AgentBench Lite** is built for:
+
+- **AI Engineers building tool-using agents**: Test whether your retry policy, loop guard (`stop_on_repeat`), and schema validation actually improve reliability before deploying, rather than guessing.
+- **Model Evaluators & Teams choosing small/local models**: Compare local models (e.g., `llama3.2:latest` vs. `qwen2.5:3b`) offline on Ollama using reproducible tasks and structured failure taxonomy (`unknown_tool`, `validation_error`, `execution_error`, `invalid_action`, `step_limit`).
+- **Researchers studying agent recovery**: Separate **transient infrastructure failures** (where bounded retries lift completion from 0% to 100%) from **semantic fallback failures** (where recovery depends on model reasoning), without needing paid cloud APIs or complex external sandboxes.
 
 ## Research Question
 
@@ -120,9 +131,10 @@ AgentBench Lite/
 ├── agentbench/
 │   ├── __init__.py
 │   ├── agent.py                # AgentAction, MockModel, AgentConfig, run_agent
+│   ├── analyze_experiments.py  # Multi-trial & cross-model summary aggregator
 │   ├── benchmark.py            # BenchmarkTask, VALID_CATEGORIES, validate_benchmark
 │   ├── benchmark_runner.py     # Track A deterministic runner & JSON persistence
-│   ├── execution.py            # ToolResult, create_default_registry, execute_tool
+│   ├── execution.py            # ToolResult, create_default_registry, execute_tool, transient-failure wrapper
 │   ├── ollama_model.py         # OllamaModel two-stage structured-output adapter
 │   ├── real_model_runner.py    # Track B live-model runner & CLI
 │   ├── tools.py                # Tool, ToolRegistry, calculator, unit_converter, mock_lookup
@@ -130,12 +142,15 @@ AgentBench Lite/
 ├── benchmarks/
 │   ├── tasks.py                # Track A: 31 deterministic benchmark tasks
 │   └── real_model_tasks.py     # Track B: 20 real-model natural-language tasks
+├── experiments/
+│   └── FINDINGS.md             # Generated cross-model & transient-failure report
 ├── results/
 │   ├── benchmark_*.json        # Preserved Track A deterministic runs
 │   ├── repro_check/            # Track A reproducibility verification (run_a == run_b)
 │   └── real_model/             # Preserved Track B / Phase 5 live-model runs
 ├── tests/
 │   ├── test_agent.py
+│   ├── test_analyze_experiments.py
 │   ├── test_benchmark.py
 │   ├── test_benchmark_runner.py
 │   ├── test_execution.py
@@ -173,7 +188,7 @@ ollama list
 
 ## Running the Tests
 
-Run the full automated test suite (161 tests, no live Ollama server required):
+Run the full automated test suite (164 tests, no live Ollama server required):
 
 ```powershell
 python -m pytest -q
@@ -199,7 +214,14 @@ Optional flags:
 - `--dataset track_b|track_a`: Select Track B (`REAL_MODEL_TASKS`, default) or Track A (`BENCHMARK_TASKS`, for historical comparison).
 - `--strategy baseline|recovery|both`: Select which strategies to run.
 - `--limit N`: Run only the first `N` tasks for smoke testing.
+- `--transient-failures`: Inject a simulated transient `execution_error` on the first call to each tool to isolate transient-error recovery.
 - `--timeout SECONDS`: Per-request Ollama HTTP timeout (default `120`).
+
+Generate a cross-model and multi-trial Markdown report from `results/real_model/`:
+
+```powershell
+python -m agentbench.analyze_experiments --output experiments/FINDINGS.md
+```
 
 ## Interpreting Results & Failure Classifications
 
@@ -224,33 +246,31 @@ Both runners write detailed per-task traces (`history`) and aggregated summaries
 
 Recovery adds **+9.68 percentage points** in the deterministic suite at the cost of 5 additional steps and 5 retries, with 100% status agreement.
 
-### Track B — Live `llama3.2:latest` (`track-b-llama32-20261128`, 20 tasks)
+### Side-by-Side Comparison Across Tracks & Failure Regimes
 
-| Metric | Baseline | Recovery |
-| --- | ---: | ---: |
-| Completed tasks | 13 / 20 (65.0%) | 14 / 20 (70.0%) |
-| Expected-status matches | 20 / 20 (100.0%) | 18 / 20 (90.0%) |
-| Total steps | 20 | 28 |
-| Total retries | 0 | 7 |
-| Repeated actions | 0 | 4 |
-| Recovery success rate | — | 1 / 7 (14.3%) |
-| Avg elapsed time | 42.29 s | 27.61 s |
+| Evaluation Track / Regime | Model | Tasks | Baseline | Recovery | Uplift | Steps (B/R) | Recovery Success |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Track A: Deterministic** (`20261128T133055Z`) | `MockModel` | 31 | 15/31 (48.4%) | 18/31 (58.1%) | **+9.68 pp** | 31 / 36 | 3/5 (60.0%) |
+| **Track B: Semantic Fallback** (`track-b-llama32-20261128`) | `llama3.2:latest` | 20 | 13/20 (65.0%) | 14/20 (70.0%) | **+5.00 pp** | 20 / 28 | 1/7 (14.3%) |
+| **Track B: Semantic Fallback** (`track-b-qwen25-3b-20261128`) | `qwen2.5:3b` | 20 | 13/20 (65.0%) | 15/20 (75.0%) | **+10.00 pp** | 20 / 27 | 2/7 (28.6%) |
+| **Track B: Transient Failures** (`transient-llama32-20261128`) | `llama3.2:latest` | 6 | 0/6 (0.0%) | 6/6 (100.0%) | **+100.00 pp** | 6 / 12 | 6/6 (100.0%) |
+| **Track B: Transient Failures** (`transient-qwen25-3b-20261128`) | `qwen2.5:3b` | 6 | 0/6 (0.0%) | 6/6 (100.0%) | **+100.00 pp** | 6 / 12 | 6/6 (100.0%) |
 
-**Key observations**:
-1. **Prompt grounding matters**: Removing a hardcoded `10 + 5` example from `OllamaModel` eliminated earlier prompt-anchoring hallucinations, yielding **13/13 (100%)** 1-step accuracy on all core arithmetic, unit-conversion, and lookup tasks.
-2. **Recovery helps selectively**: On `rm_rec_001` (divide by zero followed by fallback addition), `baseline` failed while `recovery` succeeded at step 2 (+5.0 pp overall completion).
-3. **Recovery overhead on impossible or complex fallback tasks**: On impossible requests (`rm_fail_001`–`003`) and `rm_rec_002`–`003`, `recovery` triggered 7 retries (14.3% recovery success rate) and 4 repeated actions, increasing total steps from 20 to 28.
-4. *(Historical Phase 5 runs on `BENCHMARK_TASKS` such as `phase5-alias-fix-20261022` are preserved unmodified in `results/real_model/` for comparison.)*
+**Key findings**:
+1. **Bounded recovery excels on transient failures**: When tools fail transiently on the first attempt (`execution_error`), `max_retries=1` lifts completion from **0.0% to 100.0%** across both `llama3.2:latest` and `qwen2.5:3b`.
+2. **Semantic fallback depends on model reasoning**: When recovery requires pivoting to a *different* fallback tool/argument (`rm_rec_001`–`003`), `qwen2.5:3b` (`28.6%` recovery success, `+10.00 pp` overall) outperforms `llama3.2:latest` (`14.3%` recovery success, `+5.00 pp` overall).
+3. **Prompt grounding eliminates anchoring**: Removing a hardcoded `10 + 5` example from `OllamaModel` yielded **13/13 (100%)** 1-step accuracy on all core tasks for both models.
+4. *(Full aggregated tables are in [experiments/FINDINGS.md](experiments/FINDINGS.md); historical Phase 5 runs remain preserved in `results/real_model/`.)*
 
 ## Current Limitations
 
-- **Single local model tested**: Track B results reflect `llama3.2:latest` (3B-class); larger models may exhibit higher recovery success rates.
-- **Single-trial live evaluation**: Live LLM inference is stochastic; repeated trials are needed for statistical confidence intervals.
+- **3B-class local models**: Track B results evaluate `llama3.2:latest` and `qwen2.5:3b`; larger models (7B–70B+) may exhibit higher semantic-fallback recovery rates.
+- **Single-trial Track B runs**: Live LLM inference is stochastic; multi-trial runs (`analyze_experiments.py`) are supported but only single Track B trials were executed per regime here.
 - **Bounded retry budget (`max_retries <= 1`)**: Multi-step recovery chains requiring more than one retry are not evaluated.
-- **Local deterministic tools**: Networked/flaky external APIs and transient I/O errors are not simulated.
+- **Local deterministic tools**: External network APIs, authentication failures, and rate-limit headers are not evaluated beyond simulated transient `execution_error` injection.
 
 ## Future Improvements
 
-- Multi-trial Track B runner with variance and confidence-interval reporting.
-- Cross-model Track B comparison (e.g., `qwen2.5:3b`, `gemma3:1b`, larger tool-use models).
-- Transient failure injection (e.g., simulated flaky tool calls) to isolate genuine transient-error recovery from semantic fallback recovery.
+- Multi-trial (3–5x) Track B sweeps with `analyze_experiments.py` to compute confidence intervals.
+- Evaluating larger tool-calling models (7B+ / cloud APIs) on the same Track B suite.
+- Multi-hop tasks requiring chained tool calls across `calculator`, `unit_converter`, and `mock_lookup`.

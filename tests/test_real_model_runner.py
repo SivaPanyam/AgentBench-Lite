@@ -52,3 +52,26 @@ def test_real_model_runner_tracks_recovery_and_repeat_metrics(tmp_path):
     results_path = tmp_path / "real_model_results_track_b_unit.json"
     data = json.loads(results_path.read_text(encoding="utf-8"))
     assert len(data["results"]) == 2
+
+
+def test_real_model_runner_transient_failures_mode(tmp_path):
+    task = next(item for item in REAL_MODEL_TASKS if item.task_id == "rm_calc_001")
+    action = AgentAction("calculator", {"operation": "add", "a": 14, "b": 29})
+
+    with patch("agentbench.real_model_runner.OllamaModel") as mock_cls:
+        mock_cls.return_value.next_action.side_effect = [action, action, action]
+
+        report = run_real_model_benchmark(
+            tasks=(task,),
+            model_name="mock-ollama",
+            output_dir=tmp_path,
+            run_id="track_b_transient_unit",
+            transient_failures=True,
+        )
+
+    summary = report["summary"]["strategy_summaries"]
+    assert summary["baseline"]["completed_tasks"] == 0
+    assert summary["baseline"]["expected_status_matches"] == 1
+    assert summary["recovery"]["completed_tasks"] == 1
+    assert summary["recovery"]["expected_status_matches"] == 1
+    assert summary["recovery"]["recovery_success_rate"] == 1.0
