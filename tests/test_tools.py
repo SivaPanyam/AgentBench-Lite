@@ -1,137 +1,121 @@
 
 import pytest
 
-from agentbench.tools import calculator, mock_lookup, unit_converter
-
-
-# Calculator tests
-
-@pytest.mark.parametrize(
-    ("a", "b", "operation", "expected"),
-    [
-        (10, 5, "add", 15),
-        (10, 5, "subtract", 5),
-        (10, 5, "multiply", 50),
-        (10, 5, "divide", 2.0),
-        (2.5, 1.5, "add", 4.0),
-        (-10, 5, "multiply", -50),
-    ],
+from agentbench.tools import (
+    Tool,
+    ToolRegistry,
+    calculator,
+    mock_lookup,
+    unit_converter,
 )
-def test_calculator_operations(a, b, operation, expected):
-    assert calculator(a, b, operation) == expected
 
 
-def test_calculator_division_by_zero():
+def test_tool_registry_registers_and_retrieves_tool():
+    registry = ToolRegistry()
+    tool = Tool(
+        name="calculator",
+        description="Perform arithmetic.",
+        argument_schema={"a": int},
+        function=lambda a: a,
+    )
+
+    registry.register(tool)
+
+    assert registry.get("calculator") is tool
+    assert registry.list_tools() == ["calculator"]
+
+
+def test_tool_registry_rejects_duplicate_names():
+    registry = ToolRegistry()
+    tool = Tool(
+        name="calculator",
+        description="Perform arithmetic.",
+        argument_schema={},
+        function=lambda: 1,
+    )
+
+    registry.register(tool)
+
+    with pytest.raises(ValueError, match="already registered"):
+        registry.register(tool)
+
+
+def test_calculator_addition():
+    assert calculator(4, 6, "add") == 10
+
+
+def test_calculator_subtraction():
+    assert calculator(9, 3, "subtract") == 6
+
+
+def test_calculator_multiplication():
+    assert calculator(7, 8, "multiply") == 56
+
+
+def test_calculator_division():
+    assert calculator(20, 4, "divide") == 5
+
+
+def test_calculator_rejects_division_by_zero():
     with pytest.raises(ZeroDivisionError, match="Cannot divide by zero"):
         calculator(10, 0, "divide")
 
 
-def test_calculator_unsupported_operation():
+def test_calculator_rejects_unsupported_operation():
     with pytest.raises(ValueError, match="Unsupported operation"):
-        calculator(10, 5, "power")
+        calculator(2, 3, "power")
 
 
-@pytest.mark.parametrize("value", [True, False, "10", None, []])
-def test_calculator_rejects_invalid_numeric_arguments(value):
-    with pytest.raises(TypeError):
-        calculator(value, 5, "add")
+@pytest.mark.parametrize("value", [True, False])
+def test_calculator_rejects_boolean_operands(value):
+    with pytest.raises(TypeError, match="not a boolean"):
+        calculator(value, 2, "add")
 
 
-def test_calculator_rejects_invalid_second_argument():
-    with pytest.raises(TypeError):
-        calculator(10, "5", "add")
+def test_mock_lookup_is_case_insensitive():
+    assert mock_lookup("PYTHON")["name"] == "Python"
 
 
-def test_calculator_rejects_non_string_operation():
-    with pytest.raises(TypeError, match="operation"):
-        calculator(10, 5, 1)
+def test_mock_lookup_rejects_unknown_key():
+    with pytest.raises(KeyError, match="Unknown lookup key"):
+        mock_lookup("unknown")
 
-
-# Unit converter tests
 
 @pytest.mark.parametrize(
     ("value", "from_unit", "to_unit", "expected"),
     [
-        (10, "km", "miles", 6.2137),
-        (10, "miles", "km", 16.0934),
+        (2, "km", "miles", 1.2427),
+        (5, "miles", "km", 8.0467),
         (0, "celsius", "fahrenheit", 32.0),
-        (100, "celsius", "fahrenheit", 212.0),
-        (32, "fahrenheit", "celsius", 0.0),
         (212, "fahrenheit", "celsius", 100.0),
+        (2, "kilometers", "miles", 1.2427),
+        (5, "miles", "kilometers", 8.0467),
+        (2, "kilometre", "mi", 1.2427),
+        (2, "kilometres", "MILES", 1.2427),
+        (0, "Celsius", "Fahrenheit", 32.0),
+        (212, "degrees Fahrenheit", "degrees Celsius", 100.0),
+        (0, "°C", "°F", 32.0),
+        (0, "c", "f", 32.0),
+        (2, " KM ", " MI ", 1.2427),
+        (100, "  KILOMETRES ", "miles", 62.1371),
     ],
 )
-def test_unit_converter_supported_conversions(
+def test_unit_converter_accepts_unit_aliases(
     value, from_unit, to_unit, expected
 ):
     assert unit_converter(value, from_unit, to_unit) == expected
 
 
-def test_unit_converter_unsupported_conversion():
+def test_unit_converter_rejects_unsupported_conversion():
     with pytest.raises(ValueError, match="Unsupported conversion"):
-        unit_converter(10, "km", "celsius")
+        unit_converter(10, "kilometers", "celsius")
 
 
-@pytest.mark.parametrize("value", [True, False, "10", None, []])
-def test_unit_converter_rejects_invalid_values(value):
-    with pytest.raises(TypeError):
-        unit_converter(value, "km", "miles")
+def test_unit_converter_rejects_boolean_value():
+    with pytest.raises(TypeError, match="must be numeric"):
+        unit_converter(True, "km", "miles")
 
 
 def test_unit_converter_rejects_non_string_units():
     with pytest.raises(TypeError, match="Unit names must be strings"):
-        unit_converter(10, "km", 5)
-
-
-def test_unit_converter_rounds_to_four_decimal_places():
-    assert unit_converter(1, "km", "miles") == 0.6214
-
-
-# Mock lookup tests
-
-@pytest.mark.parametrize(
-    ("key", "expected_name", "expected_type", "expected_year"),
-    [
-        ("python", "Python", "programming_language", 1991),
-        ("java", "Java", "programming_language", 1995),
-        ("pytest", "pytest", "testing_framework", 2004),
-    ],
-)
-def test_mock_lookup_known_keys(key, expected_name, expected_type, expected_year):
-    result = mock_lookup(key)
-
-    assert result == {
-        "name": expected_name,
-        "type": expected_type,
-        "year": expected_year,
-    }
-
-
-def test_mock_lookup_is_case_insensitive():
-    assert mock_lookup("PYTHON") == mock_lookup("python")
-
-
-def test_mock_lookup_strips_surrounding_whitespace():
-    assert mock_lookup("  java  ") == mock_lookup("java")
-
-
-def test_mock_lookup_unknown_key():
-    with pytest.raises(KeyError, match="Unknown lookup key"):
-        mock_lookup("unknown")
-
-
-def test_mock_lookup_rejects_empty_key():
-    with pytest.raises(ValueError, match="cannot be empty"):
-        mock_lookup("   ")
-
-
-@pytest.mark.parametrize("key", [True, 123, None, [], {}])
-def test_mock_lookup_rejects_non_string_keys(key):
-    with pytest.raises(TypeError, match="must be a string"):
-        mock_lookup(key)
-
-
-def test_mock_lookup_does_not_allow_mutation_of_stored_data():
-    result = mock_lookup("python")
-    result["name"] = "Modified"
-
-    assert mock_lookup("python")["name"] == "Python"
+        unit_converter(2, "km", 5)

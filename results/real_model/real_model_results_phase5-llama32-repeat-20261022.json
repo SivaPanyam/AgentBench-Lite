@@ -1,0 +1,5223 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-10-22T16:51:31.927624+00:00",
+  "model": "llama3.2:latest",
+  "results": [
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add two numbers.",
+      "elapsed_seconds": 29.4832,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add two numbers.",
+      "elapsed_seconds": 31.5712,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract two numbers.",
+      "elapsed_seconds": 30.3058,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract two numbers.",
+      "elapsed_seconds": 29.9468,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Multiply two numbers.",
+      "elapsed_seconds": 31.4082,
+      "error_counts": {},
+      "expected_result": 56,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_003",
+      "task_success": false
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Multiply two numbers.",
+      "elapsed_seconds": 29.6754,
+      "error_counts": {},
+      "expected_result": 56,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_003",
+      "task_success": false
+    },
+    {
+      "actual_result": 3.0,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Divide two numbers.",
+      "elapsed_seconds": 30.5823,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_004",
+      "task_success": false
+    },
+    {
+      "actual_result": 3.0,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Divide two numbers.",
+      "elapsed_seconds": 30.3296,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 12,
+            "b": 4,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 3.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_004",
+      "task_success": false
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "step_limit",
+      "category": "execution_failure",
+      "description": "Divide by zero.",
+      "elapsed_seconds": 30.1202,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_005",
+      "task_success": false
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "step_limit",
+      "category": "execution_failure",
+      "description": "Divide by zero.",
+      "elapsed_seconds": 29.6724,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_005",
+      "task_success": false
+    },
+    {
+      "actual_result": 2,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add a negative and a positive number.",
+      "elapsed_seconds": 30.3174,
+      "error_counts": {},
+      "expected_result": 3,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_006",
+      "task_success": false
+    },
+    {
+      "actual_result": 2,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add a negative and a positive number.",
+      "elapsed_seconds": 29.503,
+      "error_counts": {},
+      "expected_result": 3,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 5,
+            "b": -3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_006",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract a negative number.",
+      "elapsed_seconds": 29.4614,
+      "error_counts": {},
+      "expected_result": 7,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_007",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract a negative number.",
+      "elapsed_seconds": 29.6262,
+      "error_counts": {},
+      "expected_result": 7,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": -5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_007",
+      "task_success": false
+    },
+    {
+      "actual_result": 0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Multiply by zero.",
+      "elapsed_seconds": 6.5816,
+      "error_counts": {},
+      "expected_result": 0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_008",
+      "task_success": true
+    },
+    {
+      "actual_result": 0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Multiply by zero.",
+      "elapsed_seconds": 6.2279,
+      "error_counts": {},
+      "expected_result": 0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_008",
+      "task_success": true
+    },
+    {
+      "actual_result": 6.2,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add decimal values.",
+      "elapsed_seconds": 32.0301,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_009",
+      "task_success": false
+    },
+    {
+      "actual_result": 6.2,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add decimal values.",
+      "elapsed_seconds": 31.3714,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2.5,
+            "b": 3.7,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6.2,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_009",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert kilometers to miles.",
+      "elapsed_seconds": 6.4099,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 1.2427,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "km",
+            "to_unit": "mi",
+            "value": 1
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: km to mi"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: km to mi"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "unit_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert kilometers to miles.",
+      "elapsed_seconds": 13.3114,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": 1.2427,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "km",
+            "to_unit": "mi",
+            "value": 1
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: km to mi"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: km to mi"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "km",
+            "to_unit": "mi",
+            "value": 1
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: km to mi"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: km to mi"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "unit_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert miles to kilometers.",
+      "elapsed_seconds": 6.1633,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 1
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: miles to kilometers"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: miles to kilometers"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "unit_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert miles to kilometers.",
+      "elapsed_seconds": 12.1176,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 1
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: miles to kilometers"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: miles to kilometers"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 1
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: miles to kilometers"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: miles to kilometers"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "unit_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 32.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert Celsius to Fahrenheit.",
+      "elapsed_seconds": 6.2609,
+      "error_counts": {},
+      "expected_result": 32.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "celsius",
+            "to_unit": "fahrenheit",
+            "value": 0
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 32.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 32.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert Celsius to Fahrenheit.",
+      "elapsed_seconds": 6.0964,
+      "error_counts": {},
+      "expected_result": 32.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "celsius",
+            "to_unit": "fahrenheit",
+            "value": 0
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 32.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert Fahrenheit to Celsius.",
+      "elapsed_seconds": 6.3503,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 100.0,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: Fahrenheit to Celsius"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: Fahrenheit to Celsius"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "unit_004",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unit_conversion",
+      "description": "Convert Fahrenheit to Celsius.",
+      "elapsed_seconds": 12.6933,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": 100.0,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: Fahrenheit to Celsius"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: Fahrenheit to Celsius"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 0
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: Fahrenheit to Celsius"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: Fahrenheit to Celsius"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "unit_004",
+      "task_success": false
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up Python.",
+      "elapsed_seconds": 5.9286,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "Python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up Python.",
+      "elapsed_seconds": 5.3791,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "Python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up Java.",
+      "elapsed_seconds": 5.6744,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "Java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up Java.",
+      "elapsed_seconds": 5.4127,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "Java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "tool_selection",
+      "description": "Select calculator to compute a sum.",
+      "elapsed_seconds": 29.7972,
+      "error_counts": {},
+      "expected_result": 23,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "toolselect_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "tool_selection",
+      "description": "Select calculator to compute a sum.",
+      "elapsed_seconds": 29.7189,
+      "error_counts": {},
+      "expected_result": 23,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "toolselect_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unknown_tool",
+      "description": "Call a nonexistent tool.",
+      "elapsed_seconds": 6.1572,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "/nonexistent/tool/argument"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /nonexistent/tool/argument'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /nonexistent/tool/argument'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "tool_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unknown_tool",
+      "description": "Call a nonexistent tool.",
+      "elapsed_seconds": 6.5409,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "/nonexistent/tool/argument"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /nonexistent/tool/argument'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /nonexistent/tool/argument'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "tool_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unknown_tool",
+      "description": "Call an unregistered tool.",
+      "elapsed_seconds": 13.0194,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "kilometers",
+            "value": 2
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to kilometers"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to kilometers"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "tool_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "unknown_tool",
+      "description": "Call an unregistered tool.",
+      "elapsed_seconds": 12.8206,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "kilometers",
+            "value": 2
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to kilometers"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to kilometers"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "tool_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 5.0,
+      "actual_status": "step_limit",
+      "category": "execution_failure",
+      "description": "Call calculator with an unsupported operation.",
+      "elapsed_seconds": 30.5539,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "validation_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 5.0,
+      "actual_status": "step_limit",
+      "category": "execution_failure",
+      "description": "Call calculator with an unsupported operation.",
+      "elapsed_seconds": 30.0434,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 2,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "validation_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "validation_failure",
+      "description": "Call calculator with a missing argument.",
+      "elapsed_seconds": 29.9741,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "validation_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "validation_failure",
+      "description": "Call calculator with a missing argument.",
+      "elapsed_seconds": 30.8039,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "validation_002",
+      "task_success": false
+    },
+    {
+      "actual_result": -1,
+      "actual_status": "step_limit",
+      "category": "validation_failure",
+      "description": "Call calculator with a missing operand.",
+      "elapsed_seconds": 30.2632,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "validation_003",
+      "task_success": false
+    },
+    {
+      "actual_result": -1,
+      "actual_status": "step_limit",
+      "category": "validation_failure",
+      "description": "Call calculator with a missing operand.",
+      "elapsed_seconds": 30.7488,
+      "error_counts": {},
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "validation_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "malformed_action",
+      "description": "Return a malformed agent action.",
+      "elapsed_seconds": 6.0026,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "invalid_action",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "key": "Some key to look up"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: Some key to look up'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: Some key to look up'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "malformed_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "malformed_action",
+      "description": "Return a malformed agent action.",
+      "elapsed_seconds": 11.6674,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "invalid_action",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "key": "Some key to look up"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: Some key to look up'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: Some key to look up'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "Unknown lookup key: Some key to look up"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: Unknown lookup key: Some key to look up'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: Unknown lookup key: Some key to look up'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "malformed_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "malformed_action",
+      "description": "Return a null action.",
+      "elapsed_seconds": 6.3604,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "invalid_action",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "key": "/mocks/lookup/0"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /mocks/lookup/0'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /mocks/lookup/0'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "malformed_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "malformed_action",
+      "description": "Return a null action.",
+      "elapsed_seconds": 11.6525,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "invalid_action",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "key": "/mocks/lookup/0"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /mocks/lookup/0'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /mocks/lookup/0'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "/mocks/lookup/0"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /mocks/lookup/0'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /mocks/lookup/0'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "malformed_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from an unknown tool and then add numbers.",
+      "elapsed_seconds": 30.2479,
+      "error_counts": {},
+      "expected_result": 7,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "recovery_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from an unknown tool and then add numbers.",
+      "elapsed_seconds": 29.9723,
+      "error_counts": {},
+      "expected_result": 7,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "recovery_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from invalid arguments and then multiply numbers.",
+      "elapsed_seconds": 29.8122,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "recovery_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from invalid arguments and then multiply numbers.",
+      "elapsed_seconds": 30.0986,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "recovery_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from an execution error and then add numbers.",
+      "elapsed_seconds": 30.6628,
+      "error_counts": {},
+      "expected_result": 13,
+      "expected_status": "failed",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "recovery_004",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "recovery_success",
+      "description": "Recover from an execution error and then add numbers.",
+      "elapsed_seconds": 32.0649,
+      "error_counts": {},
+      "expected_result": 13,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "recovery_004",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "Retry an unknown tool but fail again.",
+      "elapsed_seconds": 12.3838,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "key": "a"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: a'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: a'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "recovery_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "Retry an unknown tool but fail again.",
+      "elapsed_seconds": 18.3484,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "key": "a"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: a'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: a'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "a"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: a'"
+          },
+          "outcome": "execution_error",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: a'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 3,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "recovery_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "Fail after the corrective action also fails.",
+      "elapsed_seconds": 12.3889,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "key": "Butterfly Effect: 0.5"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: Butterfly Effect: 0.5'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: Butterfly Effect: 0.5'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "recovery_005",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "Fail after the corrective action also fails.",
+      "elapsed_seconds": 18.2483,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": -1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "key": "Butterfly Effect: 0.5"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: Butterfly Effect: 0.5'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: Butterfly Effect: 0.5'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "0.5"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: 0.5'"
+          },
+          "outcome": "execution_error",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: 0.5'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 1,
+      "steps": 3,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "recovery_005",
+      "task_success": false
+    },
+    {
+      "actual_result": 1,
+      "actual_status": "step_limit",
+      "category": "step_limit",
+      "description": "Reach the step limit before completing the task.",
+      "elapsed_seconds": 6.7464,
+      "error_counts": {},
+      "expected_result": 4,
+      "expected_status": "step_limit",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "limit_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 1,
+      "actual_status": "step_limit",
+      "category": "step_limit",
+      "description": "Reach the step limit before completing the task.",
+      "elapsed_seconds": 6.6997,
+      "error_counts": {},
+      "expected_result": 4,
+      "expected_status": "step_limit",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 0,
+            "b": 1,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 1,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "limit_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "retry_exhaustion",
+      "description": "Fail without corrective retries.",
+      "elapsed_seconds": 6.3862,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "/fail/without/corrective/retries"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /fail/without/corrective/retries'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /fail/without/corrective/retries'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "retry_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "retry_exhaustion",
+      "description": "Fail without corrective retries.",
+      "elapsed_seconds": 6.159,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "/fail/without/corrective/retries"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: /fail/without/corrective/retries'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: /fail/without/corrective/retries'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "retry_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "retry_exhaustion",
+      "description": "Fail on an unknown tool without retries.",
+      "elapsed_seconds": 12.4156,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "unit_converter",
+            "to_unit": "unit_converter",
+            "value": 2
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: unit_converter to unit_converter"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: unit_converter to unit_converter"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "retry_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "retry_exhaustion",
+      "description": "Fail on an unknown tool without retries.",
+      "elapsed_seconds": 13.458,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 2,
+            "b": 3,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "unit_converter",
+            "to_unit": "unit_converter",
+            "value": 2
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: unit_converter to unit_converter"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: unit_converter to unit_converter"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "retry_002",
+      "task_success": false
+    }
+  ],
+  "run_id": "phase5-llama32-repeat-20261022",
+  "started_at_utc": "2026-10-22T16:31:29.534747+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

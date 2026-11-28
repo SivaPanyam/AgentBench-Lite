@@ -1,0 +1,185 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-11-28T13:54:36.955296+00:00",
+  "run_id": "track-b-llama32-20261128",
+  "started_at_utc": "2026-11-28T13:31:18.849625+00:00",
+  "summary": {
+    "methodology": {
+      "completion_definition": "Agent status is success and the tool result matches the task's expected result.",
+      "execution_mode": "live Ollama model",
+      "expected_status_match_definition": "The agent's terminal status matches the benchmark's strategy-specific expected status.",
+      "registry": "create_default_registry",
+      "repeatability_note": "The same tasks and configuration can be rerun, but live model responses and timing may vary between runs.",
+      "task_order": "benchmark dataset order"
+    },
+    "model": "llama3.2:latest",
+    "strategies": [
+      "baseline",
+      "recovery"
+    ],
+    "strategy_summaries": {
+      "baseline": {
+        "average_elapsed_seconds": 42.2929,
+        "by_category": {
+          "calculator": {
+            "completed_tasks": 6,
+            "completion_rate": 1.0,
+            "expected_status_matches": 6,
+            "status_counts": {
+              "success": 6
+            },
+            "task_count": 6
+          },
+          "execution_failure": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 3,
+            "status_counts": {
+              "failed": 3
+            },
+            "task_count": 3
+          },
+          "mock_lookup": {
+            "completed_tasks": 3,
+            "completion_rate": 1.0,
+            "expected_status_matches": 3,
+            "status_counts": {
+              "success": 3
+            },
+            "task_count": 3
+          },
+          "recovery_failure": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 1,
+            "status_counts": {
+              "failed": 1
+            },
+            "task_count": 1
+          },
+          "recovery_success": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 3,
+            "status_counts": {
+              "failed": 3
+            },
+            "task_count": 3
+          },
+          "unit_conversion": {
+            "completed_tasks": 4,
+            "completion_rate": 1.0,
+            "expected_status_matches": 4,
+            "status_counts": {
+              "success": 4
+            },
+            "task_count": 4
+          }
+        },
+        "completed_tasks": 13,
+        "completion_rate": 0.65,
+        "error_counts": {
+          "execution_error": 7
+        },
+        "expected_status_match_rate": 1.0,
+        "expected_status_matches": 20,
+        "failed_tasks": 7,
+        "recovered_after_failure_count": 0,
+        "recovery_success_rate": 0.0,
+        "recovery_triggered_count": 0,
+        "status_counts": {
+          "failed": 7,
+          "success": 13
+        },
+        "status_mismatches": 0,
+        "task_count": 20,
+        "total_elapsed_seconds": 845.8579,
+        "total_repeated_actions": 0,
+        "total_retries": 0,
+        "total_steps": 20
+      },
+      "recovery": {
+        "average_elapsed_seconds": 27.6106,
+        "by_category": {
+          "calculator": {
+            "completed_tasks": 6,
+            "completion_rate": 1.0,
+            "expected_status_matches": 6,
+            "status_counts": {
+              "success": 6
+            },
+            "task_count": 6
+          },
+          "execution_failure": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 3,
+            "status_counts": {
+              "failed": 3
+            },
+            "task_count": 3
+          },
+          "mock_lookup": {
+            "completed_tasks": 3,
+            "completion_rate": 1.0,
+            "expected_status_matches": 3,
+            "status_counts": {
+              "success": 3
+            },
+            "task_count": 3
+          },
+          "recovery_failure": {
+            "completed_tasks": 0,
+            "completion_rate": 0.0,
+            "expected_status_matches": 1,
+            "status_counts": {
+              "failed": 1
+            },
+            "task_count": 1
+          },
+          "recovery_success": {
+            "completed_tasks": 1,
+            "completion_rate": 0.3333333333333333,
+            "expected_status_matches": 1,
+            "status_counts": {
+              "failed": 2,
+              "success": 1
+            },
+            "task_count": 3
+          },
+          "unit_conversion": {
+            "completed_tasks": 4,
+            "completion_rate": 1.0,
+            "expected_status_matches": 4,
+            "status_counts": {
+              "success": 4
+            },
+            "task_count": 4
+          }
+        },
+        "completed_tasks": 14,
+        "completion_rate": 0.7,
+        "error_counts": {
+          "execution_error": 12
+        },
+        "expected_status_match_rate": 0.9,
+        "expected_status_matches": 18,
+        "failed_tasks": 6,
+        "recovered_after_failure_count": 1,
+        "recovery_success_rate": 0.14285714285714285,
+        "recovery_triggered_count": 7,
+        "status_counts": {
+          "failed": 6,
+          "success": 14
+        },
+        "status_mismatches": 2,
+        "task_count": 20,
+        "total_elapsed_seconds": 552.2111,
+        "total_repeated_actions": 4,
+        "total_retries": 7,
+        "total_steps": 28
+      }
+    },
+    "task_count": 20
+  }
+}

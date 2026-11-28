@@ -558,3 +558,115 @@ def test_final_allowed_step_does_not_make_an_extra_model_call():
     assert result.steps == 1
     assert model.calls == 1
     assert len(result.history) == 1
+
+
+# ---------------------------------------------------------
+# Track A: Repeated-action, null-action, and retry-exhaustion tests
+# ---------------------------------------------------------
+
+
+def test_null_action_returns_invalid_action():
+    model = MockModel(actions=[None])
+
+    result = run_agent(
+        task="Calculate 10 + 5",
+        expected_result=15,
+        model=model,
+        registry=create_default_registry(),
+    )
+
+    assert result.status == "invalid_action"
+    assert result.task_success is False
+    assert result.steps == 1
+    assert result.history[0].outcome == "invalid_action"
+    assert result.history[0].error["code"] == "malformed_action"
+
+
+@pytest.mark.parametrize("stop_on_repeat", ["true", 1, None])
+def test_agent_config_rejects_invalid_stop_on_repeat(stop_on_repeat):
+    with pytest.raises(ValueError, match="stop_on_repeat"):
+        AgentConfig(stop_on_repeat=stop_on_repeat)
+
+
+def test_repeated_incomplete_action_adds_observation_note():
+    class ObservingModel:
+        def __init__(self):
+            self.calls = []
+
+        def next_action(
+            self,
+            task,
+            available_tools,
+            observations,
+            error_feedback,
+            retries_remaining,
+        ):
+            self.calls.append(observations)
+            if len(self.calls) <= 2:
+                return AgentAction(
+                    "calculator",
+                    {"a": 1, "b": 1, "operation": "add"},
+                )
+            return AgentAction(
+                "calculator",
+                {"a": 2, "b": 2, "operation": "add"},
+            )
+
+    model = ObservingModel()
+    result = run_agent(
+        task="Calculate 2 + 2",
+        expected_result=4,
+        model=model,
+        registry=create_default_registry(),
+        config=AgentConfig(max_steps=3),
+    )
+
+    assert result.status == "success"
+    assert result.steps == 3
+    assert model.calls[2][1]["repeated_action"] is True
+    assert "already executed" in model.calls[2][1]["note"]
+
+
+def test_stop_on_repeat_terminates_repeated_incomplete_action():
+    action = AgentAction("calculator", {"a": 1, "b": 1, "operation": "add"})
+    model = MockModel(actions=[action, action, action])
+
+    result = run_agent(
+        task="Calculate 4",
+        expected_result=4,
+        model=model,
+        registry=create_default_registry(),
+        config=AgentConfig(max_steps=5, stop_on_repeat=True),
+    )
+
+    assert result.status == "failed"
+    assert result.task_success is False
+    assert result.steps == 2
+    assert model.calls == 2
+
+
+def test_retry_exhaustion_after_validation_and_execution_errors():
+    model = MockModel(
+        actions=[
+            AgentAction("calculator", {"a": 10}),
+            AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+        ]
+    )
+
+    result = run_agent(
+        task="Calculate 10 + 5",
+        expected_result=15,
+        model=model,
+        registry=create_default_registry(),
+        config=AgentConfig(strategy="recovery", max_retries=1),
+    )
+
+    assert result.status == "failed"
+    assert result.task_success is False
+    assert result.steps == 2
+    assert result.retries_used == 1
+    assert model.calls == 2
+    assert result.history[0].error["code"] == "validation_error"
+    assert result.history[1].error["code"] == "execution_error"
+    assert result.history[1].corrective_retry is True

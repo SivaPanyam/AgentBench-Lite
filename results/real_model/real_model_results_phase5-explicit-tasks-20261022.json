@@ -1,0 +1,170 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-10-22T17:14:13.566099+00:00",
+  "model": "llama3.2:latest",
+  "results": [
+    {
+      "actual_result": 10,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Add 4 and 6.",
+      "elapsed_seconds": 20.1881,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 4,
+            "b": 6,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 10,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 10,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Add 4 and 6.",
+      "elapsed_seconds": 5.9436,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 4,
+            "b": 6,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 10,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Subtract 3 from 9.",
+      "elapsed_seconds": 6.2083,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 6,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Subtract 3 from 9.",
+      "elapsed_seconds": 5.8809,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 3,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 6,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": true
+    }
+  ],
+  "run_id": "phase5-explicit-tasks-20261022",
+  "started_at_utc": "2026-10-22T17:13:35.341430+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

@@ -1,0 +1,474 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-10-22T17:01:02.528345+00:00",
+  "model": "llama3.2:latest",
+  "results": [
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add two numbers.",
+      "elapsed_seconds": 49.6403,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Add two numbers.",
+      "elapsed_seconds": 30.9046,
+      "error_counts": {},
+      "expected_result": 10,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract two numbers.",
+      "elapsed_seconds": 30.9437,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 15,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 10,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "baseline",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "step_limit",
+      "category": "calculator",
+      "description": "Subtract two numbers.",
+      "elapsed_seconds": 31.4308,
+      "error_counts": {},
+      "expected_result": 6,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 15,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 10,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 4,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 20,
+            "b": 5,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 5,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "retries_used": 0,
+      "steps": 5,
+      "strategy": "recovery",
+      "tags": [],
+      "task_id": "calc_002",
+      "task_success": false
+    }
+  ],
+  "run_id": "phase5-prompt-fix-20261022",
+  "started_at_utc": "2026-10-22T16:58:39.605290+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

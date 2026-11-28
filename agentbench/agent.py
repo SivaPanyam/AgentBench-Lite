@@ -83,6 +83,7 @@ class AgentConfig:
     strategy: Strategy = "recovery"
     max_steps: int = 5
     max_retries: int = 1
+    stop_on_repeat: bool = False
 
     def __post_init__(self) -> None:
         if self.strategy not in ("baseline", "recovery"):
@@ -103,6 +104,9 @@ class AgentConfig:
             or self.max_retries not in (0, 1)
         ):
             raise ValueError("max_retries must be 0 or 1.")
+
+        if not isinstance(self.stop_on_repeat, bool):
+            raise ValueError("stop_on_repeat must be a boolean.")
 
 
 @dataclass(frozen=True)
@@ -341,6 +345,12 @@ def run_agent(
             )
         )
 
+        is_repeated = any(
+            obs.get("tool_name") == tool_name
+            and obs.get("arguments") == arguments
+            for obs in observations
+        )
+
         observation: dict[str, Any] = {
             "step": steps,
             "tool_name": tool_name,
@@ -354,6 +364,13 @@ def run_agent(
         else:
             observation["error"] = error
 
+        if is_repeated and not task_complete:
+            observation["repeated_action"] = True
+            observation["note"] = (
+                "This exact tool call was already executed without "
+                "completing the task. Choose a different tool or arguments."
+            )
+
         observations.append(observation)
         error_feedback = None
 
@@ -361,6 +378,9 @@ def run_agent(
             return finish("success")
 
         if tool_result.success:
+            if is_repeated and config.stop_on_repeat:
+                return finish("failed")
+
             # A successful tool call with the wrong result is not a tool
             # failure. The model may propose another action.
             continue

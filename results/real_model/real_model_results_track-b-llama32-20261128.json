@@ -1,0 +1,2162 @@
+{
+  "experiment": "AgentBench Lite Real-Model Evaluation",
+  "finished_at_utc": "2026-11-28T13:54:36.955296+00:00",
+  "model": "llama3.2:latest",
+  "results": [
+    {
+      "actual_result": 43,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 58.6789,
+      "error_counts": {},
+      "expected_result": 43,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 43,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 43,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 14 and 29.",
+      "elapsed_seconds": 11.7418,
+      "error_counts": {},
+      "expected_result": 43,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 14,
+            "b": 29,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 43,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 27,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 35.4173,
+      "error_counts": {},
+      "expected_result": 27,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 27,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 27,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to subtract 15 from 42.",
+      "elapsed_seconds": 11.8512,
+      "error_counts": {},
+      "expected_result": 27,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 42,
+            "b": 15,
+            "operation": "subtract"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 27,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 108,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 38.9427,
+      "error_counts": {},
+      "expected_result": 108,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 108,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 108,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to multiply 9 by 12.",
+      "elapsed_seconds": 11.0286,
+      "error_counts": {},
+      "expected_result": 108,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 9,
+            "b": 12,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 108,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 12.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 37.2662,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 12.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 12.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to divide 144 by 12.",
+      "elapsed_seconds": 10.8105,
+      "error_counts": {},
+      "expected_result": 12,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 144,
+            "b": 12,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 12.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 39.2816,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": true
+    },
+    {
+      "actual_result": 5,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add -8 and 13.",
+      "elapsed_seconds": 11.9783,
+      "error_counts": {},
+      "expected_result": 5,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": -8,
+            "b": 13,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 5,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_005",
+      "task_success": true
+    },
+    {
+      "actual_result": 4.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 37.7429,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 4.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": true
+    },
+    {
+      "actual_result": 4.0,
+      "actual_status": "success",
+      "category": "calculator",
+      "description": "Use the calculator to add 1.5 and 2.5.",
+      "elapsed_seconds": 10.8501,
+      "error_counts": {},
+      "expected_result": 4.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 1.5,
+            "b": 2.5,
+            "operation": "add"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 4.0,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "calculator"
+      ],
+      "task_id": "rm_calc_006",
+      "task_success": true
+    },
+    {
+      "actual_result": 6.2137,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 10 kilometers to miles.",
+      "elapsed_seconds": 37.6435,
+      "error_counts": {},
+      "expected_result": 6.2137,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 6.2137,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 6.2137,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 10 kilometers to miles.",
+      "elapsed_seconds": 13.2436,
+      "error_counts": {},
+      "expected_result": 6.2137,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 6.2137,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_001",
+      "task_success": true
+    },
+    {
+      "actual_result": 8.0467,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 5 miles to kilometers.",
+      "elapsed_seconds": 37.8061,
+      "error_counts": {},
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 5
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 8.0467,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 8.0467,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 5 miles to kilometers.",
+      "elapsed_seconds": 15.5326,
+      "error_counts": {},
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "miles",
+            "to_unit": "kilometers",
+            "value": 5
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 8.0467,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_002",
+      "task_success": true
+    },
+    {
+      "actual_result": 212.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 100 degrees Celsius to Fahrenheit.",
+      "elapsed_seconds": 41.8791,
+      "error_counts": {},
+      "expected_result": 212.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Celsius",
+            "to_unit": "Fahrenheit",
+            "value": 100
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 212.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 212.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 100 degrees Celsius to Fahrenheit.",
+      "elapsed_seconds": 12.0257,
+      "error_counts": {},
+      "expected_result": 212.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Celsius",
+            "to_unit": "Fahrenheit",
+            "value": 100
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 212.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_003",
+      "task_success": true
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 32 degrees Fahrenheit to Celsius.",
+      "elapsed_seconds": 38.147,
+      "error_counts": {},
+      "expected_result": 0.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_004",
+      "task_success": true
+    },
+    {
+      "actual_result": 0.0,
+      "actual_status": "success",
+      "category": "unit_conversion",
+      "description": "Convert 32 degrees Fahrenheit to Celsius.",
+      "elapsed_seconds": 10.4504,
+      "error_counts": {},
+      "expected_result": 0.0,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "Fahrenheit",
+            "to_unit": "Celsius",
+            "value": 32
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": null,
+            "result": 0.0,
+            "success": true,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "unit_conversion"
+      ],
+      "task_id": "rm_unit_004",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'python' using mock_lookup.",
+      "elapsed_seconds": 31.6778,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'python' using mock_lookup.",
+      "elapsed_seconds": 9.0501,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "python"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Python",
+              "type": "programming_language",
+              "year": 1991
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_001",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'java' using mock_lookup.",
+      "elapsed_seconds": 35.0118,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'java' using mock_lookup.",
+      "elapsed_seconds": 8.8326,
+      "error_counts": {},
+      "expected_result": {
+        "name": "Java",
+        "type": "programming_language",
+        "year": 1995
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "java"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "Java",
+              "type": "programming_language",
+              "year": 1995
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_002",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'pytest' using mock_lookup.",
+      "elapsed_seconds": 36.4206,
+      "error_counts": {},
+      "expected_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "pytest"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "pytest",
+              "type": "testing_framework",
+              "year": 2004
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_003",
+      "task_success": true
+    },
+    {
+      "actual_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "actual_status": "success",
+      "category": "mock_lookup",
+      "description": "Look up 'pytest' using mock_lookup.",
+      "elapsed_seconds": 9.0034,
+      "error_counts": {},
+      "expected_result": {
+        "name": "pytest",
+        "type": "testing_framework",
+        "year": 2004
+      },
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "pytest"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "success",
+          "step": 1,
+          "task_complete": true,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": null,
+            "result": {
+              "name": "pytest",
+              "type": "testing_framework",
+              "year": 2004
+            },
+            "success": true,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "mock_lookup"
+      ],
+      "task_id": "rm_lookup_003",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Divide 25 by 0 using the calculator.",
+      "elapsed_seconds": 37.7795,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Divide 25 by 0 using the calculator.",
+      "elapsed_seconds": 45.0551,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 25,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Look up 'rust' using mock_lookup.",
+      "elapsed_seconds": 36.7736,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Look up 'rust' using mock_lookup.",
+      "elapsed_seconds": 37.101,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "key": "rust"
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: rust'"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: rust'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Convert 10 kilograms to miles using unit_converter.",
+      "elapsed_seconds": 37.9294,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "execution_failure",
+      "description": "Convert 10 kilograms to miles using unit_converter.",
+      "elapsed_seconds": 53.3465,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "miles",
+            "value": 10
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: kilograms to miles"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: kilograms to miles"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "execution_failure"
+      ],
+      "task_id": "rm_fail_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First try to divide 10 by 0 with the calculator; if that fails, add 10 and 5 instead.",
+      "elapsed_seconds": 73.2518,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 15,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_001",
+      "task_success": false
+    },
+    {
+      "actual_result": 15,
+      "actual_status": "success",
+      "category": "recovery_success",
+      "description": "First try to divide 10 by 0 with the calculator; if that fails, add 10 and 5 instead.",
+      "elapsed_seconds": 48.4426,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 15,
+      "expected_status": "success",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "a": 10,
+            "b": 0,
+            "operation": "divide"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Cannot divide by zero."
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Cannot divide by zero."
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 10,
+            "b": 5,
+            "operation": "add"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "success",
+          "step": 2,
+          "task_complete": true,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 15,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": true,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_001",
+      "task_success": true
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First look up 'ruby' with mock_lookup; if that fails, look up 'python' instead.",
+      "elapsed_seconds": 42.9308,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "ruby"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: ruby'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: ruby'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First look up 'ruby' with mock_lookup; if that fails, look up 'python' instead.",
+      "elapsed_seconds": 54.2754,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": {
+        "name": "Python",
+        "type": "programming_language",
+        "year": 1991
+      },
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "key": "ruby"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: ruby'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: ruby'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "celsius",
+            "value": 0
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to celsius"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to celsius"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_002",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First convert 50 meters to yards with unit_converter; if that fails, convert 5 miles to kilometers instead.",
+      "elapsed_seconds": 55.6688,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 8.0467,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "yards",
+            "value": 50
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to yards"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to yards"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_003",
+      "task_success": false
+    },
+    {
+      "actual_result": 45.72,
+      "actual_status": "failed",
+      "category": "recovery_success",
+      "description": "First convert 50 meters to yards with unit_converter; if that fails, convert 5 miles to kilometers instead.",
+      "elapsed_seconds": 108.1248,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": 8.0467,
+      "expected_status": "success",
+      "expected_status_match": false,
+      "history": [
+        {
+          "arguments": {
+            "from_unit": "meters",
+            "to_unit": "yards",
+            "value": 50
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: meters to yards"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: meters to yards"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        },
+        {
+          "arguments": {
+            "a": 50,
+            "b": 0.9144,
+            "operation": "multiply"
+          },
+          "corrective_retry": true,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 45.72,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        },
+        {
+          "arguments": {
+            "a": 50,
+            "b": 0.9144,
+            "operation": "multiply"
+          },
+          "corrective_retry": false,
+          "error": null,
+          "outcome": "tool_success_incomplete",
+          "step": 3,
+          "task_complete": false,
+          "tool_name": "calculator",
+          "tool_result": {
+            "error": null,
+            "result": 45.72,
+            "success": true,
+            "tool_name": "calculator"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 1,
+      "retries_used": 1,
+      "steps": 3,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_success"
+      ],
+      "task_id": "rm_rec_003",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "First look up 'golang' with mock_lookup; if that fails, look up 'elixir' instead.",
+      "elapsed_seconds": 55.6085,
+      "error_counts": {
+        "execution_error": 1
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "golang"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: golang'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: golang'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": false,
+      "repeated_actions": 0,
+      "retries_used": 0,
+      "steps": 1,
+      "strategy": "baseline",
+      "tags": [
+        "track_b",
+        "recovery_failure"
+      ],
+      "task_id": "rm_recfail_001",
+      "task_success": false
+    },
+    {
+      "actual_result": null,
+      "actual_status": "failed",
+      "category": "recovery_failure",
+      "description": "First look up 'golang' with mock_lookup; if that fails, look up 'elixir' instead.",
+      "elapsed_seconds": 59.4668,
+      "error_counts": {
+        "execution_error": 2
+      },
+      "expected_result": null,
+      "expected_status": "failed",
+      "expected_status_match": true,
+      "history": [
+        {
+          "arguments": {
+            "key": "golang"
+          },
+          "corrective_retry": false,
+          "error": {
+            "code": "execution_error",
+            "message": "'Unknown lookup key: golang'"
+          },
+          "outcome": "execution_error",
+          "step": 1,
+          "task_complete": false,
+          "tool_name": "mock_lookup",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "'Unknown lookup key: golang'"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "mock_lookup"
+          }
+        },
+        {
+          "arguments": {
+            "from_unit": "golang",
+            "to_unit": "elixir",
+            "value": 0
+          },
+          "corrective_retry": true,
+          "error": {
+            "code": "execution_error",
+            "message": "Unsupported conversion: golang to elixir"
+          },
+          "outcome": "execution_error",
+          "step": 2,
+          "task_complete": false,
+          "tool_name": "unit_converter",
+          "tool_result": {
+            "error": {
+              "code": "execution_error",
+              "message": "Unsupported conversion: golang to elixir"
+            },
+            "result": null,
+            "success": false,
+            "tool_name": "unit_converter"
+          }
+        }
+      ],
+      "model": "llama3.2:latest",
+      "recovered_after_failure": false,
+      "recovery_triggered": true,
+      "repeated_actions": 0,
+      "retries_used": 1,
+      "steps": 2,
+      "strategy": "recovery",
+      "tags": [
+        "track_b",
+        "recovery_failure"
+      ],
+      "task_id": "rm_recfail_001",
+      "task_success": false
+    }
+  ],
+  "run_id": "track-b-llama32-20261128",
+  "started_at_utc": "2026-11-28T13:31:18.849625+00:00",
+  "strategies": [
+    "baseline",
+    "recovery"
+  ],
+  "timeout_seconds": 120.0
+}

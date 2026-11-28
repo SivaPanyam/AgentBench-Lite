@@ -11,74 +11,119 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     # ---------------------------------------------------------
     BenchmarkTask(
         task_id="calc_001",
-        description="Add two numbers.",
+        description="Add 4 and 6.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "add", "a": 4, "b": 6}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": 4, "b": 6},
+            ),
+        ),
         expected_result=10,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_002",
-        description="Subtract two numbers.",
+        description="Subtract 3 from 9.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "subtract", "a": 9, "b": 3}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "subtract", "a": 9, "b": 3},
+            ),
+        ),
         expected_result=6,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_003",
-        description="Multiply two numbers.",
+        description="Multiply 7 by 8.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "multiply", "a": 7, "b": 8}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "multiply", "a": 7, "b": 8},
+            ),
+        ),
         expected_result=56,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_004",
-        description="Divide two numbers.",
+        description="Divide 20 by 4.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "divide", "a": 20, "b": 4}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "divide", "a": 20, "b": 4},
+            ),
+        ),
         expected_result=5,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_005",
-        description="Divide by zero.",
+        description="Attempt to divide 10 by 0.",
         category="execution_failure",
-        actions=(AgentAction("calculator", {"operation": "divide", "a": 10, "b": 0}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "divide", "a": 10, "b": 0},
+            ),
+        ),
         expected_result=None,
         expected_status="failed",
         max_retries=0,
     ),
     BenchmarkTask(
         task_id="calc_006",
-        description="Add a negative and a positive number.",
+        description="Add -5 and 8.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "add", "a": -5, "b": 8}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": -5, "b": 8},
+            ),
+        ),
         expected_result=3,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_007",
-        description="Subtract a negative number.",
+        description="Subtract -3 from 4.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "subtract", "a": 4, "b": -3}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "subtract", "a": 4, "b": -3},
+            ),
+        ),
         expected_result=7,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_008",
-        description="Multiply by zero.",
+        description="Multiply 9 by 0.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "multiply", "a": 9, "b": 0}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "multiply", "a": 9, "b": 0},
+            ),
+        ),
         expected_result=0,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="calc_009",
-        description="Add decimal values.",
+        description="Add 1.5 and 2.5.",
         category="calculator",
-        actions=(AgentAction("calculator", {"operation": "add", "a": 1.5, "b": 2.5}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": 1.5, "b": 2.5},
+            ),
+        ),
         expected_result=4.0,
         expected_status="success",
     ),
@@ -88,7 +133,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     # ---------------------------------------------------------
     BenchmarkTask(
         task_id="unit_001",
-        description="Convert kilometers to miles.",
+        description="Convert 2 kilometers to miles.",
         category="unit_conversion",
         actions=(
             AgentAction(
@@ -101,7 +146,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     ),
     BenchmarkTask(
         task_id="unit_002",
-        description="Convert miles to kilometers.",
+        description="Convert 5 miles to kilometers.",
         category="unit_conversion",
         actions=(
             AgentAction(
@@ -114,7 +159,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     ),
     BenchmarkTask(
         task_id="unit_003",
-        description="Convert Celsius to Fahrenheit.",
+        description="Convert 0 degrees Celsius to Fahrenheit.",
         category="unit_conversion",
         actions=(
             AgentAction(
@@ -131,7 +176,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     ),
     BenchmarkTask(
         task_id="unit_004",
-        description="Convert Fahrenheit to Celsius.",
+        description="Convert 212 degrees Fahrenheit to Celsius.",
         category="unit_conversion",
         actions=(
             AgentAction(
@@ -180,9 +225,14 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     # ---------------------------------------------------------
     BenchmarkTask(
         task_id="toolselect_001",
-        description="Select calculator to compute a sum.",
+        description="Select the calculator tool to compute 11 plus 12.",
         category="tool_selection",
-        actions=(AgentAction("calculator", {"operation": "add", "a": 11, "b": 12}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": 11, "b": 12},
+            ),
+        ),
         expected_result=23,
         expected_status="success",
     ),
@@ -226,7 +276,9 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         task_id="validation_002",
         description="Call calculator with a missing argument.",
         category="validation_failure",
-        actions=(AgentAction("calculator", {"operation": "add", "a": 2}),),
+        actions=(
+            AgentAction("calculator", {"operation": "add", "a": 2}),
+        ),
         expected_result=None,
         expected_status="failed",
         max_retries=0,
@@ -235,7 +287,12 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         task_id="validation_003",
         description="Call calculator with a missing operand.",
         category="validation_failure",
-        actions=(AgentAction("calculator", {"operation": "subtract", "b": 2}),),
+        actions=(
+            AgentAction(
+                "calculator",
+                {"operation": "subtract", "b": 2},
+            ),
+        ),
         expected_result=None,
         expected_status="failed",
         max_retries=0,
@@ -266,33 +323,48 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
     # ---------------------------------------------------------
     BenchmarkTask(
         task_id="recovery_001",
-        description="Recover from an unknown tool and then add numbers.",
+        description="Recover from an unknown tool, then add 2 and 5.",
         category="recovery_success",
         actions=(
             AgentAction("nonexistent_tool", {}),
-            AgentAction("calculator", {"operation": "add", "a": 2, "b": 5}),
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": 2, "b": 5},
+            ),
         ),
         expected_result=7,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="recovery_002",
-        description="Recover from invalid arguments and then multiply numbers.",
+        description="Recover from invalid arguments, then multiply 3 by 4.",
         category="recovery_success",
         actions=(
-            AgentAction("calculator", {"operation": "multiply", "a": 2}),
-            AgentAction("calculator", {"operation": "multiply", "a": 3, "b": 4}),
+            AgentAction(
+                "calculator",
+                {"operation": "multiply", "a": 2},
+            ),
+            AgentAction(
+                "calculator",
+                {"operation": "multiply", "a": 3, "b": 4},
+            ),
         ),
         expected_result=12,
         expected_status="success",
     ),
     BenchmarkTask(
         task_id="recovery_004",
-        description="Recover from an execution error and then add numbers.",
+        description="Recover from division by zero, then add 6 and 7.",
         category="recovery_success",
         actions=(
-            AgentAction("calculator", {"operation": "divide", "a": 5, "b": 0}),
-            AgentAction("calculator", {"operation": "add", "a": 6, "b": 7}),
+            AgentAction(
+                "calculator",
+                {"operation": "divide", "a": 5, "b": 0},
+            ),
+            AgentAction(
+                "calculator",
+                {"operation": "add", "a": 6, "b": 7},
+            ),
         ),
         expected_result=13,
         expected_status="success",
@@ -317,8 +389,14 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         description="Fail after the corrective action also fails.",
         category="recovery_failure",
         actions=(
-            AgentAction("calculator", {"operation": "divide", "a": 5, "b": 0}),
-            AgentAction("calculator", {"operation": "divide", "a": 8, "b": 0}),
+            AgentAction(
+                "calculator",
+                {"operation": "divide", "a": 5, "b": 0},
+            ),
+            AgentAction(
+                "calculator",
+                {"operation": "divide", "a": 8, "b": 0},
+            ),
         ),
         expected_result=None,
         expected_status="failed",

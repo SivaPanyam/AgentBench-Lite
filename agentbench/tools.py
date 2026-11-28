@@ -1,4 +1,4 @@
-
+﻿
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -113,14 +113,42 @@ def unit_converter(
 ) -> float:
     """Convert supported distance and temperature units.
 
+    Accept common unit aliases, capitalization variations, and whitespace.
     Results are rounded to four decimal places.
     """
-
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError("Argument 'value' must be numeric, not a boolean.")
 
     if not isinstance(from_unit, str) or not isinstance(to_unit, str):
         raise TypeError("Unit names must be strings.")
+
+    aliases = {
+        "km": "km",
+        "kilometer": "km",
+        "kilometers": "km",
+        "kilometre": "km",
+        "kilometres": "km",
+        "mi": "miles",
+        "mile": "miles",
+        "miles": "miles",
+        "c": "celsius",
+        "°c": "celsius",
+        "celsius": "celsius",
+        "degree celsius": "celsius",
+        "degrees celsius": "celsius",
+        "f": "fahrenheit",
+        "°f": "fahrenheit",
+        "fahrenheit": "fahrenheit",
+        "degree fahrenheit": "fahrenheit",
+        "degrees fahrenheit": "fahrenheit",
+    }
+
+    def normalize(unit: str) -> str:
+        normalized = " ".join(unit.strip().lower().split())
+        return aliases.get(normalized, normalized)
+
+    source = normalize(from_unit)
+    target = normalize(to_unit)
 
     conversions = {
         ("km", "miles"): lambda x: x * 0.621371,
@@ -129,7 +157,7 @@ def unit_converter(
         ("fahrenheit", "celsius"): lambda x: (x - 32) * 5 / 9,
     }
 
-    conversion = conversions.get((from_unit, to_unit))
+    conversion = conversions.get((source, target))
 
     if conversion is None:
         raise ValueError(

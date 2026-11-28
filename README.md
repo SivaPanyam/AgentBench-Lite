@@ -1,131 +1,117 @@
 # AgentBench Lite
 
-**A research-oriented framework for evaluating the reliability of tool-using AI agents.**
+**A reproducible benchmark framework for evaluating the reliability and bounded recovery behavior of tool-using AI agents.**
 
-AgentBench Lite is a Python project designed to investigate how bounded recovery strategies affect the reliability of agents that interact with tools. It provides a deterministic benchmark environment for comparing a baseline agent against an agent that can retry after selected tool failures.
+AgentBench Lite investigates how bounded corrective recovery affects the reliability of agents that interact with tools. It provides **two complementary evaluation tracks**:
 
-The current implementation uses scripted mock-model actions and deterministic tools, making experiments reproducible and suitable for testing agent execution, error handling, validation, recovery behavior, and benchmark metrics.
+1. **Track A — Deterministic Agent Evaluation (`MockModel`)**: Scripted action sequences that test every agent state transition, validation rule, error code, retry bound, step limit, and recovery path with 100% reproducibility.
+2. **Track B — Real-Model Evaluation (`OllamaModel`)**: Live local-LLM evaluation using Ollama structured JSON outputs on unambiguous natural-language tasks (`benchmarks/real_model_tasks.py`).
 
 ## Table of Contents
 
-- [Objectives](#objectives)
 - [Research Question](#research-question)
-- [Features](#features)
 - [Architecture](#architecture)
+- [How the Agent Works](#how-the-agent-works)
+- [Tool Execution, Validation, and Recovery](#tool-execution-validation-and-recovery)
+- [Two Evaluation Tracks](#two-evaluation-tracks)
 - [Project Structure](#project-structure)
-- [Requirements](#requirements)
-- [Installation](#installation)
+- [Requirements & Installation](#requirements--installation)
+- [Local Ollama Setup](#local-ollama-setup)
 - [Running the Tests](#running-the-tests)
-- [Running the Benchmark](#running-the-benchmark)
-- [Benchmark Design](#benchmark-design)
-- [Evaluation Metrics](#evaluation-metrics)
-- [Experimental Results](#experimental-results)
-- [Reproducibility](#reproducibility)
-- [Limitations](#limitations)
-- [Future Work](#future-work)
-
-## Objectives
-
-The main objectives of AgentBench Lite are to:
-
-1. Implement a modular agent execution framework with structured tool interactions.
-2. Validate tool actions and arguments before execution.
-3. Handle tool errors using structured error information.
-4. Compare baseline execution with bounded recovery.
-5. Evaluate task completion, execution overhead, and failure behavior.
-6. Persist experiment results in machine-readable JSON files.
-7. Provide automated tests for core components and benchmark functionality.
+- [Running Deterministic Experiments (Track A)](#running-deterministic-experiments-track-a)
+- [Running Real-Model Experiments (Track B)](#running-real-model-experiments-track-b)
+- [Interpreting Results & Failure Classifications](#interpreting-results--failure-classifications)
+- [Experimental Findings](#experimental-findings)
+- [Current Limitations](#current-limitations)
+- [Future Improvements](#future-improvements)
 
 ## Research Question
 
-**Does allowing an agent one bounded corrective retry improve task completion enough to justify the additional execution overhead?**
+**Does a recovery-enabled LLM agent perform more reliably than a baseline agent when executing tool-based tasks, and under which failure conditions does recovery actually help?**
 
-The project investigates this question by running the same benchmark tasks under two strategies:
+AgentBench Lite compares two strategies on identical tasks with isolated fresh registries:
 
-- **Baseline:** Executes without corrective recovery retries.
-- **Recovery:** Allows one corrective retry for eligible tool failures, subject to configured execution limits.
-
-The current experiment establishes a reproducible testing foundation. Its findings apply to the implemented deterministic benchmark and should not be interpreted as proof of equivalent improvements in real-world LLM agents.
-
-## Features
-
-### Agent execution
-
-- Scripted mock-model interface through `MockModel`.
-- Configurable execution strategies.
-- Maximum-step limits.
-- Bounded retry configuration.
-- Structured terminal statuses and execution history.
-
-### Tool system
-
-The default tool registry includes three tools:
-
-| Tool             | Functionality                                       |
-| ---------------- | --------------------------------------------------- |
-| `calculator`     | Addition, subtraction, multiplication, and division |
-| `unit_converter` | Kilometre/mile and Celsius/Fahrenheit conversions   |
-| `mock_lookup`    | Retrieves predefined information for supported keys |
-
-The tools are deterministic and do not require external APIs or network access.
-
-### Validation and error handling
-
-- Tool-name and argument validation.
-- Structured handling of unknown tools.
-- Validation and execution error reporting.
-- Recovery for eligible failures.
-- Explicit handling of malformed actions, model errors, and execution limits.
-
-### Benchmarking
-
-- A dataset of 31 benchmark tasks.
-- Baseline and recovery evaluation on the same tasks.
-- Per-task execution records.
-- Overall and per-category metrics.
-- JSON persistence for experiment results and summaries.
-- Protection against accidentally overwriting existing run files.
-- Automated tests for benchmark execution and reporting.
+- **`baseline`**: Executes without corrective retries after tool failures (`strategy="baseline"`).
+- **`recovery`**: Allows up to `max_retries=1` bounded corrective retry for eligible tool failures, subject to `max_steps` (`strategy="recovery"`).
 
 ## Architecture
 
-The project separates agent behavior, tool execution, benchmark definitions, and evaluation.
-
 ```text
-User Task
-    |
-    v
-Agent
-    |
-    v
-Mock Model
-    |
-    v
-Action Validation
-    |
-    v
-Tool Registry
-    |
-    v
-Tool Execution
-    |
-    v
-Structured Result
-    |
-    +----> Success
-    |
-    +----> Eligible Failure
-                |
-                v
-        Bounded Recovery
-                |
-                v
-        Retry or Terminate
+Benchmark Task (Track A: tasks.py | Track B: real_model_tasks.py)
+        │
+        ▼
+  run_agent()  (agentbench/agent.py)
+        │
+        ▼
+ModelInterface (MockModel | OllamaModel two-stage JSON schema)
+        │
+        ▼
+_valid_action() ──(malformed / None)──▶ status = "invalid_action"
+        │
+        ▼
+execute_tool() (agentbench/execution.py)
+  ├── ToolRegistry lookup ──(missing)──▶ error: "unknown_tool"
+  ├── validate_arguments() ──(schema)──▶ error: "validation_error"
+  └── tool.function(**args) ──(exc)────▶ error: "execution_error"
+        │
+        ├── success & matches expected_result ──▶ status = "success"
+        ├── success & wrong result ──▶ "tool_success_incomplete"
+        │                              (flags repeated_action; optional stop_on_repeat)
+        └── eligible failure & recovery & retries_used < max_retries
+                │
+                ▼
+        Corrective Retry (error_feedback passed to model)
 ```
 
-The benchmark runner evaluates each task independently under both strategies. Each run receives a fresh mock model and tool registry, preventing the state of one strategy's execution from carrying over into the other.
+## How the Agent Works
 
-Results are aggregated into a summary containing completion rates, execution steps, retry counts, status distributions, and comparisons between strategies.
+In `agentbench/agent.py`, `run_agent()` executes a bounded loop up to `AgentConfig.max_steps` (default `5`):
+
+1. **Model invocation**: Calls `model.next_action(task, available_tools, observations, error_feedback, retries_remaining)`. Any raised exception terminates with `status="model_error"` without leaking internal exception details.
+2. **Action validation**: `_valid_action()` verifies that the returned object is an `AgentAction` with a non-empty string `tool_name` and a string-keyed `arguments` dict. Otherwise, the agent terminates with `status="invalid_action"`.
+3. **Completion detection**: `task_complete` is `True` only when `tool_result.success` is `True` and `_results_match(tool_result.result, expected_result)` passes (strictly distinguishing `bool` from `int`).
+4. **Incomplete tool calls & repeat detection**: If a tool succeeds with the wrong result, `outcome` is recorded as `"tool_success_incomplete"`. If the exact `(tool_name, arguments)` pair was already tried, `observation["repeated_action"] = True` and a corrective note are attached; when `AgentConfig.stop_on_repeat=True` (enabled in `real_model_runner.py`), the agent terminates with `status="failed"` rather than burning remaining steps.
+5. **Step-limit enforcement**: Exhausting `max_steps` (or failing on the final allowed step when a retry would be needed) terminates with `status="step_limit"`.
+
+## Tool Execution, Validation, and Recovery
+
+### Tools (`agentbench/tools.py`)
+
+| Tool | Functionality | Error Conditions |
+| --- | --- | --- |
+| `calculator` | `add`, `subtract`, `multiply`, `divide` | Boolean operands (`TypeError`), unsupported operation (`ValueError`), division by zero (`ZeroDivisionError`) |
+| `unit_converter` | `km` ↔ `miles`, `celsius` ↔ `fahrenheit` (with case/whitespace/alias normalization, rounded to 4 decimals) | Non-numeric/boolean `value` (`TypeError`), unsupported unit pair (`ValueError`) |
+| `mock_lookup` | Case-insensitive lookup for `python`, `java`, `pytest` | Empty key (`ValueError`), unknown key (`KeyError`) |
+
+### Validation (`agentbench/validation.py`)
+
+`validate_arguments()` enforces:
+- Dictionary arguments (`invalid_arguments`)
+- Required keys present (`missing_argument`)
+- No extra keys (`unexpected_argument`)
+- Exact Python types, rejecting `bool` for `int`/`float` (`invalid_argument_type`)
+
+### Recovery (`agentbench/agent.py`)
+
+Only errors in `ELIGIBLE_RETRY_ERRORS` (`{"unknown_tool", "validation_error", "execution_error"}`) trigger a corrective retry when `strategy == "recovery"` and `retries_used < max_retries` (`max_retries` is bounded to `0` or `1`). On retry, `error_feedback = {"code": ..., "message": ...}` is passed to the model.
+
+## Two Evaluation Tracks
+
+### Track A — Deterministic (`benchmarks/tasks.py`, `agentbench/benchmark_runner.py`)
+- **31 tasks** across 12 represented categories (`calculator`, `unit_conversion`, `mock_lookup`, `tool_selection`, `unknown_tool`, `validation_failure`, `execution_failure`, `malformed_action`, `recovery_success`, `recovery_failure`, `step_limit`, `retry_exhaustion`; `VALID_CATEGORIES` also defines `model_failure`, which is covered in `tests/test_agent.py`).
+- Uses `MockModel` with scripted `AgentAction` tuples (and malformed strings / `None` for invalid-action tests).
+- Verifies agent state transitions, error taxonomy, retry limits, and step limits deterministically.
+
+### Track B — Real-Model (`benchmarks/real_model_tasks.py`, `agentbench/real_model_runner.py`, `agentbench/ollama_model.py`)
+- **20 natural-language tasks** designed specifically for live LLM evaluation:
+  - 13 core tool-use tasks (`calculator`, `unit_conversion`, `mock_lookup`)
+  - 3 impossible-request `execution_failure` tasks (divide by zero, missing lookup key, unsupported unit conversion)
+  - 3 `recovery_success` tasks (explicit initial-failure + fallback instructions)
+  - 1 `recovery_failure` task (both initial and fallback actions fail)
+- `OllamaModel` uses a two-stage `/api/chat` structured-output pipeline (`temperature=0`):
+  - **Stage 1**: Selects `tool_name` constrained by JSON Schema `enum` of available tools.
+  - **Stage 2**: Generates `arguments` constrained by per-tool JSON Schema (`additionalProperties: False`, all properties `required`, `calculator.operation` enum).
+- Track B avoids expecting `OllamaModel` to produce `unknown_tool` or `malformed_action`, which are structurally prevented by its JSON Schema constraints.
 
 ## Project Structure
 
@@ -133,298 +119,138 @@ Results are aggregated into a summary containing completion rates, execution ste
 AgentBench Lite/
 ├── agentbench/
 │   ├── __init__.py
-│   ├── agent.py
-│   ├── benchmark.py
-│   ├── benchmark_runner.py
-│   ├── execution.py
-│   ├── tools.py
-│   └── validation.py
+│   ├── agent.py                # AgentAction, MockModel, AgentConfig, run_agent
+│   ├── benchmark.py            # BenchmarkTask, VALID_CATEGORIES, validate_benchmark
+│   ├── benchmark_runner.py     # Track A deterministic runner & JSON persistence
+│   ├── execution.py            # ToolResult, create_default_registry, execute_tool
+│   ├── ollama_model.py         # OllamaModel two-stage structured-output adapter
+│   ├── real_model_runner.py    # Track B live-model runner & CLI
+│   ├── tools.py                # Tool, ToolRegistry, calculator, unit_converter, mock_lookup
+│   └── validation.py           # ValidationError, validate_arguments
 ├── benchmarks/
-│   └── tasks.py
-├── experiments/
+│   ├── tasks.py                # Track A: 31 deterministic benchmark tasks
+│   └── real_model_tasks.py     # Track B: 20 real-model natural-language tasks
+├── results/
+│   ├── benchmark_*.json        # Preserved Track A deterministic runs
+│   ├── repro_check/            # Track A reproducibility verification (run_a == run_b)
+│   └── real_model/             # Preserved Track B / Phase 5 live-model runs
 ├── tests/
 │   ├── test_agent.py
 │   ├── test_benchmark.py
 │   ├── test_benchmark_runner.py
 │   ├── test_execution.py
+│   ├── test_ollama_model.py
+│   ├── test_real_model_runner.py
 │   ├── test_tools.py
 │   └── test_validation.py
-├── results/
-│   ├── .gitkeep
-│   └── benchmark result and summary JSON files
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-### Core modules
+## Requirements & Installation
 
-| Module                           | Responsibility                                                                      |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| `agentbench/agent.py`            | Agent loop, mock model, execution strategies, retry behavior, and terminal statuses |
-| `agentbench/tools.py`            | Deterministic tool implementations                                                  |
-| `agentbench/validation.py`       | Validation of tool actions and arguments                                            |
-| `agentbench/execution.py`        | Tool registry, dispatch, execution, and structured tool results                     |
-| `agentbench/benchmark.py`        | Benchmark task definitions, categories, and dataset validation                      |
-| `agentbench/benchmark_runner.py` | Strategy evaluation, metric aggregation, and JSON persistence                       |
-| `benchmarks/tasks.py`            | The 31-task benchmark dataset                                                       |
-| `tests/`                         | Automated tests for the implementation                                              |
-
-## Requirements
-
-- Python 3.12 or a compatible Python version.
-- `pip`.
-- Git (recommended for version control).
-- PowerShell on Windows for the commands below.
-
-The project has been tested with Python 3.12.10 and pytest 9.1.1.
-
-## Installation
-
-Open PowerShell and navigate to the project directory:
+- Python 3.12+ (verified on Python 3.12.10)
+- `pip`
+- Ollama (required only for live Track B runs)
 
 ```powershell
 cd "C:\Users\sivap\OneDrive\Desktop\AgentBench Lite"
-```
-
-Create a virtual environment if you have not already created one:
-
-```powershell
 python -m venv .venv
-```
-
-Activate it:
-
-```powershell
 .\.venv\Scripts\Activate.ps1
-```
-
-Install the project's dependencies:
-
-```powershell
 python -m pip install -r requirements.txt
 ```
 
-Verify the Python and pytest installations:
+## Local Ollama Setup
+
+1. Install Ollama and ensure the local server is running (`http://localhost:11434`).
+2. Pull the benchmarked model:
 
 ```powershell
-python --version
-python -m pytest --version
+ollama pull llama3.2:latest
+ollama list
 ```
-
-If the virtual environment already exists, activate it and continue with the remaining steps.
 
 ## Running the Tests
 
-Run the complete test suite:
+Run the full automated test suite (161 tests, no live Ollama server required):
 
 ```powershell
-python -m pytest -v
+python -m pytest -q
 ```
 
-The current verified test suite contains **139 passing tests**.
-
-Run tests for an individual component when debugging:
-
-```powershell
-python -m pytest tests/test_agent.py -v
-python -m pytest tests/test_execution.py -v
-python -m pytest tests/test_tools.py -v
-python -m pytest tests/test_validation.py -v
-python -m pytest tests/test_benchmark.py -v
-python -m pytest tests/test_benchmark_runner.py -v
-```
-
-The tests cover agent behavior, tool execution, validation, retry logic, benchmark validation, metric calculations, result persistence, and overwrite protection.
-
-## Running the Benchmark
-
-From the project root, run:
+## Running Deterministic Experiments (Track A)
 
 ```powershell
 python -m agentbench.benchmark_runner
 ```
 
-The benchmark runner evaluates the dataset in `benchmarks/tasks.py` under both baseline and recovery strategies.
+Outputs are written to `results/benchmark_results_<run_id>.json` and `results/benchmark_summary_<run_id>.json` with overwrite protection.
 
-For a successful run, it prints summary information and writes two JSON files into `results/`:
+## Running Real-Model Experiments (Track B)
 
-```text
-results/
-├── benchmark_results_<run_id>.json
-└── benchmark_summary_<run_id>.json
-```
-
-The exact filenames depend on the generated run ID.
-
-### Detailed results
-
-The results JSON contains individual task-strategy records, including expected and actual statuses, expected and actual results, completion indicators, step counts, retry counts, and execution history.
-
-### Summary results
-
-The summary JSON contains aggregated metrics for both strategies, including:
-
-- Total tasks and completed tasks.
-- Completion rates.
-- Terminal status counts.
-- Status matches and mismatches.
-- Total steps and retries.
-- Average steps and retries per task.
-- Per-category results.
-- Differences between the two strategies.
-
-### Important
-
-The runner protects existing result files from accidental overwriting. Preserve experiment outputs so that earlier runs remain available for comparison.
-
-## Benchmark Design
-
-The benchmark contains **31 deterministic tasks** distributed across 12 represented categories.
-
-| Category             | Purpose                                                       |
-| -------------------- | ------------------------------------------------------------- |
-| `tool_selection`     | Tests selection of an appropriate tool                        |
-| `calculator`         | Tests arithmetic operations                                   |
-| `unit_conversion`    | Tests supported unit conversions                              |
-| `mock_lookup`        | Tests predefined information retrieval                        |
-| `unknown_tool`       | Tests behavior when a requested tool does not exist           |
-| `validation_failure` | Tests invalid or missing tool arguments                       |
-| `execution_failure`  | Tests failures during tool execution                          |
-| `malformed_action`   | Tests malformed model actions                                 |
-| `model_failure`      | Tests model-interface failures                                |
-| `recovery_success`   | Tests recovery from an eligible failure                       |
-| `recovery_failure`   | Tests failures that remain unresolved after recovery          |
-| `step_limit`         | Tests execution-step limits                                   |
-| `retry_exhaustion`   | Tests cases where retry allowance is unavailable or exhausted |
-
-The list contains 13 category names, but only 12 categories are represented in the current dataset. The benchmark category definitions also include `retry_exhaustion`; consult `benchmarks/tasks.py` for the exact task distribution.
-
-The two strategies use the same task definitions and scripted action sequences. Strategy-specific expected statuses account for tasks that are deliberately designed to succeed only when recovery is enabled.
-
-## Evaluation Metrics
-
-### Completion rate
-
-The proportion of tasks completed successfully under a strategy:
-
-\[
-\text{Completion Rate}
-=
-\frac{\text{Completed Tasks}}{\text{Total Tasks}}
-\]
-
-### Completion-rate difference
-
-The change in completion rate from baseline to recovery:
-
-\[
-\Delta\_{\text{pp}}
-=
-(\text{Recovery Rate}-\text{Baseline Rate})\times100
-\]
-
-This difference is reported in percentage points.
-
-### Execution steps
-
-The total number of model decisions across all tasks. Retry decisions contribute to the step count.
-
-### Additional retries
-
-The difference between the total retries used by recovery and baseline.
-
-### Status mismatches
-
-The number of task runs where the actual terminal status differs from the strategy-specific expected status.
-
-### Per-category performance
-
-Completion and failure metrics are also reported by benchmark category to help identify which task types benefit from recovery and which remain difficult.
-
-## Experimental Results
-
-The verified benchmark run `20261021T162446Z` produced the following results.
-
-| Metric                       | Baseline | Recovery |
-| ---------------------------- | -------: | -------: |
-| Tasks evaluated              |       31 |       31 |
-| Completed tasks              |       15 |       18 |
-| Failed or unsuccessful tasks |       16 |       13 |
-| Completion rate              |   48.39% |   58.06% |
-| Total execution steps        |       31 |       36 |
-| Total corrective retries     |        0 |        5 |
-| Status mismatches            |        0 |        0 |
-
-### Interpretation
-
-Recovery completed three more tasks than baseline, improving the completion rate by **9.68 percentage points**.
-
-This improvement required five additional execution steps and five corrective retries. The results illustrate the trade-off between task completion and additional execution overhead.
-
-The improvement is concentrated in the benchmark's recovery-oriented tasks. It does not imply that all categories improve or that every failure can be recovered from.
-
-These results are an initial deterministic experiment, not a statistically generalizable evaluation of LLM-based agents. Further experiments with real models, more diverse tasks, and repeated trials are needed to assess broader reliability.
-
-## Reproducibility
-
-The current benchmark is designed to be deterministic:
-
-- Tasks use scripted model actions.
-- The default tools use deterministic behavior.
-- Each task-strategy run receives a fresh model and registry.
-- The same benchmark definitions are used for both strategies.
-- Results and summaries are saved as JSON.
-
-A reproducibility check can run the benchmark twice with distinct run IDs:
+Run the Track B dataset against `llama3.2:latest` with a unique `--run-id`:
 
 ```powershell
-python -c "from benchmarks.tasks import BENCHMARK_TASKS; from agentbench.benchmark_runner import run_benchmark; a=run_benchmark(BENCHMARK_TASKS, output_dir='results/repro_check', run_id='run_a'); b=run_benchmark(BENCHMARK_TASKS, output_dir='results/repro_check', run_id='run_b'); print('Records identical:', a['results'] == b['results']); print('Metrics identical:', a['summary'] == b['summary'])"
+python -m agentbench.real_model_runner --model llama3.2:latest --strategy both --dataset track_b --timeout 120 --run-id my-track-b-run
 ```
 
-The verified output was:
+Optional flags:
+- `--dataset track_b|track_a`: Select Track B (`REAL_MODEL_TASKS`, default) or Track A (`BENCHMARK_TASKS`, for historical comparison).
+- `--strategy baseline|recovery|both`: Select which strategies to run.
+- `--limit N`: Run only the first `N` tasks for smoke testing.
+- `--timeout SECONDS`: Per-request Ollama HTTP timeout (default `120`).
 
-```text
-Records identical: True
-Metrics identical: True
-```
+## Interpreting Results & Failure Classifications
 
-The comparison checks result records and summary metrics, rather than run-specific metadata such as timestamps and run IDs.
+Both runners write detailed per-task traces (`history`) and aggregated summaries:
+- **`completion_rate`**: Fraction of tasks ending with `status == "success"` and `result == expected_result`.
+- **`expected_status_matches`**: Runs matching strategy-specific expected terminal status (`recovery_success` tasks expect `failed` under `baseline` and `success` under `recovery`).
+- **`total_steps` / `total_retries`**: Execution overhead of the strategy.
+- **`total_repeated_actions`** (Track B): Count of duplicate `(tool_name, arguments)` calls within a task.
+- **`recovery_triggered_count` / `recovered_after_failure_count` / `recovery_success_rate`** (Track B): How often recovery was invoked and how often the corrective retry succeeded.
+- **Error codes**: `unknown_tool`, `validation_error`, `execution_error`, `malformed_action`, `model_error`.
 
-Keep the JSON artifacts with their corresponding code and benchmark definitions when documenting or sharing an experiment.
+## Experimental Findings
 
-## Limitations
+### Track A — Deterministic (`20261128T133055Z`, 31 tasks)
 
-The current implementation has several important limitations:
+| Metric | Baseline | Recovery |
+| --- | ---: | ---: |
+| Completed tasks | 15 / 31 (48.4%) | 18 / 31 (58.1%) |
+| Status mismatches | 0 | 0 |
+| Total steps | 31 | 36 |
+| Total retries | 0 | 5 |
 
-1. **Scripted model behavior:** `MockModel` returns predefined actions. It does not represent the uncertainty or variability of a live LLM.
-2. **Synthetic task distribution:** The 31 benchmark tasks provide a controlled initial dataset, not a comprehensive sample of real-world tool-use tasks.
-3. **Limited tool environment:** The tools are local and deterministic. External APIs, network failures, authentication, and changing external data are not evaluated.
-4. **Bounded recovery scope:** Only selected error types are eligible for corrective retry. Some failures are intentionally not retried.
-5. **Limited statistical evidence:** The current results are not sufficient to establish statistical significance or broad generalization.
-6. **Simplified overhead measurement:** Steps and retry counts are tracked, but real latency, token usage, API cost, and infrastructure overhead are not measured.
-7. **No production-safety claim:** The benchmark is a research prototype and does not establish production readiness or safety for autonomous tool execution.
+Recovery adds **+9.68 percentage points** in the deterministic suite at the cost of 5 additional steps and 5 retries, with 100% status agreement.
 
-These limitations should be considered when interpreting results or comparing the project with other agent evaluation systems.
+### Track B — Live `llama3.2:latest` (`track-b-llama32-20261128`, 20 tasks)
 
-## Future Work
+| Metric | Baseline | Recovery |
+| --- | ---: | ---: |
+| Completed tasks | 13 / 20 (65.0%) | 14 / 20 (70.0%) |
+| Expected-status matches | 20 / 20 (100.0%) | 18 / 20 (90.0%) |
+| Total steps | 20 | 28 |
+| Total retries | 0 | 7 |
+| Repeated actions | 0 | 4 |
+| Recovery success rate | — | 1 / 7 (14.3%) |
+| Avg elapsed time | 42.29 s | 27.61 s |
 
-Potential next steps include:
+**Key observations**:
+1. **Prompt grounding matters**: Removing a hardcoded `10 + 5` example from `OllamaModel` eliminated earlier prompt-anchoring hallucinations, yielding **13/13 (100%)** 1-step accuracy on all core arithmetic, unit-conversion, and lookup tasks.
+2. **Recovery helps selectively**: On `rm_rec_001` (divide by zero followed by fallback addition), `baseline` failed while `recovery` succeeded at step 2 (+5.0 pp overall completion).
+3. **Recovery overhead on impossible or complex fallback tasks**: On impossible requests (`rm_fail_001`–`003`) and `rm_rec_002`–`003`, `recovery` triggered 7 retries (14.3% recovery success rate) and 4 repeated actions, increasing total steps from 20 to 28.
+4. *(Historical Phase 5 runs on `BENCHMARK_TASKS` such as `phase5-alias-fix-20261022` are preserved unmodified in `results/real_model/` for comparison.)*
 
-- Integrating a real LLM through a configurable model interface.
-- Expanding the benchmark with more diverse tool-use tasks.
-- Adding repeated trials and statistical analysis.
-- Measuring latency, token consumption, and monetary cost.
-- Evaluating recovery under transient and persistent failures.
-- Adding structured experiment configuration and metadata.
-- Comparing alternative retry policies and recovery limits.
-- Improving reporting and visualization of benchmark results.
-- Documenting the experimental protocol and research findings.
+## Current Limitations
 
-## License
+- **Single local model tested**: Track B results reflect `llama3.2:latest` (3B-class); larger models may exhibit higher recovery success rates.
+- **Single-trial live evaluation**: Live LLM inference is stochastic; repeated trials are needed for statistical confidence intervals.
+- **Bounded retry budget (`max_retries <= 1`)**: Multi-step recovery chains requiring more than one retry are not evaluated.
+- **Local deterministic tools**: Networked/flaky external APIs and transient I/O errors are not simulated.
 
-No license has been specified yet. Add a license before distributing or accepting external contributions if the project requires one.
+## Future Improvements
 
----
-
-**Project status:** The initial agent framework, deterministic tools, validation and execution modules, benchmark dataset, benchmark runner, JSON result persistence, and automated test suite are implemented. The current test suite has 139 passing tests, and the initial baseline-versus-recovery benchmark has been executed successfully.
+- Multi-trial Track B runner with variance and confidence-interval reporting.
+- Cross-model Track B comparison (e.g., `qwen2.5:3b`, `gemma3:1b`, larger tool-use models).
+- Transient failure injection (e.g., simulated flaky tool calls) to isolate genuine transient-error recovery from semantic fallback recovery.
