@@ -1,5 +1,7 @@
 # AgentBench Lite
 
+[![CI](https://github.com/SivaPanyam/AgentBench-Lite/actions/workflows/ci.yml/badge.svg)](https://github.com/SivaPanyam/AgentBench-Lite/actions/workflows/ci.yml)
+
 **A reproducible benchmark framework for evaluating the reliability and bounded recovery behavior of tool-using AI agents.**
 
 AgentBench Lite investigates how bounded corrective recovery affects the reliability of agents that interact with tools. It provides **two complementary evaluation tracks**:
