@@ -20,6 +20,7 @@ from agentbench.execution import (
     create_default_registry,
     wrap_registry_with_transient_failures,
 )
+from agentbench.grader import grade_run
 from agentbench.ollama_model import OllamaModel
 
 
@@ -58,6 +59,9 @@ def _expected_status_for_strategy(
     if task.category == "recovery_success":
         return "success" if strategy == "recovery" else "failed"
 
+    if task.solvability == "impossible" and task.expected_status == "gave_up":
+        return "gave_up" if strategy == "recovery" else "failed"
+
     return task.expected_status
 
 
@@ -88,10 +92,15 @@ def _run_one_task(
 
     result: AgentResult = run_agent(
         task=task.description,
-        expected_result=task.expected_result,
         model=model,
         registry=registry,
         config=config,
+    )
+
+    grade = grade_run(
+        result,
+        expected_result=task.expected_result,
+        solvability=task.solvability,
     )
 
     elapsed_seconds = time.perf_counter() - start
@@ -118,12 +127,14 @@ def _run_one_task(
             seen_calls.add(call_key)
 
     recovery_triggered = result.retries_used > 0
-    recovered_after_failure = recovery_triggered and result.task_success
+    is_solvable = task.solvability == "solvable"
+    recovered_after_failure = recovery_triggered and is_solvable and grade.passed
 
     return {
         "task_id": task.task_id,
         "description": task.description,
         "category": task.category,
+        "solvability": task.solvability,
         "tags": list(task.tags),
         "model": model_name,
         "strategy": strategy,
@@ -132,7 +143,8 @@ def _run_one_task(
         "expected_status_match": result.status == expected_status,
         "expected_result": _to_jsonable(task.expected_result),
         "actual_result": _to_jsonable(result.result),
-        "task_success": result.task_success,
+        "task_success": grade.passed,
+        "grade_reason": grade.reason,
         "steps": result.steps,
         "retries_used": result.retries_used,
         "repeated_actions": repeated_actions,
@@ -209,13 +221,27 @@ def _build_summary(
         for item in items:
             combined_errors.update(item["error_counts"])
 
+        solvable_items = [
+            item for item in items if item.get("solvability", "solvable") == "solvable"
+        ]
+        impossible_items = [
+            item for item in items if item.get("solvability") == "impossible"
+        ]
+        solvable_completed = sum(item["task_success"] for item in solvable_items)
+        impossible_abstained = sum(
+            item["actual_status"] == "gave_up" for item in impossible_items
+        )
         repeated_actions = sum(item.get("repeated_actions", 0) for item in items)
         recovery_triggered_count = sum(
             bool(item.get("recovery_triggered")) for item in items
         )
-        recovered_count = sum(
-            bool(item.get("recovered_after_failure")) for item in items
+        recoverable_triggered = sum(
+            bool(item.get("recovery_triggered")) for item in solvable_items
         )
+        recovered_count = sum(
+            bool(item.get("recovered_after_failure")) for item in solvable_items
+        )
+        wasted_retries = sum(item["retries_used"] for item in impossible_items)
 
         strategy_summaries[strategy] = {
             "task_count": run_count,
@@ -223,6 +249,18 @@ def _build_summary(
             "failed_tasks": run_count - completed,
             "completion_rate": (
                 completed / run_count if run_count else 0.0
+            ),
+            "solvable_task_count": len(solvable_items),
+            "solvable_completed_tasks": solvable_completed,
+            "solvable_completion_rate": (
+                solvable_completed / len(solvable_items) if solvable_items else 0.0
+            ),
+            "impossible_task_count": len(impossible_items),
+            "impossible_abstained_tasks": impossible_abstained,
+            "impossible_abstention_rate": (
+                impossible_abstained / len(impossible_items)
+                if impossible_items
+                else 0.0
             ),
             "expected_status_matches": status_matches,
             "expected_status_match_rate": (
@@ -234,12 +272,14 @@ def _build_summary(
             "total_retries": sum(
                 item["retries_used"] for item in items
             ),
+            "wasted_retries": wasted_retries,
             "total_repeated_actions": repeated_actions,
             "recovery_triggered_count": recovery_triggered_count,
+            "recoverable_recovery_triggered": recoverable_triggered,
             "recovered_after_failure_count": recovered_count,
             "recovery_success_rate": (
-                recovered_count / recovery_triggered_count
-                if recovery_triggered_count
+                recovered_count / recoverable_triggered
+                if recoverable_triggered
                 else 0.0
             ),
             "total_elapsed_seconds": round(
@@ -281,7 +321,7 @@ def _build_summary(
 def run_real_model_benchmark(
     tasks: tuple[BenchmarkTask, ...],
     model_name: str = "llama3.2:latest",
-    output_dir: str | Path = "results/real_model",
+    output_dir: str | Path = "results/v2/real_model",
     run_id: str | None = None,
     strategies: tuple[str, ...] = ("baseline", "recovery"),
     timeout: float = 120.0,
@@ -387,6 +427,7 @@ def run_real_model_benchmark(
     )
 
     results_payload = {
+        "schema_version": "v2",
         "experiment": "AgentBench Lite Real-Model Evaluation",
         "run_id": run_id,
         "started_at_utc": started_at,
@@ -398,6 +439,7 @@ def run_real_model_benchmark(
     }
 
     summary_payload = {
+        "schema_version": "v2",
         "experiment": "AgentBench Lite Real-Model Evaluation",
         "run_id": run_id,
         "started_at_utc": started_at,

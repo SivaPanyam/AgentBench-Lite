@@ -6,7 +6,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from agentbench.agent import AgentAction
+from agentbench.agent import AgentAction, FinalAnswer, GiveUp
 
 
 class OllamaModelError(RuntimeError):
@@ -301,8 +301,8 @@ class OllamaModel:
         observations: list[Any],
         error_feedback: Any,
         retries_remaining: int,
-    ) -> AgentAction:
-        """Select an available tool, generate its arguments, and validate them."""
+    ) -> AgentAction | FinalAnswer | GiveUp:
+        """Select a tool or terminal action (final_answer / give_up)."""
         if not isinstance(task, str) or not task.strip():
             raise OllamaModelError("Task must be a non-empty string.")
 
@@ -343,16 +343,20 @@ class OllamaModel:
             ensure_ascii=False,
         )
 
-        # Stage 1: select a tool.
+        # Stage 1: select a tool or explicit terminal action.
+        selectable_names = [*tool_names, "final_answer", "give_up"]
         selection_context = (
             f"Task:\n{task}\n\n"
             f"Available tools:\n{tools_text}\n\n"
+            f"Terminal actions:\n"
+            "- final_answer: return the latest successful tool result as the final answer.\n"
+            "- give_up: stop if the task cannot be completed with the available tools.\n\n"
             f"Previous observations:\n{observations_text}\n\n"
             f"Error feedback:\n{error_text}\n\n"
             f"Retries remaining: {retries_remaining}\n\n"
-            "Choose the tool that can directly complete the requested task. "
-            "Do not select a tool merely because it was used previously. "
-            "Use the task and tool descriptions to make your choice."
+            "Choose exactly one tool to run, or choose final_answer if a "
+            "previous observation already answers the task, or choose give_up "
+            "if the task is impossible with the available tools."
         )
 
         selection = self._request_json(
@@ -361,7 +365,8 @@ class OllamaModel:
                     "role": "system",
                     "content": (
                         "You are a careful tool-selection component. "
-                        "Choose exactly one tool from the supplied list. "
+                        "Choose exactly one option from the supplied enum: "
+                        "an available tool, 'final_answer', or 'give_up'. "
                         "Return only the JSON object matching the schema. "
                         "Never invent a tool name."
                     ),
@@ -376,7 +381,7 @@ class OllamaModel:
                 "properties": {
                     "tool_name": {
                         "type": "string",
-                        "enum": tool_names,
+                        "enum": selectable_names,
                     }
                 },
                 "required": ["tool_name"],
@@ -390,6 +395,19 @@ class OllamaModel:
             )
 
         tool_name = selection["tool_name"]
+
+        if tool_name == "final_answer":
+            last_result: Any = None
+            for obs in reversed(observations):
+                if isinstance(obs, dict) and obs.get("outcome") == "tool_success":
+                    last_result = obs.get("result")
+                    break
+            return FinalAnswer(value=last_result)
+
+        if tool_name == "give_up":
+            return GiveUp(
+                reason="Model determined the task cannot be completed with available tools."
+            )
 
         if not isinstance(tool_name, str) or tool_name not in tool_by_name:
             raise OllamaModelError(

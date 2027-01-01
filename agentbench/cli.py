@@ -19,17 +19,21 @@ from agentbench.real_model_runner import run_real_model_benchmark
 
 def _cmd_demo(_args: argparse.Namespace) -> int:
     """Run a 1-second zero-Ollama demo comparing baseline vs recovery."""
-    from agentbench.agent import AgentAction, AgentConfig, run_agent
+    from agentbench.agent import AgentAction, AgentConfig, FinalAnswer, run_agent
     from agentbench.execution import (
         create_default_registry,
         wrap_registry_with_transient_failures,
     )
+    from agentbench.grader import grade_run
     from agentbench.tools import Tool
 
     class DemoModel:
         def next_action(
             self, task, available_tools, observations, error_feedback, retries_remaining
         ):
+            for obs in reversed(observations):
+                if isinstance(obs, dict) and obs.get("outcome") == "tool_success":
+                    return FinalAnswer(value=obs["result"])
             return AgentAction("weather_lookup", {"city": "Seattle"})
 
     base_registry = create_default_registry()
@@ -48,14 +52,14 @@ def _cmd_demo(_args: argparse.Namespace) -> int:
         flaky = wrap_registry_with_transient_failures(base_registry, fail_count=1)
         result = run_agent(
             task="Get the temperature for Seattle.",
-            expected_result={"city": "Seattle", "temp_c": 14},
             model=DemoModel(),
             registry=flaky,
             config=AgentConfig(strategy=strategy, max_retries=1),
         )
+        grade = grade_run(result, {"city": "Seattle", "temp_c": 14}, solvability="solvable")
         print(
             f"  {strategy:8s} | status={result.status:7s} "
-            f"| success={str(result.task_success):5s} "
+            f"| passed={str(grade.passed):5s} "
             f"| steps={result.steps} | retries={result.retries_used}"
         )
     return 0

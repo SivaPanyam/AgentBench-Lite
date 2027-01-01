@@ -246,6 +246,7 @@ def test_transient_failure_wrapper_fails_then_succeeds(registry):
 
     assert first.success is False
     assert first.error["code"] == "execution_error"
-    assert "Transient service timeout" in first.error["message"]
+    assert "temporarily unavailable" in first.error["message"].lower()
+    assert "retry" not in first.error["message"].lower()
     assert second.success is True
     assert second.result == 10

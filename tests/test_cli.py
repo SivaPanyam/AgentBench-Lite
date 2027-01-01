@@ -14,7 +14,7 @@ def test_cli_demo_succeeds(capsys):
     assert code == 0
     assert "baseline" in out
     assert "recovery" in out
-    assert "success=True" in out
+    assert "passed=True" in out
 
 
 def test_cli_det_runs_and_writes_output(tmp_path, capsys):

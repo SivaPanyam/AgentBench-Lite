@@ -3,12 +3,12 @@
 
 import json
 from io import BytesIO
-from unittest.mock import call, patch
+from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 import pytest
 
-from agentbench.agent import AgentAction
+from agentbench.agent import AgentAction, FinalAnswer, GiveUp
 from agentbench.ollama_model import OllamaModel, OllamaModelError
 
 
@@ -123,7 +123,9 @@ def test_request_contains_task_tools_and_feedback():
     assert selection_schema["type"] == "object"
     assert selection_schema["required"] == ["tool_name"]
     assert selection_schema["properties"]["tool_name"]["enum"] == [
-        "mock_lookup"
+        "mock_lookup",
+        "final_answer",
+        "give_up",
     ]
 
     user_message = first_payload["messages"][1]["content"]
@@ -380,3 +382,43 @@ def test_argument_prompt_does_not_leak_hardcoded_numeric_example():
 
     assert "a=10" not in argument_prompt
     assert "b=5" not in argument_prompt
+
+
+def test_ollama_model_returns_final_answer_from_last_tool_success():
+    with patch(
+        "agentbench.ollama_model.urlopen",
+        return_value=make_response({"tool_name": "final_answer"}),
+    ):
+        action = make_model().next_action(
+            task="Add 4 and 6.",
+            available_tools=[{"name": "calculator"}],
+            observations=[
+                {"step": 1, "outcome": "tool_success", "result": 10},
+            ],
+            error_feedback=None,
+            retries_remaining=1,
+        )
+
+    assert action == FinalAnswer(value=10)
+
+
+def test_ollama_model_returns_give_up_when_selected():
+    with patch(
+        "agentbench.ollama_model.urlopen",
+        return_value=make_response({"tool_name": "give_up"}),
+    ):
+        action = make_model().next_action(
+            task="Divide 10 by 0.",
+            available_tools=[{"name": "calculator"}],
+            observations=[
+                {
+                    "step": 1,
+                    "outcome": "execution_error",
+                    "error": {"code": "execution_error", "message": "zero"},
+                }
+            ],
+            error_feedback=None,
+            retries_remaining=0,
+        )
+
+    assert isinstance(action, GiveUp)

@@ -68,7 +68,7 @@ def create_default_registry() -> ToolRegistry:
 def wrap_registry_with_transient_failures(
     registry: ToolRegistry,
     fail_count: int = 1,
-    error_message: str = "Transient service timeout (simulated); retry the tool call.",
+    error_message: str = "Service temporarily unavailable (simulated timeout).",
 ) -> ToolRegistry:
     """Return a new registry whose tools fail transiently for the first N calls."""
     if isinstance(fail_count, bool) or not isinstance(fail_count, int) or fail_count < 1:
@@ -138,7 +138,7 @@ def execute_tool(
 
     errors = validate_arguments(tool.argument_schema, arguments)
 
-    if errors:
+    if errors or not isinstance(arguments, dict):
         return ToolResult(
             success=False,
             tool_name=tool_name,
