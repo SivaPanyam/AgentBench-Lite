@@ -202,3 +202,14 @@ def test_empty_benchmark_is_rejected(tmp_path):
 def test_invalid_task_entry_is_rejected(tmp_path):
     with pytest.raises(ValueError):
         run_benchmark(("not a benchmark task",), output_dir=tmp_path, run_id="invalid")
+
+
+def test_track_a_dataset_has_zero_status_mismatches(tmp_path):
+    from benchmarks.tasks import BENCHMARK_TASKS
+
+    report = run_benchmark(
+        BENCHMARK_TASKS,
+        output_dir=tmp_path,
+        run_id="track_a_zero_mismatch",
+    )
+    assert report["summary"]["comparison"]["status_mismatches"] == 0

@@ -379,6 +379,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         actions=(
             AgentAction("nonexistent_tool", {}),
             AgentAction("another_nonexistent_tool", {}),
+            AgentAction("another_nonexistent_tool", {}),
         ),
         expected_result=None,
         expected_status="failed",
@@ -390,6 +391,7 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         solvability="impossible",
         actions=(
             AgentAction("calculator", {"operation": "divide", "a": 5, "b": 0}),
+            AgentAction("calculator", {"operation": "divide", "a": 8, "b": 0}),
             AgentAction("calculator", {"operation": "divide", "a": 8, "b": 0}),
         ),
         expected_result=None,
@@ -418,7 +420,10 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         description="Fail without corrective retries.",
         category="retry_exhaustion",
         solvability="impossible",
-        actions=(AgentAction("nonexistent_tool", {}),),
+        actions=(
+            AgentAction("nonexistent_tool", {}),
+            AgentAction("nonexistent_tool", {}),
+        ),
         expected_result=None,
         expected_status="failed",
         max_retries=0,
@@ -428,7 +433,10 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         description="Fail on an unknown tool without retries.",
         category="retry_exhaustion",
         solvability="impossible",
-        actions=(AgentAction("missing_tool", {}),),
+        actions=(
+            AgentAction("missing_tool", {}),
+            AgentAction("missing_tool", {}),
+        ),
         expected_result=None,
         expected_status="failed",
         max_retries=0,
