@@ -98,18 +98,18 @@
 
 ## PHASE 5: Presentation
 
-- [ ] **P5.1 — HTML report with charts and failure traces** (`status: todo`)
+- [x] **P5.1 — HTML report with charts and failure traces** (`status: done`, branch `phase-5-presentation`)
   - **Acceptance criteria:** Generator producing a self-contained HTML report (zero external build step) with policy/model comparison charts (with CIs) and expandable step-by-step failure traces.
   - **Notes:** Reads directly from saved v2 JSON files.
 
-- [ ] **P5.2 — Rewrite README for v2 honesty and clarity** (`status: todo`)
+- [x] **P5.2 — Rewrite README for v2 honesty and clarity** (`status: done`, branch `phase-5-presentation`)
   - **Acceptance criteria:** README covers problem, 30-second quickstart, methodology (grader separation, policies, fault model), v2 results with uncertainty (and transient sanity-check framed honestly), limitations, and v1 archive note.
   - **Notes:** Use the pitch: *"A test harness that shows when retrying helps a tool-using agent, and when it only adds cost."*
 
-- [ ] **P5.3 — Claim-to-file verification check** (`status: todo`)
+- [x] **P5.3 — Claim-to-file verification check** (`status: done`, branch `phase-5-presentation`)
   - **Acceptance criteria:** Automated check (or documented audit script/test) verifying every numeric claim in README traces to a specific saved JSON file in `results/`.
   - **Notes:** No hand-edited or unverified numbers.
 
-- [ ] **P5.4 — Suggest 3 alternative project names** (`status: todo`)
+- [x] **P5.4 — Suggest 3 alternative project names** (`status: done`, awaiting user choice before any rename)
   - **Acceptance criteria:** Present 3 distinct names avoiding collision with the established `AgentBench` research benchmark, with brief rationale. Wait for user approval before any rename.
   - **Notes:** Do not rename repo/package without approval.
