@@ -1,11 +1,12 @@
-
-"""Tests for the AgentBench Lite agent controller."""
+"""Tests for the AgentBench Lite agent controller (v2: grader separated)."""
 
 import pytest
 
 from agentbench.agent import (
     AgentAction,
     AgentConfig,
+    FinalAnswer,
+    GiveUp,
     MockModel,
     run_agent,
 )
@@ -39,7 +40,6 @@ def test_agent_action_stores_tool_and_arguments():
 
 def test_agent_action_defaults_to_empty_arguments():
     action = AgentAction(tool_name="mock_lookup")
-
     assert action.arguments == {}
 
 
@@ -55,13 +55,11 @@ def test_mock_model_returns_actions_in_order():
 
 def test_mock_model_returns_malformed_response_for_testing():
     model = MockModel(actions=["malformed"])
-
     assert request_action(model) == "malformed"
 
 
 def test_mock_model_returns_none_when_actions_are_exhausted():
     model = MockModel(actions=[AgentAction("calculator")])
-
     request_action(model)
 
     assert request_action(model) is None
@@ -80,10 +78,10 @@ def test_mock_model_copies_input_action_sequence():
 
 def test_default_agent_config():
     config = AgentConfig()
-
     assert config.strategy == "recovery"
     assert config.max_steps == 5
     assert config.max_retries == 1
+    assert config.stop_on_repeat is False
 
 
 @pytest.mark.parametrize("strategy", ["baseline", "recovery"])
@@ -109,86 +107,119 @@ def test_agent_config_rejects_invalid_retry_limits(max_retries):
         AgentConfig(max_retries=max_retries)
 
 
-def test_agent_config_allows_zero_retries():
-    config = AgentConfig(max_retries=0)
+@pytest.mark.parametrize("stop_on_repeat", ["true", 1, None])
+def test_agent_config_rejects_invalid_stop_on_repeat(stop_on_repeat):
+    with pytest.raises(ValueError, match="stop_on_repeat"):
+        AgentConfig(stop_on_repeat=stop_on_repeat)
 
-    assert config.max_retries == 0
+
+def test_agent_config_allows_zero_retries():
+    assert AgentConfig(max_retries=0).max_retries == 0
 
 
 def test_agent_config_is_immutable():
     config = AgentConfig()
-
     with pytest.raises(AttributeError):
-        config.max_steps = 10
+        config.max_steps = 10  # type: ignore[misc]
 
 
-def test_agent_completes_task_with_expected_result():
+def test_agent_completes_task_with_explicit_final_answer():
     model = MockModel(
         actions=[
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "add"},
-            )
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+            FinalAnswer(15),
         ]
     )
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "success"
-    assert result.task_success is True
     assert result.result == 15
-    assert result.steps == 1
-    assert len(result.history) == 1
-    assert result.history[0].task_complete is True
+    assert result.steps == 2
+    assert len(result.history) == 2
+    assert result.history[0].outcome == "tool_success"
+    assert result.history[1].outcome == "final_answer"
 
 
-def test_successful_tool_call_with_wrong_result_is_not_task_success():
-    model = MockModel(
-        actions=[
-            AgentAction(
-                "calculator",
-                {"a": 2, "b": 3, "operation": "add"},
-            ),
-            AgentAction(
-                "calculator",
-                {"a": 8, "b": 8, "operation": "add"},
-            ),
-        ]
-    )
+def test_agent_terminates_with_give_up():
+    model = MockModel(actions=[GiveUp("Tool cannot do this.")])
 
     result = run_agent(
-        task="Calculate a result of 16",
-        expected_result=16,
+        task="Impossible request",
+        model=model,
+        registry=create_default_registry(),
+    )
+
+    assert result.status == "gave_up"
+    assert result.result is None
+    assert result.give_up_reason == "Tool cannot do this."
+    assert result.steps == 1
+    assert result.history[0].outcome == "give_up"
+
+
+def test_agent_gives_up_with_non_string_reason_is_invalid_action():
+    model = MockModel(actions=[GiveUp(123)])  # type: ignore[arg-type]
+
+    result = run_agent(
+        task="Bad give up",
+        model=model,
+        registry=create_default_registry(),
+    )
+
+    assert result.status == "invalid_action"
+    assert result.history[0].error is not None
+    assert result.history[0].error["code"] == "malformed_action"
+
+
+def test_tool_success_does_not_leak_oracle_completion_feedback():
+    class ObservingModel:
+        def __init__(self):
+            self.seen_observations = []
+
+        def next_action(
+            self,
+            task,
+            available_tools,
+            observations,
+            error_feedback,
+            retries_remaining,
+        ):
+            self.seen_observations.append(observations)
+            if len(self.seen_observations) == 1:
+                return AgentAction(
+                    "calculator", {"a": 2, "b": 3, "operation": "add"}
+                )
+            return FinalAnswer(5)
+
+    model = ObservingModel()
+    result = run_agent(
+        task="Calculate 16",
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "success"
-    assert result.result == 16
-    assert result.steps == 2
-    assert result.history[0].outcome == "tool_success_incomplete"
-    assert result.history[1].task_complete is True
+    assert result.result == 5
+    first_obs = model.seen_observations[1][0]
+    assert first_obs["outcome"] == "tool_success"
+    assert "task_complete" not in first_obs
 
 
 def test_baseline_does_not_retry_unknown_tool():
     model = MockModel(
         actions=[
             AgentAction("missing_tool", {}),
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "add"},
-            ),
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+            FinalAnswer(15),
         ]
     )
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(strategy="baseline"),
@@ -198,6 +229,7 @@ def test_baseline_does_not_retry_unknown_tool():
     assert result.steps == 1
     assert result.retries_used == 0
     assert model.calls == 1
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "unknown_tool"
 
 
@@ -205,25 +237,21 @@ def test_recovery_succeeds_after_corrective_retry():
     model = MockModel(
         actions=[
             AgentAction("missing_tool", {}),
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "add"},
-            ),
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+            FinalAnswer(15),
         ]
     )
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "success"
-    assert result.task_success is True
-    assert result.steps == 2
+    assert result.result == 15
+    assert result.steps == 3
     assert result.retries_used == 1
-    assert len(result.history) == 2
     assert result.history[0].outcome == "unknown_tool"
     assert result.history[0].corrective_retry is False
     assert result.history[1].corrective_retry is True
@@ -233,21 +261,19 @@ def test_validation_failure_can_be_corrected():
     model = MockModel(
         actions=[
             AgentAction("calculator", {"a": 10}),
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "add"},
-            ),
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+            FinalAnswer(15),
         ]
     )
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "success"
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "validation_error"
     assert result.retries_used == 1
 
@@ -255,26 +281,22 @@ def test_validation_failure_can_be_corrected():
 def test_execution_failure_can_be_corrected():
     model = MockModel(
         actions=[
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 0, "operation": "divide"},
-            ),
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "divide"},
-            ),
+            AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
+            AgentAction("calculator", {"a": 10, "b": 5, "operation": "divide"}),
+            FinalAnswer(2.0),
         ]
     )
 
     result = run_agent(
         task="Divide 10 by 5",
-        expected_result=2.0,
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "success"
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "execution_error"
+    assert result.history[1].tool_result is not None
     assert result.history[1].tool_result.result == 2.0
     assert result.retries_used == 1
 
@@ -289,7 +311,6 @@ def test_second_failure_terminates_recovery():
 
     result = run_agent(
         task="Run a tool",
-        expected_result=None,
         model=model,
         registry=create_default_registry(),
     )
@@ -297,7 +318,6 @@ def test_second_failure_terminates_recovery():
     assert result.status == "failed"
     assert result.retries_used == 1
     assert result.steps == 2
-    assert len(result.history) == 2
     assert model.calls == 2
 
 
@@ -306,16 +326,30 @@ def test_malformed_action_returns_structured_failure():
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
     )
 
     assert result.status == "invalid_action"
-    assert result.task_success is False
     assert result.history[0].outcome == "invalid_action"
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "malformed_action"
     assert model.calls == 1
+
+
+def test_null_action_returns_invalid_action():
+    model = MockModel(actions=[None])
+
+    result = run_agent(
+        task="Calculate 10 + 5",
+        model=model,
+        registry=create_default_registry(),
+    )
+
+    assert result.status == "invalid_action"
+    assert result.steps == 1
+    assert result.history[0].error is not None
+    assert result.history[0].error["code"] == "malformed_action"
 
 
 def test_model_exception_returns_safe_structured_failure():
@@ -325,40 +359,27 @@ def test_model_exception_returns_safe_structured_failure():
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=FailingModel(),
         registry=create_default_registry(),
     )
 
     assert result.status == "model_error"
-    assert result.task_success is False
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "model_error"
-    assert "private implementation detail" not in (
-        result.history[0].error["message"]
-    )
+    assert "private implementation detail" not in result.history[0].error["message"]
 
 
 def test_step_limit_stops_repeated_incomplete_actions():
     model = MockModel(
         actions=[
-            AgentAction(
-                "calculator",
-                {"a": 1, "b": 1, "operation": "add"},
-            ),
-            AgentAction(
-                "calculator",
-                {"a": 2, "b": 2, "operation": "add"},
-            ),
-            AgentAction(
-                "calculator",
-                {"a": 3, "b": 3, "operation": "add"},
-            ),
+            AgentAction("calculator", {"a": 1, "b": 1, "operation": "add"}),
+            AgentAction("calculator", {"a": 2, "b": 2, "operation": "add"}),
+            AgentAction("calculator", {"a": 3, "b": 3, "operation": "add"}),
         ]
     )
 
     result = run_agent(
         task="Calculate a result of 100",
-        expected_result=100,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(max_steps=2),
@@ -366,7 +387,6 @@ def test_step_limit_stops_repeated_incomplete_actions():
 
     assert result.status == "step_limit"
     assert result.steps == 2
-    assert len(result.history) == 2
     assert model.calls == 2
 
 
@@ -375,7 +395,6 @@ def test_recovery_cannot_exceed_step_limit():
 
     result = run_agent(
         task="Run a tool",
-        expected_result=1,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(max_steps=1, max_retries=1),
@@ -387,20 +406,16 @@ def test_recovery_cannot_exceed_step_limit():
     assert model.calls == 1
 
 
-def test_model_is_not_called_again_after_task_success():
+def test_model_is_not_called_again_after_final_answer():
     model = MockModel(
         actions=[
-            AgentAction(
-                "calculator",
-                {"a": 10, "b": 5, "operation": "add"},
-            ),
+            FinalAnswer(15),
             AgentAction("missing_tool", {}),
         ]
     )
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
     )
@@ -416,42 +431,11 @@ def test_empty_task_is_rejected():
     with pytest.raises(ValueError, match="non-empty"):
         run_agent(
             task=" ",
-            expected_result=15,
             model=model,
             registry=create_default_registry(),
         )
 
     assert model.calls == 0
-
-
-# ---------------------------------------------------------
-# Additional Phase 3 regression tests
-# ---------------------------------------------------------
-
-
-def test_boolean_does_not_match_integer_expected_result():
-    model = MockModel(
-        actions=[
-            AgentAction(
-                "calculator",
-                {"a": 0, "b": 1, "operation": "add"},
-            )
-        ]
-    )
-
-    result = run_agent(
-        task="Calculate zero plus one",
-        expected_result=True,
-        model=model,
-        registry=create_default_registry(),
-    )
-
-    # The calculator returns integer 1, not Boolean True.
-    # The exhausted mock subsequently returns None, which is invalid.
-    assert result.status == "invalid_action"
-    assert result.task_success is False
-    assert result.result == 1
-    assert result.history[0].task_complete is False
 
 
 def test_model_receives_error_feedback_and_remaining_retry_budget():
@@ -477,17 +461,14 @@ def test_model_receives_error_feedback_and_remaining_retry_budget():
 
             if len(self.calls) == 1:
                 return AgentAction("unknown_tool")
-
-            return AgentAction(
-                "calculator",
-                {"a": 1, "b": 1, "operation": "add"},
-            )
+            if len(self.calls) == 2:
+                return AgentAction("calculator", {"a": 1, "b": 1, "operation": "add"})
+            return FinalAnswer(2)
 
     model = RecordingModel()
 
     result = run_agent(
         task="Calculate one plus one",
-        expected_result=2,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(strategy="recovery", max_retries=1),
@@ -495,100 +476,35 @@ def test_model_receives_error_feedback_and_remaining_retry_budget():
 
     assert result.status == "success"
     assert result.retries_used == 1
-    assert len(model.calls) == 2
+    assert len(model.calls) == 3
 
     assert model.calls[0]["error_feedback"] is None
     assert model.calls[0]["retries_remaining"] == 1
-
     assert model.calls[1]["error_feedback"]["code"] == "unknown_tool"
     assert model.calls[1]["retries_remaining"] == 0
     assert model.calls[1]["observations"][0]["outcome"] == "unknown_tool"
 
 
 def test_malformed_action_during_retry_is_recorded():
-    model = MockModel(
-        actions=[
-            AgentAction("unknown_tool"),
-            None,
-        ]
-    )
+    model = MockModel(actions=[AgentAction("unknown_tool"), None])
 
     result = run_agent(
         task="Calculate two",
-        expected_result=2,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(strategy="recovery", max_retries=1),
     )
 
     assert result.status == "invalid_action"
-    assert result.task_success is False
     assert result.steps == 2
     assert result.retries_used == 1
-    assert len(result.history) == 2
-
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "unknown_tool"
     assert result.history[1].outcome == "invalid_action"
     assert result.history[1].corrective_retry is True
 
 
-def test_final_allowed_step_does_not_make_an_extra_model_call():
-    model = MockModel(
-        actions=[
-            AgentAction(
-                "calculator",
-                {"a": 1, "b": 1, "operation": "add"},
-            ),
-            AgentAction(
-                "calculator",
-                {"a": 2, "b": 2, "operation": "add"},
-            ),
-        ]
-    )
-
-    result = run_agent(
-        task="Calculate a result of 100",
-        expected_result=100,
-        model=model,
-        registry=create_default_registry(),
-        config=AgentConfig(max_steps=1),
-    )
-
-    assert result.status == "step_limit"
-    assert result.steps == 1
-    assert model.calls == 1
-    assert len(result.history) == 1
-
-
-# ---------------------------------------------------------
-# Track A: Repeated-action, null-action, and retry-exhaustion tests
-# ---------------------------------------------------------
-
-
-def test_null_action_returns_invalid_action():
-    model = MockModel(actions=[None])
-
-    result = run_agent(
-        task="Calculate 10 + 5",
-        expected_result=15,
-        model=model,
-        registry=create_default_registry(),
-    )
-
-    assert result.status == "invalid_action"
-    assert result.task_success is False
-    assert result.steps == 1
-    assert result.history[0].outcome == "invalid_action"
-    assert result.history[0].error["code"] == "malformed_action"
-
-
-@pytest.mark.parametrize("stop_on_repeat", ["true", 1, None])
-def test_agent_config_rejects_invalid_stop_on_repeat(stop_on_repeat):
-    with pytest.raises(ValueError, match="stop_on_repeat"):
-        AgentConfig(stop_on_repeat=stop_on_repeat)
-
-
-def test_repeated_incomplete_action_adds_observation_note():
+def test_repeated_action_adds_observation_note():
     class ObservingModel:
         def __init__(self):
             self.calls = []
@@ -607,15 +523,11 @@ def test_repeated_incomplete_action_adds_observation_note():
                     "calculator",
                     {"a": 1, "b": 1, "operation": "add"},
                 )
-            return AgentAction(
-                "calculator",
-                {"a": 2, "b": 2, "operation": "add"},
-            )
+            return FinalAnswer(2)
 
     model = ObservingModel()
     result = run_agent(
-        task="Calculate 2 + 2",
-        expected_result=4,
+        task="Calculate 1 + 1",
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(max_steps=3),
@@ -627,20 +539,18 @@ def test_repeated_incomplete_action_adds_observation_note():
     assert "already executed" in model.calls[2][1]["note"]
 
 
-def test_stop_on_repeat_terminates_repeated_incomplete_action():
+def test_stop_on_repeat_terminates_repeated_action():
     action = AgentAction("calculator", {"a": 1, "b": 1, "operation": "add"})
     model = MockModel(actions=[action, action, action])
 
     result = run_agent(
         task="Calculate 4",
-        expected_result=4,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(max_steps=5, stop_on_repeat=True),
     )
 
     assert result.status == "failed"
-    assert result.task_success is False
     assert result.steps == 2
     assert model.calls == 2
 
@@ -656,17 +566,17 @@ def test_retry_exhaustion_after_validation_and_execution_errors():
 
     result = run_agent(
         task="Calculate 10 + 5",
-        expected_result=15,
         model=model,
         registry=create_default_registry(),
         config=AgentConfig(strategy="recovery", max_retries=1),
     )
 
     assert result.status == "failed"
-    assert result.task_success is False
     assert result.steps == 2
     assert result.retries_used == 1
     assert model.calls == 2
+    assert result.history[0].error is not None
     assert result.history[0].error["code"] == "validation_error"
+    assert result.history[1].error is not None
     assert result.history[1].error["code"] == "execution_error"
     assert result.history[1].corrective_retry is True

@@ -1,5 +1,9 @@
+"""Agent execution and bounded recovery for AgentBench Lite.
 
-"""Agent execution and bounded recovery for AgentBench Lite."""
+The agent loop never receives or inspects ``expected_result``. The model must
+explicitly terminate with ``FinalAnswer`` or ``GiveUp``; post-hoc grading is
+handled separately by ``agentbench.grader``.
+"""
 
 from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol
@@ -7,11 +11,11 @@ from typing import Any, Literal, Protocol
 from agentbench.execution import ToolResult, execute_tool
 from agentbench.tools import ToolRegistry
 
-
 Strategy = Literal["baseline", "recovery"]
 
 AgentStatus = Literal[
     "success",
+    "gave_up",
     "failed",
     "invalid_action",
     "model_error",
@@ -33,6 +37,20 @@ class AgentAction:
     arguments: dict[str, Any] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class FinalAnswer:
+    """Explicit terminal action returning the agent's final answer."""
+
+    value: Any
+
+
+@dataclass(frozen=True)
+class GiveUp:
+    """Explicit terminal action indicating the task cannot be completed."""
+
+    reason: str = ""
+
+
 class ModelInterface(Protocol):
     """Define how the agent requests model decisions."""
 
@@ -44,7 +62,7 @@ class ModelInterface(Protocol):
         error_feedback: dict[str, str] | None,
         retries_remaining: int,
     ) -> object:
-        """Return the next proposed action."""
+        """Return the next proposed action (AgentAction, FinalAnswer, or GiveUp)."""
         ...
 
 
@@ -120,21 +138,19 @@ class AttemptRecord:
     tool_result: ToolResult | None
     error: dict[str, str] | None
     corrective_retry: bool
-    task_complete: bool
 
 
 @dataclass(frozen=True)
 class AgentResult:
-    """Describe the final task outcome and execution history."""
+    """Describe the ungraded final agent outcome and execution history."""
 
     task: str
-    expected_result: Any
     result: Any
     status: AgentStatus
-    task_success: bool
     steps: int
     retries_used: int
     history: list[AttemptRecord]
+    give_up_reason: str | None = None
 
 
 def _type_description(
@@ -175,8 +191,8 @@ def _available_tools(
     return descriptions
 
 
-def _valid_action(action: object) -> bool:
-    """Check action structure before sending it to the execution layer."""
+def _valid_tool_action(action: object) -> bool:
+    """Check tool-call action structure before sending it to execution."""
     return (
         isinstance(action, AgentAction)
         and isinstance(action.tool_name, str)
@@ -186,26 +202,16 @@ def _valid_action(action: object) -> bool:
     )
 
 
-def _results_match(actual: Any, expected: Any) -> bool:
-    """Compare results without treating booleans as integers."""
-    if isinstance(actual, bool) or isinstance(expected, bool):
-        return type(actual) is type(expected) and actual == expected
-
-    return actual == expected
-
-
 def run_agent(
     task: str,
-    expected_result: Any,
     model: ModelInterface,
     registry: ToolRegistry,
     config: AgentConfig | None = None,
 ) -> AgentResult:
-    """Run a task using bounded, optionally recoverable tool execution.
+    """Run a task without exposing any answer key to the model.
 
-    Task success requires a successful tool result matching expected_result.
-    Each model decision consumes one step. Only eligible tool failures can
-    trigger a corrective retry.
+    The model must explicitly terminate with ``FinalAnswer`` or ``GiveUp``.
+    Correctness is graded separately after termination by ``agentbench.grader``.
     """
     if not isinstance(task, str) or not task.strip():
         raise ValueError("task must be a non-empty string.")
@@ -220,19 +226,19 @@ def run_agent(
     error_feedback: dict[str, str] | None = None
     next_is_retry = False
     last_result: Any = None
+    give_up_reason: str | None = None
 
     available_tools = _available_tools(registry)
 
     def finish(status: AgentStatus) -> AgentResult:
         return AgentResult(
             task=task,
-            expected_result=expected_result,
             result=last_result,
             status=status,
-            task_success=(status == "success"),
             steps=steps,
             retries_used=retries_used,
             history=list(history),
+            give_up_reason=give_up_reason,
         )
 
     while steps < config.max_steps:
@@ -267,7 +273,6 @@ def run_agent(
                     tool_result=None,
                     error=error,
                     corrective_retry=corrective_retry,
-                    task_complete=False,
                 )
             )
             observations.append(
@@ -279,10 +284,62 @@ def run_agent(
             )
             return finish("model_error")
 
-        if not _valid_action(action):
+        if isinstance(action, FinalAnswer):
+            last_result = action.value
+            history.append(
+                AttemptRecord(
+                    step=steps,
+                    tool_name="final_answer",
+                    arguments={"value": action.value},
+                    outcome="final_answer",
+                    tool_result=None,
+                    error=None,
+                    corrective_retry=corrective_retry,
+                )
+            )
+            return finish("success")
+
+        if isinstance(action, GiveUp):
+            if not isinstance(action.reason, str):
+                error = {
+                    "code": "malformed_action",
+                    "message": "GiveUp reason must be a string.",
+                }
+                history.append(
+                    AttemptRecord(
+                        step=steps,
+                        tool_name=None,
+                        arguments=None,
+                        outcome="invalid_action",
+                        tool_result=None,
+                        error=error,
+                        corrective_retry=corrective_retry,
+                    )
+                )
+                return finish("invalid_action")
+
+            last_result = None
+            give_up_reason = action.reason
+            history.append(
+                AttemptRecord(
+                    step=steps,
+                    tool_name="give_up",
+                    arguments={"reason": action.reason},
+                    outcome="give_up",
+                    tool_result=None,
+                    error=None,
+                    corrective_retry=corrective_retry,
+                )
+            )
+            return finish("gave_up")
+
+        if not _valid_tool_action(action):
             error = {
                 "code": "malformed_action",
-                "message": "The model did not return a valid AgentAction.",
+                "message": (
+                    "The model did not return a valid AgentAction, "
+                    "FinalAnswer, or GiveUp."
+                ),
             }
             history.append(
                 AttemptRecord(
@@ -293,7 +350,6 @@ def run_agent(
                     tool_result=None,
                     error=error,
                     corrective_retry=corrective_retry,
-                    task_complete=False,
                 )
             )
             observations.append(
@@ -305,6 +361,7 @@ def run_agent(
             )
             return finish("invalid_action")
 
+        assert isinstance(action, AgentAction)
         tool_name = action.tool_name
         arguments = dict(action.arguments)
 
@@ -317,19 +374,10 @@ def run_agent(
             else None
         )
 
-        task_complete = (
-            tool_result.success
-            and _results_match(tool_result.result, expected_result)
-        )
-
         outcome = (
-            "success"
-            if task_complete
-            else (
-                "tool_success_incomplete"
-                if tool_result.success
-                else (error or {}).get("code", "execution_error")
-            )
+            "tool_success"
+            if tool_result.success
+            else (error or {}).get("code", "execution_error")
         )
 
         history.append(
@@ -341,10 +389,15 @@ def run_agent(
                 tool_result=tool_result,
                 error=error,
                 corrective_retry=corrective_retry,
-                task_complete=task_complete,
             )
         )
 
+        is_repeated_success = any(
+            obs.get("outcome") == "tool_success"
+            and obs.get("tool_name") == tool_name
+            and obs.get("arguments") == arguments
+            for obs in observations
+        )
         is_repeated = any(
             obs.get("tool_name") == tool_name
             and obs.get("arguments") == arguments
@@ -356,7 +409,6 @@ def run_agent(
             "tool_name": tool_name,
             "arguments": arguments,
             "outcome": outcome,
-            "task_complete": task_complete,
         }
 
         if tool_result.success:
@@ -364,25 +416,22 @@ def run_agent(
         else:
             observation["error"] = error
 
-        if is_repeated and not task_complete:
+        if is_repeated:
             observation["repeated_action"] = True
             observation["note"] = (
-                "This exact tool call was already executed without "
-                "completing the task. Choose a different tool or arguments."
+                "This exact tool call was already executed. "
+                "Emit final_answer, give_up, or a different action."
             )
 
         observations.append(observation)
         error_feedback = None
 
-        if task_complete:
-            return finish("success")
-
         if tool_result.success:
-            if is_repeated and config.stop_on_repeat:
+            if is_repeated_success and config.stop_on_repeat:
                 return finish("failed")
 
-            # A successful tool call with the wrong result is not a tool
-            # failure. The model may propose another action.
+            # The agent loop does not know the expected answer. The model
+            # decides whether to call another tool, emit FinalAnswer, or GiveUp.
             continue
 
         error_code = (error or {}).get("code", "")

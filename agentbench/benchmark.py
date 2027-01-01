@@ -2,9 +2,11 @@
 """Benchmark task definitions and validation for AgentBench Lite."""
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
-from agentbench.agent import AgentAction, AgentConfig
+from agentbench.agent import AgentAction
+
+Solvability = Literal["solvable", "impossible"]
 
 
 VALID_CATEGORIES = {
@@ -34,6 +36,7 @@ class BenchmarkTask:
     actions: tuple[object, ...]
     expected_result: Any
     expected_status: str
+    solvability: Solvability = "solvable"
     tags: tuple[str, ...] = field(default_factory=tuple)
     max_steps: int = 5
     max_retries: int = 1
@@ -55,12 +58,16 @@ class BenchmarkTask:
 
         if not isinstance(self.expected_status, str) or self.expected_status not in {
             "success",
+            "gave_up",
             "failed",
             "invalid_action",
             "model_error",
             "step_limit",
         }:
             raise ValueError("Invalid expected_status.")
+
+        if self.solvability not in ("solvable", "impossible"):
+            raise ValueError("solvability must be 'solvable' or 'impossible'.")
 
         if (
             isinstance(self.max_steps, bool)

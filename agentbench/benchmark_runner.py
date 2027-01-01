@@ -11,6 +11,7 @@ from typing import Any
 from agentbench.agent import AgentConfig, AgentResult, MockModel, run_agent
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
 from agentbench.execution import create_default_registry
+from agentbench.grader import grade_run
 
 
 STRATEGIES = ("baseline", "recovery")
@@ -44,6 +45,9 @@ def _expected_status_for_strategy(
     if task.category == "recovery_success":
         return "success" if strategy == "recovery" else "failed"
 
+    if task.solvability == "impossible" and task.expected_status == "gave_up":
+        return "gave_up" if strategy == "recovery" else "failed"
+
     return task.expected_status
 
 
@@ -63,10 +67,15 @@ def _run_one_task(
 
     result: AgentResult = run_agent(
         task=task.description,
-        expected_result=task.expected_result,
         model=model,
         registry=registry,
         config=config,
+    )
+
+    grade = grade_run(
+        result,
+        expected_result=task.expected_result,
+        solvability=task.solvability,
     )
 
     expected_status = _expected_status_for_strategy(task, strategy)
@@ -75,13 +84,15 @@ def _run_one_task(
         "task_id": task.task_id,
         "description": task.description,
         "category": task.category,
+        "solvability": task.solvability,
         "strategy": strategy,
         "expected_status": expected_status,
         "actual_status": result.status,
         "expected_status_match": result.status == expected_status,
         "expected_result": _to_jsonable(task.expected_result),
         "actual_result": _to_jsonable(result.result),
-        "task_success": result.task_success,
+        "task_success": grade.passed,
+        "grade_reason": grade.reason,
         "steps": result.steps,
         "retries_used": result.retries_used,
         "history": _to_jsonable(result.history),
@@ -154,11 +165,49 @@ def _build_summary(
                 ),
             }
 
+        solvable_items = [
+            r for r in strategy_records if r.get("solvability", "solvable") == "solvable"
+        ]
+        impossible_items = [
+            r for r in strategy_records if r.get("solvability") == "impossible"
+        ]
+        solvable_completed = sum(r["task_success"] for r in solvable_items)
+        impossible_abstained = sum(
+            r["actual_status"] == "gave_up" for r in impossible_items
+        )
+        recoverable_triggered = sum(
+            r["retries_used"] > 0 for r in solvable_items
+        )
+        recoverable_succeeded = sum(
+            r["retries_used"] > 0 and r["task_success"] for r in solvable_items
+        )
+        wasted_retries = sum(r["retries_used"] for r in impossible_items)
+
         strategy_summaries[strategy] = {
             "task_count": run_count,
             "completed_tasks": completed,
             "failed_tasks": run_count - completed,
             "completion_rate": completed / run_count if run_count else 0.0,
+            "solvable_task_count": len(solvable_items),
+            "solvable_completed_tasks": solvable_completed,
+            "solvable_completion_rate": (
+                solvable_completed / len(solvable_items) if solvable_items else 0.0
+            ),
+            "impossible_task_count": len(impossible_items),
+            "impossible_abstained_tasks": impossible_abstained,
+            "impossible_abstention_rate": (
+                impossible_abstained / len(impossible_items)
+                if impossible_items
+                else 0.0
+            ),
+            "recoverable_recovery_triggered": recoverable_triggered,
+            "recoverable_recovery_succeeded": recoverable_succeeded,
+            "recovery_success_rate": (
+                recoverable_succeeded / recoverable_triggered
+                if recoverable_triggered
+                else 0.0
+            ),
+            "wasted_retries": wasted_retries,
             "status_match_count": sum(
                 record["expected_status_match"]
                 for record in strategy_records
@@ -218,7 +267,7 @@ def _build_summary(
 
 def run_benchmark(
     tasks: tuple[BenchmarkTask, ...],
-    output_dir: str | Path = "results",
+    output_dir: str | Path = "results/v2",
     run_id: str | None = None,
     overwrite: bool = False,
 ) -> dict[str, Any]:
@@ -273,6 +322,7 @@ def run_benchmark(
     timestamp = datetime.now(timezone.utc).isoformat()
 
     results_payload = {
+        "schema_version": "v2",
         "experiment": "AgentBench Lite",
         "run_id": run_id,
         "created_at_utc": timestamp,
@@ -297,6 +347,7 @@ def run_benchmark(
     }
 
     summary_payload = {
+        "schema_version": "v2",
         "experiment": "AgentBench Lite",
         "run_id": run_id,
         "created_at_utc": timestamp,
