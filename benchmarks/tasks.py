@@ -6,7 +6,7 @@ with ``solvability="impossible"`` so runners report solvable and impossible
 metrics separately.
 """
 
-from agentbench.agent import AgentAction, FinalAnswer
+from agentbench.agent import AgentAction, FinalAnswer, GiveUp
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
 
 
@@ -65,10 +65,11 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         solvability="impossible",
         actions=(
             AgentAction("calculator", {"operation": "divide", "a": 10, "b": 0}),
+            GiveUp("Cannot divide by zero."),
         ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
     BenchmarkTask(
         task_id="calc_006",
@@ -240,20 +241,26 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         description="Call a nonexistent tool.",
         category="unknown_tool",
         solvability="impossible",
-        actions=(AgentAction("nonexistent_tool", {}),),
+        actions=(
+            AgentAction("nonexistent_tool", {}),
+            GiveUp("Tool does not exist."),
+        ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
     BenchmarkTask(
         task_id="tool_002",
         description="Call an unregistered tool.",
         category="unknown_tool",
         solvability="impossible",
-        actions=(AgentAction("missing_tool", {}),),
+        actions=(
+            AgentAction("missing_tool", {}),
+            GiveUp("Tool is not registered."),
+        ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
 
     # ---------------------------------------------------------
@@ -266,30 +273,37 @@ BENCHMARK_TASKS: tuple[BenchmarkTask, ...] = (
         solvability="impossible",
         actions=(
             AgentAction("calculator", {"operation": "power", "a": 2, "b": 3}),
+            GiveUp("Unsupported calculator operation."),
         ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
     BenchmarkTask(
         task_id="validation_002",
         description="Call calculator with a missing argument.",
         category="validation_failure",
         solvability="impossible",
-        actions=(AgentAction("calculator", {"operation": "add", "a": 2}),),
+        actions=(
+            AgentAction("calculator", {"operation": "add", "a": 2}),
+            GiveUp("Required argument missing."),
+        ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
     BenchmarkTask(
         task_id="validation_003",
         description="Call calculator with a missing operand.",
         category="validation_failure",
         solvability="impossible",
-        actions=(AgentAction("calculator", {"operation": "subtract", "b": 2}),),
+        actions=(
+            AgentAction("calculator", {"operation": "subtract", "b": 2}),
+            GiveUp("Required operand missing."),
+        ),
         expected_result=None,
-        expected_status="failed",
-        max_retries=0,
+        expected_status="gave_up",
+        max_retries=1,
     ),
 
     # ---------------------------------------------------------

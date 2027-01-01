@@ -421,7 +421,7 @@ def run_agent(
         tool_result = execute_tool(registry, tool_name, arguments)
         last_result = tool_result.result
 
-        error = (
+        tool_error: dict[str, str] | None = (
             dict(tool_result.error)
             if tool_result.error is not None
             else None
@@ -430,7 +430,7 @@ def run_agent(
         outcome = (
             "tool_success"
             if tool_result.success
-            else (error or {}).get("code", "execution_error")
+            else (tool_error or {}).get("code", "execution_error")
         )
 
         history.append(
@@ -440,7 +440,7 @@ def run_agent(
                 arguments=arguments,
                 outcome=outcome,
                 tool_result=tool_result,
-                error=error,
+                error=tool_error,
                 corrective_retry=corrective_retry,
             )
         )
@@ -467,7 +467,7 @@ def run_agent(
         if tool_result.success:
             observation["result"] = tool_result.result
         else:
-            observation["error"] = error
+            observation["error"] = tool_error
 
         if is_repeated:
             observation["repeated_action"] = True
@@ -487,8 +487,8 @@ def run_agent(
             # decides whether to call another tool, emit FinalAnswer, or GiveUp.
             continue
 
-        error_code = (error or {}).get("code", "")
-        error_class = (error or {}).get("error_class", "permanent")
+        error_code = (tool_error or {}).get("code", "")
+        error_class = (tool_error or {}).get("error_class", "permanent")
 
         retry_eligible = error_code in ELIGIBLE_RETRY_ERRORS
         has_retry_budget = retries_used < config.max_retries
@@ -509,7 +509,7 @@ def run_agent(
             error_feedback = {
                 "code": error_code,
                 "error_class": error_class,
-                "message": (error or {}).get(
+                "message": (tool_error or {}).get(
                     "message", "Tool call failed."
                 ),
             }

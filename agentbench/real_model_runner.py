@@ -14,15 +14,24 @@ import re
 import time
 from typing import Any
 
-from agentbench.agent import AgentConfig, AgentResult, run_agent
+from agentbench.agent import (
+    SUPPORTED_STRATEGIES,
+    AgentConfig,
+    AgentResult,
+    Strategy,
+    canonical_strategy,
+    run_agent,
+)
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
 from agentbench.execution import (
     create_default_registry,
     wrap_registry_with_transient_failures,
 )
+from agentbench.fault_injection import FaultConfig, wrap_registry_with_faults
 from agentbench.grader import grade_run
 from agentbench.ollama_model import OllamaModel
 from agentbench.provenance import collect_provenance
+from agentbench.providers import OpenAICompatibleAdapter
 
 
 def _to_jsonable(value: Any) -> Any:
@@ -48,20 +57,47 @@ def _to_jsonable(value: Any) -> Any:
     return repr(value)
 
 
+def _create_model(
+    provider: str,
+    model_name: str,
+    timeout: float,
+    base_url: str | None = None,
+    api_key_env: str = "OPENAI_API_KEY",
+    input_cost_per_1m: float | None = None,
+    output_cost_per_1m: float | None = None,
+) -> OllamaModel | OpenAICompatibleAdapter:
+    """Instantiate the configured model provider adapter."""
+    if provider == "ollama":
+        if base_url:
+            return OllamaModel(model=model_name, base_url=base_url, timeout=timeout)
+        return OllamaModel(model=model_name, timeout=timeout)
+    if provider == "openai_compat":
+        return OpenAICompatibleAdapter(
+            model=model_name,
+            base_url=base_url or "https://api.openai.com/v1",
+            api_key_env=api_key_env,
+            timeout=timeout,
+            input_cost_per_1m_tokens=input_cost_per_1m,
+            output_cost_per_1m_tokens=output_cost_per_1m,
+        )
+    raise ValueError(f"Unsupported provider: {provider!r}")
+
+
 def _expected_status_for_strategy(
     task: BenchmarkTask,
     strategy: str,
     transient_failures: bool = False,
 ) -> str:
     """Apply the expected-status policy used by the benchmark."""
+    canon = canonical_strategy(strategy)
     if transient_failures and task.expected_status == "success":
-        return "success" if strategy == "recovery" else "failed"
+        return "success" if canon != "no_retry" else "failed"
 
     if task.category == "recovery_success":
-        return "success" if strategy == "recovery" else "failed"
+        return "success" if canon == "llm_retry" else "failed"
 
     if task.solvability == "impossible" and task.expected_status == "gave_up":
-        return "gave_up" if strategy == "recovery" else "failed"
+        return "gave_up" if canon == "llm_retry" else "failed"
 
     return task.expected_status
 
@@ -69,24 +105,41 @@ def _expected_status_for_strategy(
 def _run_one_task(
     task: BenchmarkTask,
     model_name: str,
-    strategy: str,
+    strategy: Strategy,
     timeout: float,
     transient_failures: bool = False,
+    fault_config: FaultConfig | None = None,
+    provider: str = "ollama",
+    base_url: str | None = None,
+    api_key_env: str = "OPENAI_API_KEY",
+    input_cost_per_1m: float | None = None,
+    output_cost_per_1m: float | None = None,
+    backoff_base_seconds: float = 0.0,
+    max_retries: int | None = None,
 ) -> dict[str, Any]:
     """Execute one benchmark task using the selected real model."""
-    model = OllamaModel(
-        model=model_name,
+    model = _create_model(
+        provider=provider,
+        model_name=model_name,
         timeout=timeout,
+        base_url=base_url,
+        api_key_env=api_key_env,
+        input_cost_per_1m=input_cost_per_1m,
+        output_cost_per_1m=output_cost_per_1m,
     )
     registry = create_default_registry()
-    if transient_failures:
+    fault_log: list[dict[str, Any]] = []
+    if fault_config is not None:
+        registry, fault_log = wrap_registry_with_faults(registry, fault_config)
+    elif transient_failures:
         registry = wrap_registry_with_transient_failures(registry, fail_count=1)
 
     config = AgentConfig(
         strategy=strategy,
         max_steps=task.max_steps,
-        max_retries=task.max_retries,
+        max_retries=task.max_retries if max_retries is None else max_retries,
         stop_on_repeat=True,
+        backoff_base_seconds=backoff_base_seconds,
     )
 
     start = time.perf_counter()
@@ -162,6 +215,7 @@ def _run_one_task(
         "recovered_after_failure": recovered_after_failure,
         "elapsed_seconds": round(elapsed_seconds, 4),
         "error_counts": dict(sorted(error_counts.items())),
+        "fault_log": fault_log,
         "history": _to_jsonable(result.history),
     }
 
@@ -333,10 +387,18 @@ def run_real_model_benchmark(
     model_name: str = "llama3.2:latest",
     output_dir: str | Path = "results/v2/real_model",
     run_id: str | None = None,
-    strategies: tuple[str, ...] = ("baseline", "recovery"),
+    strategies: tuple[Strategy, ...] = ("baseline", "recovery"),
     timeout: float = 120.0,
     limit: int | None = None,
     transient_failures: bool = False,
+    fault_config: FaultConfig | None = None,
+    provider: str = "ollama",
+    base_url: str | None = None,
+    api_key_env: str = "OPENAI_API_KEY",
+    input_cost_per_1m: float | None = None,
+    output_cost_per_1m: float | None = None,
+    backoff_base_seconds: float = 0.0,
+    max_retries: int | None = None,
 ) -> dict[str, Any]:
     """Run real-model evaluations and save separate JSON result files."""
     validate_benchmark(tasks)
@@ -349,15 +411,13 @@ def run_real_model_benchmark(
     if timeout <= 0:
         raise ValueError("timeout must be a positive number.")
 
-    allowed_strategies = {"baseline", "recovery"}
     if (
         not strategies
         or len(set(strategies)) != len(strategies)
-        or any(strategy not in allowed_strategies for strategy in strategies)
+        or any(strategy not in SUPPORTED_STRATEGIES for strategy in strategies)
     ):
         raise ValueError(
-            "strategies must contain unique values from "
-            "('baseline', 'recovery')."
+            f"strategies must contain unique values from {sorted(SUPPORTED_STRATEGIES)}."
         )
 
     if limit is not None and (
@@ -416,6 +476,14 @@ def run_real_model_benchmark(
                 strategy=strategy,
                 timeout=float(timeout),
                 transient_failures=transient_failures,
+                fault_config=fault_config,
+                provider=provider,
+                base_url=base_url,
+                api_key_env=api_key_env,
+                input_cost_per_1m=input_cost_per_1m,
+                output_cost_per_1m=output_cost_per_1m,
+                backoff_base_seconds=backoff_base_seconds,
+                max_retries=max_retries,
             )
             records.append(record)
 
@@ -438,12 +506,15 @@ def run_real_model_benchmark(
 
     provenance = collect_provenance(
         model=model_name,
-        seed=None,
+        seed=fault_config.seed if fault_config is not None else None,
         policy=",".join(strategies),
         config={
+            "provider": provider,
             "task_count": len(selected_tasks),
             "timeout_seconds": timeout,
             "transient_failures": transient_failures,
+            "backoff_base_seconds": backoff_base_seconds,
+            "max_retries": max_retries,
         },
     )
 
@@ -557,7 +628,7 @@ def main() -> None:
     else:
         from benchmarks.tasks import BENCHMARK_TASKS as selected_tasks
 
-    strategies = (
+    strategies: tuple[Strategy, ...] = (
         ("baseline", "recovery")
         if args.strategy == "both"
         else (args.strategy,)

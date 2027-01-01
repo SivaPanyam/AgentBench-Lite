@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>AgentBench Lite Report — v2-det-baseline</title>
+<title>AgentBench Lite Report — v2-det-giveup</title>
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#0f172a;background:#f8fafc;line-height:1.5}
 h1,h2{margin-top:1.5rem}
@@ -16,7 +16,7 @@ code{background:#f1f5f9;padding:.1rem .35rem;border-radius:4px;font-size:.85rem}
 </head>
 <body>
 <h1>AgentBench Lite Report</h1>
-<p class="meta">Run ID: <code>v2-det-baseline</code> · Schema: <code>v2</code> · Git: <code>bcd0a0271250</code> · Records: 62</p>
+<p class="meta">Run ID: <code>v2-det-giveup</code> · Schema: <code>v2</code> · Git: <code>71ed868ed668</code> · Records: 62</p>
 <div class="card">
 <h2>Completion Rate (Wilson 95% CI)</h2>
 <svg viewBox="0 0 780 204" width="100%" style="max-width:780px;font-family:system-ui,sans-serif" role="img" aria-label="Completion rate chart with 95 percent Wilson confidence intervals">
@@ -39,9 +39,9 @@ code{background:#f1f5f9;padding:.1rem .35rem;border-radius:4px;font-size:.85rem}
 <line x1="478.0" y1="73.0" x2="624.3" y2="73.0" stroke="#0f172a" stroke-width="2"/>
 <text x="670" y="77.0" font-size="12" fill="#334155">78.9% [57%–91%]</text>
 <text x="230" y="117.0" text-anchor="end" font-size="12" fill="#1e293b">recovery (all, n=31)</text>
-<rect x="240" y="100" width="243.9" height="26" rx="4" fill="#2563eb" opacity="0.9"/>
-<line x1="411.2" y1="113.0" x2="549.1" y2="113.0" stroke="#0f172a" stroke-width="2"/>
-<text x="670" y="117.0" font-size="12" fill="#334155">58.1% [41%–74%]</text>
+<rect x="240" y="100" width="325.2" height="26" rx="4" fill="#2563eb" opacity="0.9"/>
+<line x1="492.8" y1="113.0" x2="612.1" y2="113.0" stroke="#0f172a" stroke-width="2"/>
+<text x="670" y="117.0" font-size="12" fill="#334155">77.4% [60%–89%]</text>
 <text x="230" y="157.0" text-anchor="end" font-size="12" fill="#1e293b">recovery (solvable, n=19)</text>
 <rect x="240" y="140" width="397.9" height="26" rx="4" fill="#0ea5e9" opacity="0.9"/>
 <line x1="556.5" y1="153.0" x2="656.1" y2="153.0" stroke="#0f172a" stroke-width="2"/>
@@ -49,19 +49,13 @@ code{background:#f1f5f9;padding:.1rem .35rem;border-radius:4px;font-size:.85rem}
 </svg>
 </div>
 <div class="card">
-<h2>Failure Traces (29)</h2>
+<h2>Failure Traces (23)</h2>
 <details><summary><strong>calc_005</strong> [baseline] — status: <code>failed</code> — Attempt to divide 10 by 0.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 10, &quot;b&quot;: 0, &quot;operation&quot;: &quot;divide&quot;}) → execution_error — <code>execution_error: Cannot divide by zero.</code></li></ul></details>
-<details><summary><strong>calc_005</strong> [recovery] — status: <code>failed</code> — Attempt to divide 10 by 0.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 10, &quot;b&quot;: 0, &quot;operation&quot;: &quot;divide&quot;}) → execution_error — <code>execution_error: Cannot divide by zero.</code></li></ul></details>
 <details><summary><strong>tool_001</strong> [baseline] — status: <code>failed</code> — Call a nonexistent tool.</summary><ul><li>Step 1: <b>nonexistent_tool</b>({}) → unknown_tool — <code>unknown_tool: Unknown tool: nonexistent_tool</code></li></ul></details>
-<details><summary><strong>tool_001</strong> [recovery] — status: <code>failed</code> — Call a nonexistent tool.</summary><ul><li>Step 1: <b>nonexistent_tool</b>({}) → unknown_tool — <code>unknown_tool: Unknown tool: nonexistent_tool</code></li></ul></details>
 <details><summary><strong>tool_002</strong> [baseline] — status: <code>failed</code> — Call an unregistered tool.</summary><ul><li>Step 1: <b>missing_tool</b>({}) → unknown_tool — <code>unknown_tool: Unknown tool: missing_tool</code></li></ul></details>
-<details><summary><strong>tool_002</strong> [recovery] — status: <code>failed</code> — Call an unregistered tool.</summary><ul><li>Step 1: <b>missing_tool</b>({}) → unknown_tool — <code>unknown_tool: Unknown tool: missing_tool</code></li></ul></details>
 <details><summary><strong>validation_001</strong> [baseline] — status: <code>failed</code> — Call calculator with an unsupported operation.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 2, &quot;b&quot;: 3, &quot;operation&quot;: &quot;power&quot;}) → execution_error — <code>execution_error: Unsupported operation: power</code></li></ul></details>
-<details><summary><strong>validation_001</strong> [recovery] — status: <code>failed</code> — Call calculator with an unsupported operation.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 2, &quot;b&quot;: 3, &quot;operation&quot;: &quot;power&quot;}) → execution_error — <code>execution_error: Unsupported operation: power</code></li></ul></details>
 <details><summary><strong>validation_002</strong> [baseline] — status: <code>failed</code> — Call calculator with a missing argument.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 2, &quot;operation&quot;: &quot;add&quot;}) → validation_error — <code>validation_error: Missing required argument: b</code></li></ul></details>
-<details><summary><strong>validation_002</strong> [recovery] — status: <code>failed</code> — Call calculator with a missing argument.</summary><ul><li>Step 1: <b>calculator</b>({&quot;a&quot;: 2, &quot;operation&quot;: &quot;add&quot;}) → validation_error — <code>validation_error: Missing required argument: b</code></li></ul></details>
 <details><summary><strong>validation_003</strong> [baseline] — status: <code>failed</code> — Call calculator with a missing operand.</summary><ul><li>Step 1: <b>calculator</b>({&quot;b&quot;: 2, &quot;operation&quot;: &quot;subtract&quot;}) → validation_error — <code>validation_error: Missing required argument: a</code></li></ul></details>
-<details><summary><strong>validation_003</strong> [recovery] — status: <code>failed</code> — Call calculator with a missing operand.</summary><ul><li>Step 1: <b>calculator</b>({&quot;b&quot;: 2, &quot;operation&quot;: &quot;subtract&quot;}) → validation_error — <code>validation_error: Missing required argument: a</code></li></ul></details>
 <details><summary><strong>malformed_001</strong> [baseline] — status: <code>invalid_action</code> — Return a malformed agent action.</summary><ul><li>Step 1: <b>None</b>(null) → invalid_action — <code>malformed_action: The model did not return a valid AgentAction, FinalAnswer, or GiveUp.</code></li></ul></details>
 <details><summary><strong>malformed_001</strong> [recovery] — status: <code>invalid_action</code> — Return a malformed agent action.</summary><ul><li>Step 1: <b>None</b>(null) → invalid_action — <code>malformed_action: The model did not return a valid AgentAction, FinalAnswer, or GiveUp.</code></li></ul></details>
 <details><summary><strong>malformed_002</strong> [baseline] — status: <code>invalid_action</code> — Return a null action.</summary><ul><li>Step 1: <b>None</b>(null) → invalid_action — <code>malformed_action: The model did not return a valid AgentAction, FinalAnswer, or GiveUp.</code></li></ul></details>

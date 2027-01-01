@@ -79,19 +79,33 @@ def compare_paired_outcomes(
     }
 
 
-def load_summary_records(results_dir: str | Path = "results/real_model") -> list[dict[str, Any]]:
-    """Load all real_model_summary_*.json files sorted by run_id."""
+def load_summary_records(
+    results_dir: str | Path = "results/v2/real_model",
+    schema_version: str | None = "v2",
+) -> list[dict[str, Any]]:
+    """Load summary JSON files filtered strictly by ``schema_version``.
+
+    Never mixes v1 and v2 runs in the same table when ``schema_version`` is set.
+    """
     directory = Path(results_dir)
     if not directory.exists():
         return []
 
     records: list[dict[str, Any]] = []
-    for path in sorted(directory.glob("real_model_summary_*.json")):
+    summary_files = sorted(
+        list(directory.glob("real_model_summary_*.json"))
+        + list(directory.glob("benchmark_summary_*.json"))
+    )
+    for path in summary_files:
         payload = json.loads(path.read_text(encoding="utf-8"))
+        file_schema = str(payload.get("schema_version", "v1"))
+        if schema_version is not None and file_schema != schema_version:
+            continue
+
         summary = payload.get("summary", {})
-        strategies = summary.get("strategy_summaries", {})
-        baseline = strategies.get("baseline")
-        recovery = strategies.get("recovery")
+        strategies = summary.get("strategy_summaries") or summary.get("strategies") or {}
+        baseline = strategies.get("baseline") or strategies.get("no_retry")
+        recovery = strategies.get("recovery") or strategies.get("llm_retry")
         if not baseline or not recovery:
             continue
 
@@ -110,7 +124,8 @@ def load_summary_records(results_dir: str | Path = "results/real_model") -> list
         records.append(
             {
                 "run_id": payload.get("run_id", path.stem),
-                "model": summary.get("model", "unknown"),
+                "schema_version": file_schema,
+                "model": summary.get("model", "MockModel"),
                 "task_count": task_count,
                 "baseline_completed": base_completed,
                 "recovery_completed": rec_completed,
@@ -229,8 +244,14 @@ def main() -> None:
     )
     parser.add_argument(
         "--results-dir",
-        default="results/real_model",
-        help="Directory containing real_model_summary_*.json files.",
+        default="results/v2/real_model",
+        help="Directory containing v2 summary JSON files.",
+    )
+    parser.add_argument(
+        "--schema",
+        default="v2",
+        choices=("v2", "v1"),
+        help="Schema version to load (never mixes v1 and v2).",
     )
     parser.add_argument(
         "--output",
@@ -239,7 +260,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    records = load_summary_records(args.results_dir)
+    records = load_summary_records(args.results_dir, schema_version=args.schema)
     report = render_markdown_report(records)
 
     if args.output:

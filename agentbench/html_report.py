@@ -109,11 +109,11 @@ def generate_html_report(results_file: str | Path, output_file: str | Path) -> P
         for h in rec.get("history", []):
             tool = html.escape(str(h.get("tool_name")))
             args = html.escape(json.dumps(h.get("arguments"), default=str))
-            out = html.escape(str(h.get("outcome")))
+            outcome_str = html.escape(str(h.get("outcome")))
             err = ""
             if h.get("error"):
                 err = f" — <code>{html.escape(str(h['error'].get('code')))}: {html.escape(str(h['error'].get('message')))}</code>"
-            steps_html.append(f"<li>Step {h.get('step')}: <b>{tool}</b>({args}) → {out}{err}</li>")
+            steps_html.append(f"<li>Step {h.get('step')}: <b>{tool}</b>({args}) → {outcome_str}{err}</li>")
         trace_blocks.append(
             f"<details><summary><strong>{tid}</strong> [{strat}] — status: <code>{status}</code> — {desc}</summary>"
             f"<ul>{''.join(steps_html)}</ul></details>"
@@ -161,12 +161,31 @@ code{{background:#f1f5f9;padding:.1rem .35rem;border-radius:4px;font-size:.85rem
     return out
 
 
+def find_latest_v2_results(results_root: str | Path = "results/v2") -> Path:
+    """Locate the most recent v2 results JSON file without touching v1."""
+    root = Path(results_root)
+    candidates = sorted(
+        list(root.glob("real_model/real_model_results_*.json"))
+        + list(root.glob("benchmark_results_*.json")),
+        key=lambda p: p.stat().st_mtime,
+    )
+    if not candidates:
+        raise FileNotFoundError(f"No v2 results JSON files found under {root}.")
+    return candidates[-1]
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate standalone HTML report from results JSON.")
-    parser.add_argument("results_file", help="Path to benchmark_results_*.json or real_model_results_*.json.")
+    parser = argparse.ArgumentParser(description="Generate standalone HTML report from v2 results JSON.")
+    parser.add_argument(
+        "results_file",
+        nargs="?",
+        default=None,
+        help="Path to results JSON (defaults to latest file under results/v2/).",
+    )
     parser.add_argument("--output", default="experiments/report.html", help="Output HTML path.")
     args = parser.parse_args()
-    out = generate_html_report(args.results_file, args.output)
+    src = Path(args.results_file) if args.results_file else find_latest_v2_results()
+    out = generate_html_report(src, args.output)
     print(f"Wrote HTML report to {out}")
 
 

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_readme_v2_deterministic_claims_match_saved_json():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    summary_path = ROOT / "results" / "v2" / "benchmark_summary_v2-det-baseline.json"
+    summary_path = ROOT / "results" / "v2" / "benchmark_summary_v2-det-giveup.json"
     assert summary_path.exists()
 
     data = json.loads(summary_path.read_text(encoding="utf-8"))
@@ -20,6 +20,7 @@ def test_readme_v2_deterministic_claims_match_saved_json():
     assert f"{rec['completed_tasks']}/{rec['task_count']}" in readme
     assert f"{base['solvable_completed_tasks']}/{base['solvable_task_count']}" in readme
     assert f"{rec['solvable_completed_tasks']}/{rec['solvable_task_count']}" in readme
+    assert f"{rec['impossible_abstained_tasks']}/{rec['impossible_task_count']}" in readme
     assert (
         f"{rec['recoverable_recovery_succeeded']}/{rec['recoverable_recovery_triggered']}"
         in readme

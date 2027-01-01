@@ -30,9 +30,12 @@ Unified CLI shortcuts (`agentbench`):
 | `agentbench demo` | 1-second transient-failure demo (no Ollama needed) |
 | `agentbench doctor` | Check Python, datasets, and local Ollama models |
 | `agentbench det` | Run Track A deterministic benchmark (`results/v2/`) |
-| `agentbench llm -m qwen2.5:3b -t -n 5` | Run Track B live-model suite via Ollama |
-| `agentbench compare --save experiments/FINDINGS.md` | Cross-model table with Wilson 95% CIs |
-| `agentbench inspect --failures-only` | Step-by-step tool calls and error traces |
+| `agentbench llm -d v2 -p all --seed 42 --timeout-rate 0.2` | Run all 4 policies with seeded fault injection |
+| `agentbench llm --provider openai_compat -m gpt-4o-mini` | Run hosted / OpenAI-compatible model (env-var key) |
+| `agentbench pair <results.json> no_retry llm_retry` | Exact two-sided McNemar paired comparison |
+| `agentbench html --output experiments/report.html` | Standalone HTML report (defaults to latest v2) |
+| `agentbench compare --save experiments/FINDINGS.md` | Compare v2 runs only (never mixes v1 and v2) |
+| `agentbench inspect --failures-only` | Step-by-step traces (defaults to latest v2) |
 
 ## v2 Methodology (Grader-Separated)
 
@@ -50,14 +53,14 @@ Unified CLI shortcuts (`agentbench`):
 
 ## Verified v2 Deterministic Results
 
-Source file: [`results/v2/benchmark_summary_v2-det-baseline.json`](results/v2/benchmark_summary_v2-det-baseline.json) (HTML report with SVG charts & failure traces: [`experiments/report.html`](experiments/report.html)).
+Source file: [`results/v2/benchmark_summary_v2-det-giveup.json`](results/v2/benchmark_summary_v2-det-giveup.json) (HTML report with SVG charts & failure traces: [`experiments/report.html`](experiments/report.html)).
 
 | Strategy | All Tasks | Solvable Tasks | Impossible Abstained | Recovery Success (Recoverable Only) | Wasted Retries | Steps | Retries |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `baseline` (`no_retry`) | 15/31 (48.4%) | 15/19 (78.9%) | 0/12 | 0/0 (0.0%) | 0 | 46 | 0 |
-| `recovery` (`llm_retry`) | 18/31 (58.1%) | 18/19 (94.7%) | 0/12 | 3/3 (100.0%) | 2 | 54 | 5 |
+| `recovery` (`llm_retry`) | 24/31 (77.4%) | 18/19 (94.7%) | 6/12 (50.0%) | 3/3 (100.0%) | 8 | 60 | 11 |
 
-*(Track A deterministic tasks script hard failures/malformed actions rather than `GiveUp`, so `impossible_abstained_tasks` is intentionally `0/12` in this suite.)*
+*(Scripted `GiveUp` actions allow 6/12 impossible tasks to abstain cleanly under `recovery`; the remaining impossible tasks intentionally test hard failures, malformed actions, and retry exhaustion. Prior run `results/v2/benchmark_summary_v2-det-baseline.json` is preserved untouched.)*
 
 ## v1 Archive (Do Not Compare Directly With v2)
 

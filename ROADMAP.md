@@ -42,9 +42,9 @@
   - **Acceptance criteria:** Default error message in `wrap_registry_with_transient_failures()` contains no instruction telling the model to retry (e.g. `"Service temporarily unavailable (simulated timeout)."`). Add test asserting no `"retry"` hint appears.
   - **Notes:** Updated `agentbench/execution.py` and added assertion in `tests/test_execution.py`.
 
-- [~] **P1.5 — Fix GitHub CI failures (`ruff`, `mypy`, `pytest --cov`)** (`status: static-fixes-done, awaiting CI run`)
+- [~] **P1.5 — Fix GitHub CI failures (`ruff`, `mypy`, `pytest --cov`)** (`status: passing locally, awaiting PR CI run`)
   - **Acceptance criteria:** Unused imports and typing issues reported by `ruff check` and `mypy` are fixed; `pytest --cov` passes `>=80%`. All 3 CI jobs (`quality`, `test`, `smoke-reproducibility`) pass.
-  - **Notes:** Removed unused imports (`AgentConfig` in `benchmark.py`, `call` in `test_ollama_model.py`, `GiveUp` in `cli.py`) and narrowed `isinstance(arguments, dict)` in `execution.py`. Local `pip install -e ".[dev]"` hit OneDrive `OSError: [Errno 22]`, so `ruff`/`mypy`/`pytest-cov` need confirmation on GitHub Actions once pushed.
+  - **Notes:** Added `benchmarks/__init__.py` (fixed mypy duplicate/module-path error) and resolved all 11 mypy errors without blanket ignores. Local `ruff`, `mypy`, and `pytest --cov` (>=80%) all pass; awaiting green GitHub Actions run on PR branch `fix-v2-wiring-and-ci`.
 
 ---
 
@@ -78,7 +78,7 @@
 
 ## PHASE 4: Rigor and Models
 
-- [x] **P4.1 — 5+ trials, paired comparisons, and confidence intervals** (`status: done`, branch `phase-4-rigor-and-models`)
+- [~] **P4.1 — 5+ trials, paired comparisons, and confidence intervals** (`status: wired in CLI (agentbench pair), live 5-trial sweep BLOCKED`)
   - **Acceptance criteria:** Automated runner/analyzer executes 5+ trials per configuration, computes paired comparisons (e.g., McNemar / paired bootstrap or exact sign test using stdlib) and Wilson 95% CIs.
   - **Notes:** Added pure-stdlib `mcnemar_exact_p_value()` and `compare_paired_outcomes()` with Wilson 95% CIs in `agentbench/analyze_experiments.py`. `--trials N` supported in CLI/runner. Live 5-trial Ollama sweep NOT run here (would take ~1+ hour locally) — marked `BLOCKED` until scheduled by user.
 

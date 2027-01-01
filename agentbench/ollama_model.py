@@ -107,6 +107,7 @@ class OllamaModel:
         """Build a JSON Schema from a tool's registered argument descriptions."""
         supplied = tool.get("argument_schema")
 
+        properties: dict[str, Any]
         if isinstance(supplied, dict):
             properties = {}
 
@@ -132,7 +133,7 @@ class OllamaModel:
                 ]
         else:
             # Fallback schemas for the built-in tools.
-            known_arguments = {
+            known_arguments: dict[str, dict[str, Any]] = {
                 "calculator": {
                     "a": {"type": "number"},
                     "b": {"type": "number"},
@@ -157,7 +158,11 @@ class OllamaModel:
             }
 
             tool_name = tool.get("name")
-            properties = known_arguments.get(tool_name, {})
+            properties = (
+                known_arguments.get(tool_name, {})
+                if isinstance(tool_name, str)
+                else {}
+            )
 
         return {
             "type": "object",

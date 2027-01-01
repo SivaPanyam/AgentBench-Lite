@@ -8,14 +8,20 @@ import json
 from pathlib import Path
 from typing import Any
 
-from agentbench.agent import AgentConfig, AgentResult, MockModel, run_agent
+from agentbench.agent import (
+    AgentConfig,
+    AgentResult,
+    MockModel,
+    Strategy,
+    canonical_strategy,
+    run_agent,
+)
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
 from agentbench.execution import create_default_registry
 from agentbench.grader import grade_run
 from agentbench.provenance import collect_provenance
 
-
-STRATEGIES = ("baseline", "recovery")
+STRATEGIES: tuple[Strategy, ...] = ("baseline", "recovery")
 
 
 def _to_jsonable(value: Any) -> Any:
@@ -43,18 +49,19 @@ def _expected_status_for_strategy(
     strategy: str,
 ) -> str:
     """Return the expected terminal status for a strategy and task."""
+    canon = canonical_strategy(strategy)
     if task.category == "recovery_success":
-        return "success" if strategy == "recovery" else "failed"
+        return "success" if canon == "llm_retry" else "failed"
 
     if task.solvability == "impossible" and task.expected_status == "gave_up":
-        return "gave_up" if strategy == "recovery" else "failed"
+        return "gave_up" if canon == "llm_retry" else "failed"
 
     return task.expected_status
 
 
 def _run_one_task(
     task: BenchmarkTask,
-    strategy: str,
+    strategy: Strategy,
 ) -> dict[str, Any]:
     """Run one task with an independent model and tool registry."""
     model = MockModel(list(task.actions))

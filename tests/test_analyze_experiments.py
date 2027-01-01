@@ -12,6 +12,7 @@ from agentbench.analyze_experiments import (
 
 def _write_summary(path, run_id, model, task_count, base_rate, rec_rate):
     payload = {
+        "schema_version": "v2",
         "run_id": run_id,
         "summary": {
             "model": model,
