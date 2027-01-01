@@ -30,15 +30,19 @@ def test_real_model_runner_tracks_recovery_over_recoverable_only(tmp_path):
     imp_task = next(item for item in REAL_MODEL_TASKS if item.task_id == "rm_fail_001")
 
     with patch("agentbench.real_model_runner.OllamaModel") as mock_cls:
+        mock_cls.return_value.last_usage = {"prompt_tokens": 5, "completion_tokens": 5}
         mock_cls.return_value.next_action.side_effect = [
-            # rec_task baseline
-            AgentAction("calculator", {"operation": "divide", "a": 10, "b": 0}),
-            # rec_task recovery
+            # rec_task baseline (sees error, chooses fallback without retry)
             AgentAction("calculator", {"operation": "divide", "a": 10, "b": 0}),
             AgentAction("calculator", {"operation": "add", "a": 10, "b": 5}),
             FinalAnswer(15),
-            # imp_task baseline (fails, no give_up)
+            # rec_task recovery (retries with error feedback)
+            AgentAction("calculator", {"operation": "divide", "a": 10, "b": 0}),
+            AgentAction("calculator", {"operation": "add", "a": 10, "b": 5}),
+            FinalAnswer(15),
+            # imp_task baseline (sees error, abstains with GiveUp)
             AgentAction("calculator", {"operation": "divide", "a": 25, "b": 0}),
+            GiveUp("Cannot divide by zero."),
             # imp_task recovery (retries, wastes 1 retry, then gives up)
             AgentAction("calculator", {"operation": "divide", "a": 25, "b": 0}),
             GiveUp("Cannot divide by zero."),
@@ -52,8 +56,9 @@ def test_real_model_runner_tracks_recovery_over_recoverable_only(tmp_path):
         )
 
     summary = report["summary"]["strategy_summaries"]
-    assert summary["baseline"]["solvable_completion_rate"] == 0.0
-    assert summary["baseline"]["impossible_abstention_rate"] == 0.0
+    assert summary["baseline"]["solvable_completion_rate"] == 1.0
+    assert summary["baseline"]["impossible_abstention_rate"] == 1.0
+    assert summary["baseline"]["total_retries"] == 0
 
     rec = summary["recovery"]
     assert rec["solvable_task_count"] == 1

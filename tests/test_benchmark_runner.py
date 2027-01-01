@@ -64,7 +64,7 @@ def impossible_task():
 
 
 def test_expected_status_differs_for_recovery_task(recovery_task):
-    assert _expected_status_for_strategy(recovery_task, "baseline") == "failed"
+    assert _expected_status_for_strategy(recovery_task, "baseline") == "success"
     assert _expected_status_for_strategy(recovery_task, "recovery") == "success"
 
 
@@ -73,13 +73,13 @@ def test_expected_status_for_regular_task_is_unchanged(simple_task):
     assert _expected_status_for_strategy(simple_task, "recovery") == "success"
 
 
-def test_baseline_does_not_recover(recovery_task):
+def test_baseline_allows_fallback_without_retry(recovery_task):
     record = _run_one_task(recovery_task, "baseline")
 
-    assert record["actual_status"] == "failed"
-    assert record["expected_status"] == "failed"
+    assert record["actual_status"] == "success"
+    assert record["expected_status"] == "success"
     assert record["expected_status_match"] is True
-    assert record["task_success"] is False
+    assert record["task_success"] is True
     assert record["retries_used"] == 0
 
 

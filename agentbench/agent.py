@@ -6,6 +6,7 @@ handled separately by ``agentbench.grader``.
 """
 
 from dataclasses import dataclass, field
+import json
 import time
 from typing import Any, Callable, Literal, Protocol
 
@@ -240,6 +241,11 @@ def _valid_tool_action(action: object) -> bool:
     )
 
 
+def _call_signature(tool_name: str, arguments: dict[str, Any]) -> tuple[str, str]:
+    """Return a stable comparable signature for a tool call."""
+    return (tool_name, json.dumps(arguments, sort_keys=True, default=str))
+
+
 def run_agent(
     task: str,
     model: ModelInterface,
@@ -248,8 +254,10 @@ def run_agent(
 ) -> AgentResult:
     """Run a task without exposing any answer key to the model.
 
-    The model must explicitly terminate with ``FinalAnswer`` or ``GiveUp``.
-    Correctness is graded separately after termination by ``agentbench.grader``.
+    Every policy passes tool errors back to the model in ``observations`` so it
+    can emit ``FinalAnswer``, ``GiveUp``, or a different tool call within
+    ``max_steps``. Policies differ only in whether and how the exact same failed
+    call may be retried.
     """
     if not isinstance(task, str) or not task.strip():
         raise ValueError("task must be a non-empty string.")
@@ -259,6 +267,7 @@ def run_agent(
 
     history: list[AttemptRecord] = []
     observations: list[dict[str, Any]] = []
+    failed_calls: set[tuple[str, str]] = set()
     steps = 0
     retries_used = 0
     llm_calls = 0
@@ -292,6 +301,7 @@ def run_agent(
         corrective_retry = next_is_retry
         next_is_retry = False
         steps += 1
+        is_code_retry = pending_code_retry is not None
 
         if pending_code_retry is not None:
             tool_name, arguments = pending_code_retry
@@ -302,15 +312,18 @@ def run_agent(
                 backoff_delays.append(delay)
         else:
             llm_calls += 1
+            visible_retries = (
+                max(0, config.max_retries - retries_used)
+                if policy == "llm_retry"
+                else 0
+            )
             try:
                 action = model.next_action(
                     task=task,
                     available_tools=available_tools,
                     observations=list(observations),
                     error_feedback=error_feedback,
-                    retries_remaining=max(
-                        0, config.max_retries - retries_used
-                    ),
+                    retries_remaining=visible_retries,
                 )
             except Exception:
                 error = {
@@ -418,6 +431,34 @@ def run_agent(
             tool_name = action.tool_name
             arguments = dict(action.arguments)
 
+        call_sig = _call_signature(tool_name, arguments)
+
+        # Enforce retry authority: repeating a previously failed exact call is
+        # only permitted via code-level retry (blind/backoff) or llm_retry with
+        # remaining budget.
+        if not is_code_retry and call_sig in failed_calls:
+            if not (policy == "llm_retry" and corrective_retry):
+                disallowed_error = {
+                    "code": "retry_disallowed",
+                    "error_class": "permanent",
+                    "message": (
+                        f"Policy {policy!r} does not permit repeating the "
+                        "same failed tool call."
+                    ),
+                }
+                history.append(
+                    AttemptRecord(
+                        step=steps,
+                        tool_name=tool_name,
+                        arguments=arguments,
+                        outcome="retry_disallowed",
+                        tool_result=None,
+                        error=disallowed_error,
+                        corrective_retry=False,
+                    )
+                )
+                return finish("failed")
+
         tool_result = execute_tool(registry, tool_name, arguments)
         last_result = tool_result.result
 
@@ -468,6 +509,7 @@ def run_agent(
             observation["result"] = tool_result.result
         else:
             observation["error"] = tool_error
+            failed_calls.add(call_sig)
 
         if is_repeated:
             observation["repeated_action"] = True
@@ -482,9 +524,6 @@ def run_agent(
         if tool_result.success:
             if is_repeated_success and config.stop_on_repeat:
                 return finish("failed")
-
-            # The agent loop does not know the expected answer. The model
-            # decides whether to call another tool, emit FinalAnswer, or GiveUp.
             continue
 
         error_code = (tool_error or {}).get("code", "")
@@ -500,7 +539,9 @@ def run_agent(
                 pending_code_retry = (tool_name, dict(arguments))
                 next_is_retry = True
                 continue
-            return finish("failed")
+            # Do not end the run prematurely: let the model see the error
+            # observation so it can give_up, answer, or choose another call.
+            continue
 
         if policy == "llm_retry" and retry_eligible and has_retry_budget:
             if steps >= config.max_steps:
@@ -516,6 +557,8 @@ def run_agent(
             next_is_retry = True
             continue
 
-        return finish("failed")
+        # no_retry (or llm_retry with exhausted budget): pass the error
+        # observation to the model so it can give_up, answer, or replan.
+        continue
 
     return finish("step_limit")

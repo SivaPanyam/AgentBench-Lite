@@ -1,11 +1,25 @@
 """Deterministic seeded fault injection for AgentBench Lite (Phase 3)."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import hashlib
 import random
 from typing import Any
 
 from agentbench.execution import TransientToolError
 from agentbench.tools import Tool, ToolRegistry
+
+
+def derive_fault_seed(base_seed: int, trial: int, task_id: str) -> int:
+    """Derive a stable per-(base_seed, trial, task_id) integer RNG seed.
+
+    Uses SHA-256 instead of Python's randomized ``hash()`` so results are
+    reproducible across processes while giving identical fault sequences across
+    policies for the same ``(base_seed, trial, task_id)`` and distinct sequences
+    across tasks and trials.
+    """
+    payload = f"{base_seed}:{trial}:{task_id}".encode("utf-8")
+    digest = hashlib.sha256(payload).digest()
+    return int.from_bytes(digest[:8], byteorder="big", signed=False)
 
 FAULT_TYPES = (
     "timeout",
@@ -82,6 +96,11 @@ def _corrupt_silent_wrong(value: Any) -> Any:
     if isinstance(value, str):
         return f"{value}_corrupted"
     return value
+
+
+def with_derived_seed(config: FaultConfig, trial: int, task_id: str) -> FaultConfig:
+    """Return a copy of ``config`` with its seed derived from (base_seed, trial, task_id)."""
+    return replace(config, seed=derive_fault_seed(config.seed, trial, task_id))
 
 
 def wrap_registry_with_faults(

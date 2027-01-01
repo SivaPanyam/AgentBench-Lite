@@ -27,7 +27,11 @@ from agentbench.execution import (
     create_default_registry,
     wrap_registry_with_transient_failures,
 )
-from agentbench.fault_injection import FaultConfig, wrap_registry_with_faults
+from agentbench.fault_injection import (
+    FaultConfig,
+    with_derived_seed,
+    wrap_registry_with_faults,
+)
 from agentbench.grader import grade_run
 from agentbench.ollama_model import OllamaModel
 from agentbench.provenance import collect_provenance
@@ -93,12 +97,6 @@ def _expected_status_for_strategy(
     if transient_failures and task.expected_status == "success":
         return "success" if canon != "no_retry" else "failed"
 
-    if task.category == "recovery_success":
-        return "success" if canon == "llm_retry" else "failed"
-
-    if task.solvability == "impossible" and task.expected_status == "gave_up":
-        return "gave_up" if canon == "llm_retry" else "failed"
-
     return task.expected_status
 
 
@@ -116,6 +114,7 @@ def _run_one_task(
     output_cost_per_1m: float | None = None,
     backoff_base_seconds: float = 0.0,
     max_retries: int | None = None,
+    trial_index: int = 1,
 ) -> dict[str, Any]:
     """Execute one benchmark task using the selected real model."""
     model = _create_model(
@@ -129,8 +128,11 @@ def _run_one_task(
     )
     registry = create_default_registry()
     fault_log: list[dict[str, Any]] = []
+    task_fault_seed: int | None = None
     if fault_config is not None:
-        registry, fault_log = wrap_registry_with_faults(registry, fault_config)
+        task_fault_cfg = with_derived_seed(fault_config, trial_index, task.task_id)
+        task_fault_seed = task_fault_cfg.seed
+        registry, fault_log = wrap_registry_with_faults(registry, task_fault_cfg)
     elif transient_failures:
         registry = wrap_registry_with_transient_failures(registry, fail_count=1)
 
@@ -215,6 +217,7 @@ def _run_one_task(
         "recovered_after_failure": recovered_after_failure,
         "elapsed_seconds": round(elapsed_seconds, 4),
         "error_counts": dict(sorted(error_counts.items())),
+        "task_fault_seed": task_fault_seed,
         "fault_log": fault_log,
         "history": _to_jsonable(result.history),
     }
@@ -399,6 +402,7 @@ def run_real_model_benchmark(
     output_cost_per_1m: float | None = None,
     backoff_base_seconds: float = 0.0,
     max_retries: int | None = None,
+    trial_index: int = 1,
 ) -> dict[str, Any]:
     """Run real-model evaluations and save separate JSON result files."""
     validate_benchmark(tasks)
@@ -484,6 +488,7 @@ def run_real_model_benchmark(
                 output_cost_per_1m=output_cost_per_1m,
                 backoff_base_seconds=backoff_base_seconds,
                 max_retries=max_retries,
+                trial_index=trial_index,
             )
             records.append(record)
 

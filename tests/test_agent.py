@@ -221,28 +221,48 @@ def test_tool_success_does_not_leak_oracle_completion_feedback():
     assert "task_complete" not in first_obs
 
 
-def test_baseline_does_not_retry_unknown_tool():
+def test_no_retry_blocks_repeating_failed_call_but_shows_observation():
     model = MockModel(
         actions=[
             AgentAction("missing_tool", {}),
-            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
-            FinalAnswer(15),
+            AgentAction("missing_tool", {}),
         ]
     )
 
     result = run_agent(
-        task="Calculate 10 + 5",
+        task="Run missing tool",
         model=model,
         registry=create_default_registry(),
-        config=AgentConfig(strategy="baseline"),
+        config=AgentConfig(strategy="no_retry"),
     )
 
     assert result.status == "failed"
-    assert result.steps == 1
+    assert result.steps == 2
     assert result.retries_used == 0
-    assert model.calls == 1
+    assert model.calls == 2
     assert result.history[0].error is not None
     assert result.history[0].error["code"] == "unknown_tool"
+    assert result.history[1].outcome == "retry_disallowed"
+
+
+def test_no_retry_allows_give_up_after_tool_error():
+    model = MockModel(
+        actions=[
+            AgentAction("missing_tool", {}),
+            GiveUp("Tool unavailable."),
+        ]
+    )
+
+    result = run_agent(
+        task="Run missing tool",
+        model=model,
+        registry=create_default_registry(),
+        config=AgentConfig(strategy="no_retry"),
+    )
+
+    assert result.status == "gave_up"
+    assert result.steps == 2
+    assert result.retries_used == 0
 
 
 def test_recovery_succeeds_after_corrective_retry():
@@ -313,11 +333,12 @@ def test_execution_failure_can_be_corrected():
     assert result.retries_used == 1
 
 
-def test_second_failure_terminates_recovery():
+def test_second_failure_exhausts_retry_and_passes_observation():
     model = MockModel(
         actions=[
             AgentAction("missing_tool", {}),
             AgentAction("another_missing_tool", {}),
+            GiveUp("Both tools missing."),
         ]
     )
 
@@ -327,10 +348,10 @@ def test_second_failure_terminates_recovery():
         registry=create_default_registry(),
     )
 
-    assert result.status == "failed"
+    assert result.status == "gave_up"
     assert result.retries_used == 1
-    assert result.steps == 2
-    assert model.calls == 2
+    assert result.steps == 3
+    assert model.calls == 3
 
 
 def test_malformed_action_returns_structured_failure():
@@ -572,7 +593,7 @@ def test_retry_exhaustion_after_validation_and_execution_errors():
         actions=[
             AgentAction("calculator", {"a": 10}),
             AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
-            AgentAction("calculator", {"a": 10, "b": 5, "operation": "add"}),
+            AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
         ]
     )
 
@@ -584,14 +605,15 @@ def test_retry_exhaustion_after_validation_and_execution_errors():
     )
 
     assert result.status == "failed"
-    assert result.steps == 2
+    assert result.steps == 3
     assert result.retries_used == 1
-    assert model.calls == 2
+    assert model.calls == 3
     assert result.history[0].error is not None
     assert result.history[0].error["code"] == "validation_error"
     assert result.history[1].error is not None
     assert result.history[1].error["code"] == "execution_error"
     assert result.history[1].corrective_retry is True
+    assert result.history[2].outcome == "retry_disallowed"
 
 
 # ---------------------------------------------------------
@@ -629,11 +651,11 @@ def test_blind_retry_recovers_transient_error_without_extra_llm_call():
     assert result.history[1].outcome == "tool_success"
 
 
-def test_blind_retry_skips_permanent_errors():
+def test_blind_retry_skips_permanent_errors_and_lets_model_give_up():
     model = MockModel(
         actions=[
             AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
-            FinalAnswer(0),
+            GiveUp("Cannot divide by zero."),
         ]
     )
 
@@ -644,10 +666,10 @@ def test_blind_retry_skips_permanent_errors():
         config=AgentConfig(strategy="blind_retry", max_retries=2),
     )
 
-    assert result.status == "failed"
-    assert result.steps == 1
+    assert result.status == "gave_up"
+    assert result.steps == 2
     assert result.retries_used == 0
-    assert result.llm_calls == 1
+    assert result.llm_calls == 2
     assert result.history[0].error is not None
     assert result.history[0].error["error_class"] == "permanent"
 

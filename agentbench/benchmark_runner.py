@@ -13,7 +13,6 @@ from agentbench.agent import (
     AgentResult,
     MockModel,
     Strategy,
-    canonical_strategy,
     run_agent,
 )
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
@@ -48,14 +47,11 @@ def _expected_status_for_strategy(
     task: BenchmarkTask,
     strategy: str,
 ) -> str:
-    """Return the expected terminal status for a strategy and task."""
-    canon = canonical_strategy(strategy)
-    if task.category == "recovery_success":
-        return "success" if canon == "llm_retry" else "failed"
+    """Return the expected terminal status for a strategy and task.
 
-    if task.solvability == "impossible" and task.expected_status == "gave_up":
-        return "gave_up" if canon == "llm_retry" else "failed"
-
+    Under fair policy semantics, every policy passes tool errors back to the
+    model so it can ``GiveUp``, ``FinalAnswer``, or pick a different call.
+    """
     return task.expected_status
 
 

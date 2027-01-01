@@ -179,6 +179,7 @@ def _cmd_llm(args: argparse.Namespace) -> int:
             output_cost_per_1m=args.output_cost,
             backoff_base_seconds=args.backoff_base,
             max_retries=args.max_retries,
+            trial_index=idx,
         )
         print(f"\n=== Trial {idx}/{args.trials} ({report['run_id']}) ===")
         for strategy, m in report["summary"]["strategy_summaries"].items():

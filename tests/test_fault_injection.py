@@ -3,7 +3,22 @@
 import pytest
 
 from agentbench.execution import create_default_registry, execute_tool
-from agentbench.fault_injection import FaultConfig, wrap_registry_with_faults
+from agentbench.fault_injection import (
+    FaultConfig,
+    derive_fault_seed,
+    wrap_registry_with_faults,
+)
+
+
+def test_derive_fault_seed_is_stable_and_varies_across_tasks_and_trials():
+    s1 = derive_fault_seed(42, 1, "v2_c01")
+    s1_again = derive_fault_seed(42, 1, "v2_c01")
+    s_other_task = derive_fault_seed(42, 1, "v2_c02")
+    s_other_trial = derive_fault_seed(42, 2, "v2_c01")
+
+    assert s1 == s1_again
+    assert s1 != s_other_task
+    assert s1 != s_other_trial
 
 
 def test_same_seed_produces_identical_fault_schedule():

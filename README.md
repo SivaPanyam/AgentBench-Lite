@@ -51,16 +51,18 @@ Unified CLI shortcuts (`agentbench`):
 6. **Harder task suite (`benchmarks/v2_tasks.py`):** 60 tasks (50 solvable including 10 multi-step chains, 8 distractor-context, 6 ambiguous; plus 10 impossible), every reference solution validated by `tests/test_v2_tasks.py`.
 7. **Provenance & providers:** Every v2 artifact records `schema_version`, `git_commit`, `git_dirty`, `python_version`, `seed`, `policy`, and `config` (`agentbench/provenance.py`). `OpenAICompatibleAdapter` (`agentbench/providers.py`) reads API keys strictly from env vars and captures token usage without ever saving secrets.
 
-## Verified v2 Deterministic Results
+## Verified v2 Deterministic Harness Check (Scripted Actions)
 
-Source file: [`results/v2/benchmark_summary_v2-det-giveup.json`](results/v2/benchmark_summary_v2-det-giveup.json) (HTML report with SVG charts & failure traces: [`experiments/report.html`](experiments/report.html)).
+> **Important:** These numbers come from **scripted `MockModel` actions** and are a harness sanity check only—they are **not evidence of real LLM performance or recovery gain**.
+
+Source file: [`results/v2/benchmark_summary_v2-det-fair.json`](results/v2/benchmark_summary_v2-det-fair.json) (HTML report with SVG charts & failure traces: [`experiments/report.html`](experiments/report.html)).
 
 | Strategy | All Tasks | Solvable Tasks | Impossible Abstained | Recovery Success (Recoverable Only) | Wasted Retries | Steps | Retries |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `baseline` (`no_retry`) | 15/31 (48.4%) | 15/19 (78.9%) | 0/12 | 0/0 (0.0%) | 0 | 46 | 0 |
-| `recovery` (`llm_retry`) | 24/31 (77.4%) | 18/19 (94.7%) | 6/12 (50.0%) | 3/3 (100.0%) | 8 | 60 | 11 |
+| `baseline` (`no_retry`) | 24/31 (77.4%) | 18/19 (94.7%) | 6/12 (50.0%) | 0/0 (0.0%) | 0 | 64 | 0 |
+| `recovery` (`llm_retry`) | 24/31 (77.4%) | 18/19 (94.7%) | 6/12 (50.0%) | 3/3 (100.0%) | 8 | 64 | 11 |
 
-*(Scripted `GiveUp` actions allow 6/12 impossible tasks to abstain cleanly under `recovery`; the remaining impossible tasks intentionally test hard failures, malformed actions, and retry exhaustion. Prior run `results/v2/benchmark_summary_v2-det-baseline.json` is preserved untouched.)*
+*(Under fair policy semantics, every policy passes tool errors back to the model so it can `GiveUp`, `FinalAnswer`, or pick a different call; policies differ only in whether and how the exact same failed call may be repeated. Prior runs `v2-det-baseline` and `v2-det-giveup` are preserved untouched.)*
 
 ## v1 Archive (Do Not Compare Directly With v2)
 
