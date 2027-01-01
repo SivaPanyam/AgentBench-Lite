@@ -12,6 +12,7 @@ from agentbench.agent import AgentConfig, AgentResult, MockModel, run_agent
 from agentbench.benchmark import BenchmarkTask, validate_benchmark
 from agentbench.execution import create_default_registry
 from agentbench.grader import grade_run
+from agentbench.provenance import collect_provenance
 
 
 STRATEGIES = ("baseline", "recovery")
@@ -323,6 +324,13 @@ def run_benchmark(
 
     results_payload = {
         "schema_version": "v2",
+        "provenance": collect_provenance(
+            model="MockModel",
+            model_version="deterministic",
+            seed=None,
+            policy=",".join(STRATEGIES),
+            config={"task_count": len(tasks)},
+        ),
         "experiment": "AgentBench Lite",
         "run_id": run_id,
         "created_at_utc": timestamp,

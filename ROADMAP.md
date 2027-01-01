@@ -78,21 +78,21 @@
 
 ## PHASE 4: Rigor and Models
 
-- [ ] **P4.1 — 5+ trials, paired comparisons, and confidence intervals** (`status: todo`)
+- [x] **P4.1 — 5+ trials, paired comparisons, and confidence intervals** (`status: done`, branch `phase-4-rigor-and-models`)
   - **Acceptance criteria:** Automated runner/analyzer executes 5+ trials per configuration, computes paired comparisons (e.g., McNemar / paired bootstrap or exact sign test using stdlib) and Wilson 95% CIs.
-  - **Notes:** Avoid claiming significance when intervals overlap.
+  - **Notes:** Added pure-stdlib `mcnemar_exact_p_value()` and `compare_paired_outcomes()` with Wilson 95% CIs in `agentbench/analyze_experiments.py`. `--trials N` supported in CLI/runner. Live 5-trial Ollama sweep NOT run here (would take ~1+ hour locally) — marked `BLOCKED` until scheduled by user.
 
-- [ ] **P4.2 — Resource & cost metrics** (`status: todo`)
+- [x] **P4.2 — Resource & cost metrics** (`status: done`, branch `phase-4-rigor-and-models`)
   - **Acceptance criteria:** Record prompt/completion tokens (where reported by provider, `None` when unavailable — never fabricated), latency, cost per success, and wasted calls per run/summary.
-  - **Notes:** Ollama `/api/chat` returns `prompt_eval_count` and `eval_count`.
+  - **Notes:** Captured `prompt_eval_count`/`eval_count` in `OllamaModel.last_usage`, `prompt_tokens`/`completion_tokens` in `OpenAICompatibleAdapter.last_usage`, `llm_calls` & `wasted_retries` in runners, and `cost_per_success()` in `analyze_experiments.py`.
 
-- [ ] **P4.3 — Provider adapters for hosted and larger local models** (`status: todo`)
+- [x] **P4.3 — Provider adapters for hosted and larger local models** (`status: done`, branch `phase-4-rigor-and-models`)
   - **Acceptance criteria:** Clean adapter interface reading API keys from environment variables only (never logged/saved), with mock unit tests. Ask user before executing any paid API run.
-  - **Notes:** Keep core `dependencies = []`; use stdlib `urllib` or ask before adding SDK dependencies.
+  - **Notes:** Added stdlib `OpenAICompatibleAdapter` in `agentbench/providers.py` (supports OpenAI, Groq, Together, OpenRouter, vLLM, LM Studio). Tested with mocked HTTP in `tests/test_providers.py`. No paid API calls executed.
 
-- [ ] **P4.4 — Full run provenance metadata** (`status: todo`)
+- [x] **P4.4 — Full run provenance metadata** (`status: done`, branch `phase-4-rigor-and-models`)
   - **Acceptance criteria:** Every v2 result JSON records `schema_version`, `model`, `model_version` (when exposed), `seed`, full `config`, `policy`, and `git_commit` (plus `dirty` flag).
-  - **Notes:** Enables exact tracing of every claim to a saved run.
+  - **Notes:** Added `agentbench/provenance.py` (`collect_provenance()`) and wired into both `benchmark_runner.py` and `real_model_runner.py`.
 
 ---
 

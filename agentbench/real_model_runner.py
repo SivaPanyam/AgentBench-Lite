@@ -22,6 +22,7 @@ from agentbench.execution import (
 )
 from agentbench.grader import grade_run
 from agentbench.ollama_model import OllamaModel
+from agentbench.provenance import collect_provenance
 
 
 def _to_jsonable(value: Any) -> Any:
@@ -130,6 +131,12 @@ def _run_one_task(
     is_solvable = task.solvability == "solvable"
     recovered_after_failure = recovery_triggered and is_solvable and grade.passed
 
+    usage = getattr(model, "last_usage", None)
+    prompt_tokens = usage.get("prompt_tokens") if isinstance(usage, dict) else None
+    completion_tokens = (
+        usage.get("completion_tokens") if isinstance(usage, dict) else None
+    )
+
     return {
         "task_id": task.task_id,
         "description": task.description,
@@ -146,7 +153,10 @@ def _run_one_task(
         "task_success": grade.passed,
         "grade_reason": grade.reason,
         "steps": result.steps,
+        "llm_calls": result.llm_calls,
         "retries_used": result.retries_used,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
         "repeated_actions": repeated_actions,
         "recovery_triggered": recovery_triggered,
         "recovered_after_failure": recovered_after_failure,
@@ -426,8 +436,20 @@ def run_real_model_benchmark(
         strategies=strategies,
     )
 
+    provenance = collect_provenance(
+        model=model_name,
+        seed=None,
+        policy=",".join(strategies),
+        config={
+            "task_count": len(selected_tasks),
+            "timeout_seconds": timeout,
+            "transient_failures": transient_failures,
+        },
+    )
+
     results_payload = {
         "schema_version": "v2",
+        "provenance": provenance,
         "experiment": "AgentBench Lite Real-Model Evaluation",
         "run_id": run_id,
         "started_at_utc": started_at,
@@ -440,6 +462,7 @@ def run_real_model_benchmark(
 
     summary_payload = {
         "schema_version": "v2",
+        "provenance": provenance,
         "experiment": "AgentBench Lite Real-Model Evaluation",
         "run_id": run_id,
         "started_at_utc": started_at,

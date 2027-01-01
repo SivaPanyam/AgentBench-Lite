@@ -30,6 +30,55 @@ def wilson_ci_95(successes: int, total: int) -> tuple[float, float]:
     return (low, high)
 
 
+def cost_per_success(total_cost: float | None, successes: int) -> float | None:
+    """Return cost per successful task, or None when cost is unavailable or successes == 0."""
+    if total_cost is None or successes <= 0:
+        return None
+    return total_cost / successes
+
+
+def mcnemar_exact_p_value(only_a_pass: int, only_b_pass: int) -> float:
+    """Compute exact two-sided McNemar p-value using pure stdlib binomial math."""
+    n = only_a_pass + only_b_pass
+    if n <= 0:
+        return 1.0
+    k = min(only_a_pass, only_b_pass)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2.0**n)
+    return min(1.0, 2.0 * tail)
+
+
+def compare_paired_outcomes(
+    outcomes_a: dict[str, bool],
+    outcomes_b: dict[str, bool],
+) -> dict[str, Any]:
+    """Compare two strategies/models on the shared set of task IDs."""
+    shared_ids = sorted(set(outcomes_a) & set(outcomes_b))
+    n = len(shared_ids)
+    both_pass = both_fail = only_a_pass = only_b_pass = 0
+    for tid in shared_ids:
+        a_ok = bool(outcomes_a[tid])
+        b_ok = bool(outcomes_b[tid])
+        if a_ok and b_ok:
+            both_pass += 1
+        elif a_ok:
+            only_a_pass += 1
+        elif b_ok:
+            only_b_pass += 1
+        else:
+            both_fail += 1
+
+    return {
+        "paired_tasks": n,
+        "both_pass": both_pass,
+        "both_fail": both_fail,
+        "only_a_pass": only_a_pass,
+        "only_b_pass": only_b_pass,
+        "ci_95_a": wilson_ci_95(both_pass + only_a_pass, n),
+        "ci_95_b": wilson_ci_95(both_pass + only_b_pass, n),
+        "mcnemar_p_value": mcnemar_exact_p_value(only_a_pass, only_b_pass),
+    }
+
+
 def load_summary_records(results_dir: str | Path = "results/real_model") -> list[dict[str, Any]]:
     """Load all real_model_summary_*.json files sorted by run_id."""
     directory = Path(results_dir)

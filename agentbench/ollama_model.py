@@ -38,6 +38,10 @@ class OllamaModel:
         self.model = model.strip()
         self.base_url = base_url.rstrip("/")
         self.timeout = float(timeout)
+        self.last_usage: dict[str, int | None] = {
+            "prompt_tokens": None,
+            "completion_tokens": None,
+        }
 
     @staticmethod
     def _json_type(expected_type: Any) -> str:
@@ -213,6 +217,13 @@ class OllamaModel:
             raise OllamaModelError(
                 f"Ollama API error: {response_data['error']}"
             )
+
+        prompt_tok = response_data.get("prompt_eval_count")
+        comp_tok = response_data.get("eval_count")
+        self.last_usage = {
+            "prompt_tokens": prompt_tok if isinstance(prompt_tok, int) else None,
+            "completion_tokens": comp_tok if isinstance(comp_tok, int) else None,
+        }
 
         try:
             message = response_data["message"]
