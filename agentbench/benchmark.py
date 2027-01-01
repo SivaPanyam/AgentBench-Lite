@@ -79,9 +79,9 @@ class BenchmarkTask:
         if (
             isinstance(self.max_retries, bool)
             or not isinstance(self.max_retries, int)
-            or self.max_retries not in (0, 1)
+            or self.max_retries < 0
         ):
-            raise ValueError("max_retries must be 0 or 1.")
+            raise ValueError("max_retries must be a non-negative integer.")
 
         if not isinstance(self.tags, tuple) or not all(
             isinstance(tag, str) and tag.strip() for tag in self.tags

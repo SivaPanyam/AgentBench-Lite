@@ -50,17 +50,17 @@
 
 ## PHASE 2: Fair Policy Comparison
 
-- [ ] **P2.1 — Four retry policies** (`status: todo`)
+- [x] **P2.1 — Four retry policies** (`status: done`, branch `phase-2-policy-comparison`)
   - **Acceptance criteria:** Implement and test `no_retry` (baseline), `blind_retry` (re-execute exact same call in code, no LLM call), `llm_retry` (call LLM with error feedback), and `backoff_retry` (configurable delay/backoff schedule, injectable clock/sleep for fast deterministic tests).
-  - **Notes:** Compare LLM calls, steps, and success rate side-by-side.
+  - **Notes:** Added all four policies (keeping legacy aliases `baseline` and `recovery` mapped via `canonical_strategy()`). `AgentResult` now records `llm_calls` and `backoff_delays`.
 
-- [ ] **P2.2 — Distinguish transient from permanent errors** (`status: todo`)
+- [x] **P2.2 — Distinguish transient from permanent errors** (`status: done`, branch `phase-2-policy-comparison`)
   - **Acceptance criteria:** Structured error classification (`retryable: bool` or `error_class: "transient" | "permanent"`) on `ToolResult.error` so policies can behave realistically (e.g. code-level retry skips permanent errors like `ZeroDivisionError` / `KeyError` / `unknown_tool`).
-  - **Notes:** Document exact mapping for built-in tools and fault injector.
+  - **Notes:** Added `TransientToolError` and `error_class` field (`"transient"` / `"permanent"`) on every `ToolResult.error`. `blind_retry` and `backoff_retry` only retry `"transient"` errors.
 
-- [ ] **P2.3 — Configurable retry budget with hard step limit** (`status: todo`)
+- [x] **P2.3 — Configurable retry budget with hard step limit** (`status: done`, branch `phase-2-policy-comparison`)
   - **Acceptance criteria:** Lift `max_retries in (0, 1)` restriction to any non-negative integer `max_retries >= 0`, strictly bounded by `max_steps` (and `max_llm_calls` if tracked separately). Add boundary tests.
-  - **Notes:** Currently `AgentConfig` rejects `max_retries > 1`.
+  - **Notes:** Updated `AgentConfig` and `BenchmarkTask` to accept any `int >= 0` for `max_retries`, strictly bounded by `max_steps`. Tested `max_retries=5, max_steps=3` -> `step_limit` with `retries_used=2, llm_calls=1`.
 
 ---
 

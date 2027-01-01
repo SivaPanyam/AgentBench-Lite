@@ -12,6 +12,10 @@ from agentbench.tools import (
 from agentbench.validation import validate_arguments
 
 
+class TransientToolError(RuntimeError):
+    """Raised by tools or fault injectors for transient, retryable failures."""
+
+
 @dataclass(frozen=True)
 class ToolResult:
     """Represent a consistent tool execution result."""
@@ -92,7 +96,7 @@ def wrap_registry_with_transient_failures(
         ) -> Any:
             _state["calls"] += 1
             if _state["calls"] <= fail_count:
-                raise ValueError(error_message)
+                raise TransientToolError(error_message)
             return _fn(*args, **kwargs)
 
         wrapped.register(
@@ -121,6 +125,7 @@ def execute_tool(
             error={
                 "code": "unknown_tool",
                 "message": f"Unknown tool: {tool_name}",
+                "error_class": "permanent",
             },
         )
 
@@ -133,6 +138,7 @@ def execute_tool(
             error={
                 "code": "unknown_tool",
                 "message": f"Unknown tool: {tool_name}",
+                "error_class": "permanent",
             },
         )
 
@@ -145,6 +151,7 @@ def execute_tool(
             error={
                 "code": "validation_error",
                 "message": "; ".join(error.message for error in errors),
+                "error_class": "permanent",
             },
         )
 
@@ -155,6 +162,16 @@ def execute_tool(
             tool_name=tool_name,
             result=result,
         )
+    except TransientToolError as error:
+        return ToolResult(
+            success=False,
+            tool_name=tool_name,
+            error={
+                "code": "execution_error",
+                "message": str(error),
+                "error_class": "transient",
+            },
+        )
     except (TypeError, ValueError, ZeroDivisionError, KeyError) as error:
         return ToolResult(
             success=False,
@@ -162,6 +179,7 @@ def execute_tool(
             error={
                 "code": "execution_error",
                 "message": str(error),
+                "error_class": "permanent",
             },
         )
     except Exception:
@@ -171,5 +189,6 @@ def execute_tool(
             error={
                 "code": "execution_error",
                 "message": "An unexpected error occurred during tool execution.",
+                "error_class": "permanent",
             },
         )

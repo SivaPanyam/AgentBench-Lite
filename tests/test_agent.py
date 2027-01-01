@@ -10,7 +10,10 @@ from agentbench.agent import (
     MockModel,
     run_agent,
 )
-from agentbench.execution import create_default_registry
+from agentbench.execution import (
+    create_default_registry,
+    wrap_registry_with_transient_failures,
+)
 
 
 def request_action(model):
@@ -84,7 +87,10 @@ def test_default_agent_config():
     assert config.stop_on_repeat is False
 
 
-@pytest.mark.parametrize("strategy", ["baseline", "recovery"])
+@pytest.mark.parametrize(
+    "strategy",
+    ["baseline", "recovery", "no_retry", "blind_retry", "llm_retry", "backoff_retry"],
+)
 def test_agent_config_accepts_supported_strategies(strategy):
     assert AgentConfig(strategy=strategy).strategy == strategy
 
@@ -101,10 +107,16 @@ def test_agent_config_rejects_invalid_step_limits(max_steps):
         AgentConfig(max_steps=max_steps)
 
 
-@pytest.mark.parametrize("max_retries", [-1, 2, True, 1.5, "1"])
+@pytest.mark.parametrize("max_retries", [-1, True, 1.5, "1"])
 def test_agent_config_rejects_invalid_retry_limits(max_retries):
     with pytest.raises(ValueError, match="max_retries"):
         AgentConfig(max_retries=max_retries)
+
+
+@pytest.mark.parametrize("backoff", [-0.1, True, "1"])
+def test_agent_config_rejects_invalid_backoff_base_seconds(backoff):
+    with pytest.raises(ValueError, match="backoff_base_seconds"):
+        AgentConfig(backoff_base_seconds=backoff)
 
 
 @pytest.mark.parametrize("stop_on_repeat", ["true", 1, None])
@@ -580,3 +592,122 @@ def test_retry_exhaustion_after_validation_and_execution_errors():
     assert result.history[1].error is not None
     assert result.history[1].error["code"] == "execution_error"
     assert result.history[1].corrective_retry is True
+
+
+# ---------------------------------------------------------
+# Phase 2: Four policies, transient vs permanent, backoff, retry budget
+# ---------------------------------------------------------
+
+
+def test_blind_retry_recovers_transient_error_without_extra_llm_call():
+    model = MockModel(
+        actions=[
+            AgentAction("calculator", {"a": 4, "b": 6, "operation": "add"}),
+            FinalAnswer(10),
+        ]
+    )
+    flaky = wrap_registry_with_transient_failures(
+        create_default_registry(), fail_count=1
+    )
+
+    result = run_agent(
+        task="Add 4 and 6.",
+        model=model,
+        registry=flaky,
+        config=AgentConfig(strategy="blind_retry", max_retries=1),
+    )
+
+    assert result.status == "success"
+    assert result.result == 10
+    assert result.steps == 3
+    assert result.retries_used == 1
+    assert result.llm_calls == 2
+    assert model.calls == 2
+    assert result.history[0].error is not None
+    assert result.history[0].error["error_class"] == "transient"
+    assert result.history[1].corrective_retry is True
+    assert result.history[1].outcome == "tool_success"
+
+
+def test_blind_retry_skips_permanent_errors():
+    model = MockModel(
+        actions=[
+            AgentAction("calculator", {"a": 10, "b": 0, "operation": "divide"}),
+            FinalAnswer(0),
+        ]
+    )
+
+    result = run_agent(
+        task="Divide 10 by 0.",
+        model=model,
+        registry=create_default_registry(),
+        config=AgentConfig(strategy="blind_retry", max_retries=2),
+    )
+
+    assert result.status == "failed"
+    assert result.steps == 1
+    assert result.retries_used == 0
+    assert result.llm_calls == 1
+    assert result.history[0].error is not None
+    assert result.history[0].error["error_class"] == "permanent"
+
+
+def test_backoff_retry_uses_exponential_delays_with_custom_sleep():
+    recorded_delays: list[float] = []
+    model = MockModel(
+        actions=[
+            AgentAction("calculator", {"a": 3, "b": 5, "operation": "add"}),
+            FinalAnswer(8),
+        ]
+    )
+    flaky = wrap_registry_with_transient_failures(
+        create_default_registry(), fail_count=2
+    )
+
+    result = run_agent(
+        task="Add 3 and 5.",
+        model=model,
+        registry=flaky,
+        config=AgentConfig(
+            strategy="backoff_retry",
+            max_retries=2,
+            max_steps=5,
+            backoff_base_seconds=0.5,
+            sleep_fn=recorded_delays.append,
+        ),
+    )
+
+    assert result.status == "success"
+    assert result.result == 8
+    assert result.retries_used == 2
+    assert result.llm_calls == 2
+    assert recorded_delays == [0.5, 1.0]
+    assert result.backoff_delays == (0.5, 1.0)
+
+
+def test_multi_retry_budget_respects_hard_step_limit():
+    model = MockModel(
+        actions=[
+            AgentAction("calculator", {"a": 1, "b": 2, "operation": "add"}),
+            FinalAnswer(3),
+        ]
+    )
+    flaky = wrap_registry_with_transient_failures(
+        create_default_registry(), fail_count=5
+    )
+
+    result = run_agent(
+        task="Add 1 and 2.",
+        model=model,
+        registry=flaky,
+        config=AgentConfig(
+            strategy="blind_retry",
+            max_retries=5,
+            max_steps=3,
+        ),
+    )
+
+    assert result.status == "step_limit"
+    assert result.steps == 3
+    assert result.retries_used == 2
+    assert result.llm_calls == 1

@@ -227,7 +227,8 @@ def test_failure_result_has_consistent_structure(registry):
     assert result.tool_name == "unknown_tool"
     assert result.result is None
     assert isinstance(result.error, dict)
-    assert set(result.error) == {"code", "message"}
+    assert set(result.error) == {"code", "message", "error_class"}
+    assert result.error["error_class"] == "permanent"
 
 
 def test_transient_failure_wrapper_fails_then_succeeds(registry):
@@ -246,6 +247,7 @@ def test_transient_failure_wrapper_fails_then_succeeds(registry):
 
     assert first.success is False
     assert first.error["code"] == "execution_error"
+    assert first.error["error_class"] == "transient"
     assert "temporarily unavailable" in first.error["message"].lower()
     assert "retry" not in first.error["message"].lower()
     assert second.success is True

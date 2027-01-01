@@ -43,7 +43,7 @@ def test_valid_benchmark_task():
         ("expected_status", "unknown"),
         ("max_steps", 0),
         ("max_steps", True),
-        ("max_retries", 2),
+        ("max_retries", -1),
         ("max_retries", True),
         ("tags", ("valid", "")),
     ],

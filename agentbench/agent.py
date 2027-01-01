@@ -6,12 +6,38 @@ handled separately by ``agentbench.grader``.
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Literal, Protocol
+import time
+from typing import Any, Callable, Literal, Protocol
 
 from agentbench.execution import ToolResult, execute_tool
 from agentbench.tools import ToolRegistry
 
-Strategy = Literal["baseline", "recovery"]
+Strategy = Literal[
+    "baseline",
+    "recovery",
+    "no_retry",
+    "blind_retry",
+    "llm_retry",
+    "backoff_retry",
+]
+
+SUPPORTED_STRATEGIES = {
+    "baseline",
+    "recovery",
+    "no_retry",
+    "blind_retry",
+    "llm_retry",
+    "backoff_retry",
+}
+
+
+def canonical_strategy(strategy: str) -> str:
+    """Map legacy strategy aliases onto the four Phase 2 policy names."""
+    if strategy == "baseline":
+        return "no_retry"
+    if strategy == "recovery":
+        return "llm_retry"
+    return strategy
 
 AgentStatus = Literal[
     "success",
@@ -102,11 +128,14 @@ class AgentConfig:
     max_steps: int = 5
     max_retries: int = 1
     stop_on_repeat: bool = False
+    backoff_base_seconds: float = 0.0
+    sleep_fn: Callable[[float], None] = time.sleep
 
     def __post_init__(self) -> None:
-        if self.strategy not in ("baseline", "recovery"):
+        if self.strategy not in SUPPORTED_STRATEGIES:
             raise ValueError(
-                "Strategy must be 'baseline' or 'recovery'."
+                "Strategy must be one of "
+                f"{sorted(SUPPORTED_STRATEGIES)}."
             )
 
         if (
@@ -119,12 +148,19 @@ class AgentConfig:
         if (
             isinstance(self.max_retries, bool)
             or not isinstance(self.max_retries, int)
-            or self.max_retries not in (0, 1)
+            or self.max_retries < 0
         ):
-            raise ValueError("max_retries must be 0 or 1.")
+            raise ValueError("max_retries must be a non-negative integer.")
 
         if not isinstance(self.stop_on_repeat, bool):
             raise ValueError("stop_on_repeat must be a boolean.")
+
+        if (
+            isinstance(self.backoff_base_seconds, bool)
+            or not isinstance(self.backoff_base_seconds, (int, float))
+            or self.backoff_base_seconds < 0
+        ):
+            raise ValueError("backoff_base_seconds must be a non-negative number.")
 
 
 @dataclass(frozen=True)
@@ -151,6 +187,8 @@ class AgentResult:
     retries_used: int
     history: list[AttemptRecord]
     give_up_reason: str | None = None
+    llm_calls: int = 0
+    backoff_delays: tuple[float, ...] = ()
 
 
 def _type_description(
@@ -223,11 +261,15 @@ def run_agent(
     observations: list[dict[str, Any]] = []
     steps = 0
     retries_used = 0
+    llm_calls = 0
+    backoff_delays: list[float] = []
     error_feedback: dict[str, str] | None = None
     next_is_retry = False
+    pending_code_retry: tuple[str, dict[str, Any]] | None = None
     last_result: Any = None
     give_up_reason: str | None = None
 
+    policy = canonical_strategy(config.strategy)
     available_tools = _available_tools(registry)
 
     def finish(status: AgentStatus) -> AgentResult:
@@ -239,6 +281,8 @@ def run_agent(
             retries_used=retries_used,
             history=list(history),
             give_up_reason=give_up_reason,
+            llm_calls=llm_calls,
+            backoff_delays=tuple(backoff_delays),
         )
 
     while steps < config.max_steps:
@@ -249,61 +293,106 @@ def run_agent(
         next_is_retry = False
         steps += 1
 
-        try:
-            action = model.next_action(
-                task=task,
-                available_tools=available_tools,
-                observations=list(observations),
-                error_feedback=error_feedback,
-                retries_remaining=max(
-                    0, config.max_retries - retries_used
-                ),
-            )
-        except Exception:
-            error = {
-                "code": "model_error",
-                "message": "The model interface failed unexpectedly.",
-            }
-            history.append(
-                AttemptRecord(
-                    step=steps,
-                    tool_name=None,
-                    arguments=None,
-                    outcome="model_error",
-                    tool_result=None,
-                    error=error,
-                    corrective_retry=corrective_retry,
+        if pending_code_retry is not None:
+            tool_name, arguments = pending_code_retry
+            pending_code_retry = None
+            if policy == "backoff_retry" and config.backoff_base_seconds > 0:
+                delay = float(config.backoff_base_seconds) * (2 ** (retries_used - 1))
+                config.sleep_fn(delay)
+                backoff_delays.append(delay)
+        else:
+            llm_calls += 1
+            try:
+                action = model.next_action(
+                    task=task,
+                    available_tools=available_tools,
+                    observations=list(observations),
+                    error_feedback=error_feedback,
+                    retries_remaining=max(
+                        0, config.max_retries - retries_used
+                    ),
                 )
-            )
-            observations.append(
-                {
-                    "step": steps,
-                    "outcome": "model_error",
-                    "error": error,
+            except Exception:
+                error = {
+                    "code": "model_error",
+                    "message": "The model interface failed unexpectedly.",
                 }
-            )
-            return finish("model_error")
-
-        if isinstance(action, FinalAnswer):
-            last_result = action.value
-            history.append(
-                AttemptRecord(
-                    step=steps,
-                    tool_name="final_answer",
-                    arguments={"value": action.value},
-                    outcome="final_answer",
-                    tool_result=None,
-                    error=None,
-                    corrective_retry=corrective_retry,
+                history.append(
+                    AttemptRecord(
+                        step=steps,
+                        tool_name=None,
+                        arguments=None,
+                        outcome="model_error",
+                        tool_result=None,
+                        error=error,
+                        corrective_retry=corrective_retry,
+                    )
                 )
-            )
-            return finish("success")
+                observations.append(
+                    {
+                        "step": steps,
+                        "outcome": "model_error",
+                        "error": error,
+                    }
+                )
+                return finish("model_error")
 
-        if isinstance(action, GiveUp):
-            if not isinstance(action.reason, str):
+            if isinstance(action, FinalAnswer):
+                last_result = action.value
+                history.append(
+                    AttemptRecord(
+                        step=steps,
+                        tool_name="final_answer",
+                        arguments={"value": action.value},
+                        outcome="final_answer",
+                        tool_result=None,
+                        error=None,
+                        corrective_retry=corrective_retry,
+                    )
+                )
+                return finish("success")
+
+            if isinstance(action, GiveUp):
+                if not isinstance(action.reason, str):
+                    error = {
+                        "code": "malformed_action",
+                        "message": "GiveUp reason must be a string.",
+                    }
+                    history.append(
+                        AttemptRecord(
+                            step=steps,
+                            tool_name=None,
+                            arguments=None,
+                            outcome="invalid_action",
+                            tool_result=None,
+                            error=error,
+                            corrective_retry=corrective_retry,
+                        )
+                    )
+                    return finish("invalid_action")
+
+                last_result = None
+                give_up_reason = action.reason
+                history.append(
+                    AttemptRecord(
+                        step=steps,
+                        tool_name="give_up",
+                        arguments={"reason": action.reason},
+                        outcome="give_up",
+                        tool_result=None,
+                        error=None,
+                        corrective_retry=corrective_retry,
+                    )
+                )
+                return finish("gave_up")
+
+            if not _valid_tool_action(action):
                 error = {
                     "code": "malformed_action",
-                    "message": "GiveUp reason must be a string.",
+                    "message": (
+                        "The model did not return a valid AgentAction, "
+                        "FinalAnswer, or GiveUp."
+                    ),
                 }
                 history.append(
                     AttemptRecord(
@@ -316,54 +405,18 @@ def run_agent(
                         corrective_retry=corrective_retry,
                     )
                 )
+                observations.append(
+                    {
+                        "step": steps,
+                        "outcome": "invalid_action",
+                        "error": error,
+                    }
+                )
                 return finish("invalid_action")
 
-            last_result = None
-            give_up_reason = action.reason
-            history.append(
-                AttemptRecord(
-                    step=steps,
-                    tool_name="give_up",
-                    arguments={"reason": action.reason},
-                    outcome="give_up",
-                    tool_result=None,
-                    error=None,
-                    corrective_retry=corrective_retry,
-                )
-            )
-            return finish("gave_up")
-
-        if not _valid_tool_action(action):
-            error = {
-                "code": "malformed_action",
-                "message": (
-                    "The model did not return a valid AgentAction, "
-                    "FinalAnswer, or GiveUp."
-                ),
-            }
-            history.append(
-                AttemptRecord(
-                    step=steps,
-                    tool_name=None,
-                    arguments=None,
-                    outcome="invalid_action",
-                    tool_result=None,
-                    error=error,
-                    corrective_retry=corrective_retry,
-                )
-            )
-            observations.append(
-                {
-                    "step": steps,
-                    "outcome": "invalid_action",
-                    "error": error,
-                }
-            )
-            return finish("invalid_action")
-
-        assert isinstance(action, AgentAction)
-        tool_name = action.tool_name
-        arguments = dict(action.arguments)
+            assert isinstance(action, AgentAction)
+            tool_name = action.tool_name
+            arguments = dict(action.arguments)
 
         tool_result = execute_tool(registry, tool_name, arguments)
         last_result = tool_result.result
@@ -435,19 +488,27 @@ def run_agent(
             continue
 
         error_code = (error or {}).get("code", "")
+        error_class = (error or {}).get("error_class", "permanent")
 
         retry_eligible = error_code in ELIGIBLE_RETRY_ERRORS
-        retry_available = (
-            config.strategy == "recovery"
-            and retries_used < config.max_retries
-        )
+        has_retry_budget = retries_used < config.max_retries
 
-        if retry_eligible and retry_available:
+        if policy in ("blind_retry", "backoff_retry"):
+            if retry_eligible and error_class == "transient" and has_retry_budget:
+                if steps >= config.max_steps:
+                    return finish("step_limit")
+                pending_code_retry = (tool_name, dict(arguments))
+                next_is_retry = True
+                continue
+            return finish("failed")
+
+        if policy == "llm_retry" and retry_eligible and has_retry_budget:
             if steps >= config.max_steps:
                 return finish("step_limit")
 
             error_feedback = {
                 "code": error_code,
+                "error_class": error_class,
                 "message": (error or {}).get(
                     "message", "Tool call failed."
                 ),
