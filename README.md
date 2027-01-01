@@ -161,7 +161,15 @@ AgentBench Lite/
 │   ├── test_real_model_runner.py
 │   ├── test_tools.py
 │   └── test_validation.py
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── bug_report.yml
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── dependabot.yml
+│   └── workflows/
+│       └── ci.yml              # Lint, mypy, Python 3.11/3.12 coverage, reproducibility check
 ├── .gitignore
+├── CHANGELOG.md
 ├── LICENSE
 ├── pyproject.toml
 ├── requirements.txt
@@ -215,7 +223,7 @@ ollama list
 
 ## Running the Tests
 
-Run the full automated test suite (169 tests, no live Ollama server required):
+Run the full automated test suite (170 tests, no live Ollama server required):
 
 ```powershell
 python -m pytest -q

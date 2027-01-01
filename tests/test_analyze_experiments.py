@@ -6,6 +6,7 @@ from agentbench.analyze_experiments import (
     load_summary_records,
     render_markdown_report,
     summarize_by_model,
+    wilson_ci_95,
 )
 
 
@@ -70,4 +71,20 @@ def test_load_and_aggregate_multi_trial_summaries(tmp_path):
     report = render_markdown_report(records)
     assert "run1" in report
     assert "llama3.2:latest" in report
+    assert "Wilson 95% confidence interval" in report
     assert "Aggregated Model Summary" in report
+
+
+def test_wilson_ci_95_edge_and_typical_cases():
+    assert wilson_ci_95(0, 0) == (0.0, 0.0)
+
+    low_zero, high_zero = wilson_ci_95(0, 6)
+    assert low_zero == 0.0
+    assert 0.3 < high_zero < 0.5
+
+    low_full, high_full = wilson_ci_95(6, 6)
+    assert 0.5 < low_full < 0.7
+    assert high_full == 1.0
+
+    low_mid, high_mid = wilson_ci_95(15, 20)
+    assert 0.5 < low_mid < 0.75 < high_mid < 0.95

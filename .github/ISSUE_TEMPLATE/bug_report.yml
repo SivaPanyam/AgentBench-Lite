@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a defect in the benchmark runner, agent loop, tools, or CLI.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and include the exact command/run ID if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        agentbench det
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and Ollama model (if Track B).
+      placeholder: Windows 11, Python 3.12, llama3.2:latest

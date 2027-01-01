@@ -3,9 +3,31 @@
 import argparse
 from collections import defaultdict
 import json
+import math
 from pathlib import Path
 import statistics
 from typing import Any
+
+
+Z_95 = 1.959963984540054
+
+
+def wilson_ci_95(successes: int, total: int) -> tuple[float, float]:
+    """Return the Wilson 95% confidence interval (low, high) for a proportion."""
+    if total <= 0:
+        return (0.0, 0.0)
+
+    clamped = max(0, min(successes, total))
+    p = clamped / total
+    z2 = Z_95 * Z_95
+    denom = 1.0 + z2 / total
+    center = (p + z2 / (2.0 * total)) / denom
+    half = (
+        Z_95 * math.sqrt((p * (1.0 - p) + z2 / (4.0 * total)) / total) / denom
+    )
+    low = 0.0 if clamped == 0 else max(0.0, center - half)
+    high = 1.0 if clamped == total else min(1.0, center + half)
+    return (low, high)
 
 
 def load_summary_records(results_dir: str | Path = "results/real_model") -> list[dict[str, Any]]:
@@ -24,16 +46,29 @@ def load_summary_records(results_dir: str | Path = "results/real_model") -> list
         if not baseline or not recovery:
             continue
 
+        task_count = int(summary.get("task_count", 0))
         base_rate = float(baseline.get("completion_rate", 0.0))
         rec_rate = float(recovery.get("completion_rate", 0.0))
+        base_completed = int(
+            baseline.get("completed_tasks", round(base_rate * task_count))
+        )
+        rec_completed = int(
+            recovery.get("completed_tasks", round(rec_rate * task_count))
+        )
+        base_ci = wilson_ci_95(base_completed, task_count)
+        rec_ci = wilson_ci_95(rec_completed, task_count)
 
         records.append(
             {
                 "run_id": payload.get("run_id", path.stem),
                 "model": summary.get("model", "unknown"),
-                "task_count": int(summary.get("task_count", 0)),
+                "task_count": task_count,
+                "baseline_completed": base_completed,
+                "recovery_completed": rec_completed,
                 "baseline_completion_rate": base_rate,
                 "recovery_completion_rate": rec_rate,
+                "baseline_ci_95": base_ci,
+                "recovery_ci_95": rec_ci,
                 "uplift_pp": round((rec_rate - base_rate) * 100, 2),
                 "baseline_status_match_rate": float(
                     baseline.get("expected_status_match_rate", 0.0)
@@ -95,17 +130,21 @@ def render_markdown_report(records: list[dict[str, Any]]) -> str:
     lines = [
         "# AgentBench Lite — Experimental Findings Report",
         "",
+        "Completion intervals report the **Wilson 95% confidence interval**.",
+        "",
         "## Per-Run Comparison",
         "",
-        "| Run ID | Model | Tasks | Baseline | Recovery | Uplift (pp) | Steps (B/R) | Retries | Recovery Success |",
+        "| Run ID | Model | Tasks | Baseline (95% CI) | Recovery (95% CI) | Uplift (pp) | Steps (B/R) | Retries | Recovery Success |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
 
     for r in records:
+        b_lo, b_hi = r["baseline_ci_95"]
+        r_lo, r_hi = r["recovery_ci_95"]
         lines.append(
             f"| `{r['run_id']}` | `{r['model']}` | {r['task_count']} "
-            f"| {r['baseline_completion_rate']:.1%} "
-            f"| {r['recovery_completion_rate']:.1%} "
+            f"| {r['baseline_completion_rate']:.1%} [{b_lo:.0%}–{b_hi:.0%}] "
+            f"| {r['recovery_completion_rate']:.1%} [{r_lo:.0%}–{r_hi:.0%}] "
             f"| {r['uplift_pp']:+.2f} "
             f"| {r['baseline_steps']}/{r['recovery_steps']} "
             f"| {r['recovery_retries']} "
