@@ -66,13 +66,13 @@
 
 ## PHASE 3: Realistic Failures and Harder Tasks
 
-- [ ] **P3.1 — Seeded fault injection** (`status: todo`)
+- [x] **P3.1 — Seeded fault injection** (`status: done`, branch `phase-3-faults-and-tasks`)
   - **Acceptance criteria:** Deterministic seeded fault injector (`random.Random(seed)`) supporting `timeout`, `rate_limit`, `malformed_response`, `partial_data`, and `silently_wrong_data` at configurable rates. Same seed reproduces identical failure schedules.
-  - **Notes:** Must preserve clean v1/v2 separation and avoid retry hints in error text.
+  - **Notes:** Added `agentbench/fault_injection.py` (`FaultConfig`, `wrap_registry_with_faults`) returning `(wrapped_registry, fault_log)`. Zero `"retry"` hints in injected error text.
 
-- [ ] **P3.2 — Expand to 50–100 harder tasks** (`status: todo`)
+- [x] **P3.2 — Expand to 50–100 harder tasks** (`status: done`, branch `phase-3-faults-and-tasks`)
   - **Acceptance criteria:** 50–100 tasks including multi-step tool chains, distractor tools, ambiguous requests, and impossible tasks. Every solvable task's expected answer is validated by automated tests executing the reference solution.
-  - **Notes:** Keep tasks cleanly categorized (`solvable` / `impossible`, single-step / multi-step / ambiguous / distractor).
+  - **Notes:** Added `benchmarks/v2_tasks.py` with 60 tasks (12 calc, 8 unit, 6 lookup, 10 multi-step chains, 8 distractors, 6 ambiguous, 10 impossible). `tests/test_v2_tasks.py` executes every reference solution and confirms `grade_run().passed is True`.
 
 ---
 
